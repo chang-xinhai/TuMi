@@ -454,7 +454,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen text-[var(--ink)]">
+    <div className="min-h-screen bg-[var(--canvas)] text-[var(--ink)] transition-colors duration-300">
       <TopBar
         viewMode={viewMode}
         onChangeViewMode={handleChangeViewMode}
