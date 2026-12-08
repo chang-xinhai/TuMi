@@ -1,0 +1,530 @@
+// Unified vehicle normalization, 8-category taxonomy, and cross-platform aggregation
+import { lookupBuiltinSpec } from './specs.mjs';
+
+const SPORTS_PATTERNS = [
+  '跑车', '敞篷', 'coupe', 'gt', 'su7ultra', 'su7 ultra', '小米su7', 'z9gt',
+  '奥迪a5', '奥迪a7', '奥迪tt', '野马', 'mustang', '保时捷911', '保时捷718',
+  '宝马z4', '宝马m2', '宝马m3', '宝马m4', '奔驰sl', 'amg', 'brz', '86', 'mx-5',
+  'cyberster', '哪吒gt', '领克03+', '影豹r', '型格hatchback',
+];
+
+const OFFROAD_PATTERNS = [
+  '坦克300', '坦克400', '坦克500', '坦克700', '牧马人', 'jeep', '普拉多', '兰德酷路泽',
+  '陆地巡洋舰', '帕杰罗', 'bj40', 'bj60', 'bj80', '方程豹', '豹5', '豹8', '钛7', '钛3',
+  '卫士', '路虎发现', '大g', 'g350', 'g500', '烈马', 'bronco', '游骑侠',
+  '猛禽', '撼路者', '途达', '硬派', '越野', '吉姆尼', 'fj酷路泽', '哈弗h9', '哈弗大狗', '猛龙',
+];
+
+const SPECIALTY_PATTERNS = [
+  '敞篷', '皮卡', '房车', '旅居', '轻客', '面包', '金杯', '全顺', '依维柯',
+  'mini', 'smart', '甲壳虫', '吉姆尼', '宏光mini', '欧拉好猫', '高尔夫',
+  '牧马人', 'su7ultra', 'su7 ultra', 'z9gt', '猎装', '旅行车', '瓦罐', 'cc猎装',
+  '方盒子', '方程豹', '坦克', 'bj40', 'bj60', '大狗', '猛龙', '澎程', '尚界', '阿维塔',
+];
+
+const LUXURY_PATTERNS = [
+  '宝马', 'bmw', '奔驰', '奥迪', 'audi', '保时捷', '雷克萨斯', '沃尔沃',
+  '凯迪拉克', '林肯', '捷豹', '路虎', '阿尔法', '玛莎拉蒂', '英菲尼迪',
+  '蔚来', '理想', '腾势', '问界m8', '问界m9', '享界', '尊界', '极氪009', '极氪001',
+  '岚图', '仰望', '阿维塔', '智己', '红旗h9', '红旗hq9',
+  '特斯拉', 'model y', 'model 3', 'model s', 'model x', '小米su7ultra', '小米su7 ultra',
+];
+
+const MPV_PATTERNS = [
+  'mpv', 'gl8', '赛那', '格瑞维亚', '奥德赛', '艾力绅', '威然', '梦想家',
+  '腾势d9', '传祺m8', '传祺m6', '传祺e8', '传祺e9', '库斯途', '嘉华', '世纪',
+  '埃尔法', '威尔法', '奔驰v', '威霆', '商务车', '7座商务', '6至9座',
+  '极氪009', 'mega', '小鹏x9', '魏牌高山', '高山', '领汇m9', 'imax8',
+];
+
+const EV_PURE_PATTERNS = [
+  '纯电', '电动', 'kwh', '特斯拉', 'model 3', 'model y', 'model3', 'modely',
+  '蔚来', '乐道', '小鹏', '极氪', '小米su7', '小米yu7', '享界', '智己',
+  '海豚', '海鸥', '元plus', '元up', '秦ev', '汉ev', '宋ev', '日产n7',
+  'aion', '埃安', '几何', 'id.3', 'id.4', 'id.6', '极狐', 'smart',
+  '别克e5', '微蓝', '欧拉', '哪吒', '零跑t03', '银河e5', '星愿', '理想i6', '理想mega',
+];
+
+const HYBRID_PATTERNS = [
+  '插混', '插电混', '增程', 'dm-i', 'dm-p', 'dmi', '混动', '双擎', 'phev', 'erev', '新能源',
+  '理想l', '问界', '深蓝', '岚图', '腾势', '方程豹', '尚界', '阿维塔', '零跑c',
+  '比亚迪', '秦plus', '秦l', '宋plus', '宋pro', '海狮', '海豹', '汉', '唐', '领汇m9',
+  '驱逐舰', '护卫舰', '领克08', '银河', '星耀', '魏牌高山', '大众id.era', 'id.era', '小米澎程',
+];
+
+const SUV_EXTRA_PATTERNS = [
+  'suv', '途观', '途岳', '途昂', '途铠', '探岳', '探影', '探歌', '锐放', '锋兰达',
+  '凌放', '陆放', '劲客', '捷达vs', '宝马x', '奔驰gl', '奥迪q', '沃尔沃xc', '凯迪拉克xt',
+  '路虎', 'modely', 'model y', '理想l', '理想i', '问界', 'yu7', '小鹏g', '乐道', '蔚来es',
+  '智己ls', '宋pro', '宋plus', '海狮', '深蓝s', '零跑c', '腾势n', '岚图泰山', '尚界h',
+  '领克01', '坦克', 'bj40', 'bj60', '牧马人', '大狗', '方程豹', '澎程',
+];
+
+export function normalizeModelKey(rawName) {
+  let s = String(rawName || '').trim();
+  // Strip leading year tags
+  s = s.replace(/^(?:20\d{2}款?|全新|新款|新)\s*/i, '');
+  // Strip parenthetical annotations
+  s = s.replace(/[（(][^）)]*[）)]/g, '');
+  // Strip plate / seat / drive / generic edition suffixes in order so eHi + Shenzhou merge cleanly
+  s = s.replace(/(?:京牌|沪牌|粤牌|非京牌|外牌|新车|新能源|四驱|两驱|六座版|七座版|五座版|四座版|六座|七座|五座)/gi, '');
+  s = s.trim().replace(/(?:豪华版|尊享版|大师版|大师|陆尚)$/gi, '');
+  s = s.replace(/[\s\-_·]+/g, '').toLowerCase();
+
+  // Canonical alias map for cross-platform trims (e.g. eHi 宝马525Li <-> Shenzhou 宝马5系)
+  if (/^宝马5\d{2}li?$/.test(s)) return '宝马5系';
+  if (/^宝马3\d{2}li?$/.test(s)) return '宝马3系';
+  if (/^奔驰e\d{3}l?$/.test(s)) return '奔驰e级';
+  if (/^奔驰c\d{3}l?$/.test(s)) return '奔驰c级';
+
+  return s || String(rawName || 'unknown').toLowerCase();
+}
+
+export function cleanDisplayName(rawName) {
+  let s = String(rawName || '').trim();
+  s = s.replace(/^(?:20\d{2}款?)\s*/i, '');
+  s = s.replace(/[（(](?:京牌|新车|混动|纯电|增程)[）)]/g, '');
+  s = s.replace(/(?:京牌|沪牌|粤牌)$/g, '').trim();
+  return s || String(rawName || '未命名车型');
+}
+
+export function classifyVehicle({
+  modelName = '',
+  modelDesc = '',
+  fullName = '',
+  groupNames = [],
+  powerType = null,
+}) {
+  const combined = `${modelName} ${modelDesc} ${fullName} ${groupNames.join(' ')}`.toLowerCase();
+
+  // 1. Energy type (新能源/混动)
+  let energyType = '燃油';
+  // eHi powerType: 1/2 = EV, 3 = Hybrid/PHEV/EREV, 4 = Fuel (verify text first, powerType as assist)
+  const hasExplicitEv =
+    combined.includes('纯电') ||
+    combined.includes('电动') ||
+    /\d+\s*kwh/i.test(combined) ||
+    powerType === 1 ||
+    powerType === 2;
+  const hasExplicitHybrid =
+    combined.includes('增程') ||
+    combined.includes('插混') ||
+    combined.includes('混动') ||
+    combined.includes('双擎') ||
+    combined.includes('dm-i') ||
+    combined.includes('dm-p') ||
+    powerType === 3;
+
+  if (hasExplicitHybrid) {
+    energyType = '混动/增程';
+  } else if (hasExplicitEv) {
+    energyType = '纯电';
+  } else if (HYBRID_PATTERNS.some((p) => combined.includes(p))) {
+    // Distinguish pure EV brands that may not write "纯电"
+    energyType = EV_PURE_PATTERNS.some((p) => combined.includes(p)) ? '纯电' : '混动/增程';
+  } else if (EV_PURE_PATTERNS.some((p) => combined.includes(p))) {
+    energyType = '纯电';
+  }
+
+  // Seats
+  const seatMatch = combined.match(/(\d+)\s*座/);
+  const seats = seatMatch ? Number(seatMatch[1]) : null;
+
+  // 2. Body structure
+  const isConvertible = combined.includes('敞篷');
+  const isPickup = combined.includes('皮卡');
+  const isRv = combined.includes('房车') || combined.includes('旅居');
+  const isVan = combined.includes('轻客') || combined.includes('面包') || combined.includes('全顺') || combined.includes('金杯');
+  const isMpv =
+    combined.includes('mpv') ||
+    MPV_PATTERNS.some((p) => combined.includes(p)) ||
+    (!combined.includes('suv') && seats !== null && seats >= 7 && !SUV_EXTRA_PATTERNS.some((p) => combined.includes(p)));
+  const isOffroad = OFFROAD_PATTERNS.some((p) => combined.includes(p));
+  const isSuv =
+    !isMpv &&
+    (combined.includes('suv') ||
+      isOffroad ||
+      groupNames.some((g) => /suv/i.test(g)) ||
+      SUV_EXTRA_PATTERNS.some((p) => combined.includes(p)));
+  const isSports =
+    SPORTS_PATTERNS.some((p) => combined.includes(p)) ||
+    isConvertible ||
+    groupNames.some((g) => g.includes('跑车'));
+  const isLuxury =
+    LUXURY_PATTERNS.some((p) => combined.includes(p)) ||
+    groupNames.some((g) => g.includes('豪华') || g.includes('高端') || g.includes('尊享'));
+  const isSedan =
+    !isSuv &&
+    !isMpv &&
+    !isPickup &&
+    !isRv &&
+    !isVan &&
+    !isConvertible &&
+    (combined.includes('三厢') || combined.includes('两厢') || (!isOffroad && !isSports));
+
+  const isSpecialty =
+    SPECIALTY_PATTERNS.some((p) => combined.includes(p)) ||
+    isConvertible ||
+    isPickup ||
+    isRv ||
+    isVan ||
+    (!isSedan && !isSuv && !isMpv && !isSports && !isOffroad);
+
+  let bodyStyle = '轿车';
+  if (isConvertible) bodyStyle = '敞篷';
+  else if (isPickup) bodyStyle = '皮卡';
+  else if (isRv) bodyStyle = '房车';
+  else if (isMpv) bodyStyle = 'MPV';
+  else if (isSuv) bodyStyle = 'SUV';
+  else if (combined.includes('两厢')) bodyStyle = '两厢';
+  else if (combined.includes('三厢')) bodyStyle = '三厢';
+
+  // Primary badge label aligned with the 8 categories
+  let category = '轿车';
+  if (isOffroad) category = '越野车';
+  else if (isSports) category = '跑车';
+  else if (isMpv) category = 'MPV';
+  else if (isLuxury) category = '豪华品牌';
+  else if (isSuv) category = 'SUV';
+  else if (isSedan) category = '轿车';
+  else category = '个性车';
+
+  const isNewEnergy = energyType !== '燃油';
+  const isJingPlate =
+    modelDesc.includes('京牌') || modelName.includes('京牌') || fullName.includes('京牌');
+  const isNonJingPlate = modelDesc.includes('非京') || modelDesc.includes('外牌');
+
+  return {
+    category,
+    bodyStyle,
+    energyType,
+    seats,
+    isNewEnergy,
+    isSedan,
+    isSuv,
+    isLuxury,
+    isMpv,
+    isSports,
+    isOffroad,
+    isSpecialty,
+    isJingPlate,
+    isNonJingPlate,
+  };
+}
+
+export function haversineKm(lat1, lon1, lat2, lon2) {
+  const rad = Math.PI / 180;
+  const dLat = (lat2 - lat1) * rad;
+  const dLon = (lon2 - lon1) * rad;
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(dLon / 2) ** 2;
+  return 6371 * 2 * Math.asin(Math.min(1, Math.sqrt(a)));
+}
+
+export function rentalDaysBetween(pickupTime, returnTime) {
+  const t1 = Date.parse(String(pickupTime).replace(' ', 'T') + ':00+08:00');
+  const t2 = Date.parse(String(returnTime).replace(' ', 'T') + ':00+08:00');
+  if (!Number.isFinite(t1) || !Number.isFinite(t2) || t2 <= t1) return 1;
+  return Math.max(1, Math.ceil((t2 - t1) / 86400000));
+}
+
+export function buildAggregatedView(snapshot, historyMap = {}) {
+  const storesMap = new Map();
+  for (const s of snapshot.stores || []) {
+    storesMap.set(`${s.platform}:${s.storeId}`, s);
+  }
+
+  const rawOffers = (snapshot.offers || []).filter(
+    (o) => Number.isFinite(o.dailyPrice) && o.dailyPrice > 0 && o.bookable !== false
+  );
+
+  const days = rentalDaysBetween(snapshot.pickupTime, snapshot.returnTime);
+
+  // Re-run latest normalization & 8-category classification dynamically on every load
+  // so cached snapshots immediately benefit from upgraded taxonomy & cross-platform key merging!
+  const enrichedOffers = rawOffers.map((offer) => {
+    const normalizedKey = normalizeModelKey(offer.modelName);
+    const meta = classifyVehicle({
+      modelName: offer.modelName,
+      modelDesc: offer.modelDesc || '',
+      fullName: offer.fullName || '',
+      groupNames: offer.nativeGroups || [],
+      powerType: offer.powerType ?? null,
+    });
+
+    const histKey = `${offer.platform}:${offer.storeId}:${offer.modelId}`;
+    const hist = historyMap[histKey] || [];
+    let previousPrice = null;
+    let lowestSeen = offer.dailyPrice;
+    for (const h of hist) {
+      if (Number.isFinite(h.dailyPrice) && h.dailyPrice < lowestSeen) {
+        lowestSeen = h.dailyPrice;
+      }
+    }
+    if (hist.length >= 2) {
+      const prev = hist[hist.length - 2];
+      if (prev && Number.isFinite(prev.dailyPrice)) previousPrice = prev.dailyPrice;
+    }
+    const priceDelta = previousPrice !== null ? Math.round(offer.dailyPrice - previousPrice) : 0;
+    const store = storesMap.get(`${offer.platform}:${offer.storeId}`);
+
+    return {
+      ...offer,
+      ...meta,
+      normalizedKey,
+      cityId: store?.cityId || offer.cityId || 'beijing',
+      cityName: store?.cityName || offer.cityName || '北京',
+      province: store?.province || offer.province || '北京',
+      zucheCityId: store?.zucheCityId || offer.zucheCityId || null,
+      totalRentPrice: Math.round(offer.dailyPrice * days),
+      rentalDays: days,
+      priceDelta,
+      lowestSeen,
+      historyCount: hist.length,
+      storeName: store?.name || offer.storeName || '未知网点',
+      storeAddress: store?.address || offer.storeAddress || '',
+      district: store?.district || offer.district || '',
+      lat: store?.lat ?? offer.lat,
+      lon: store?.lon ?? offer.lon,
+      hours: store?.hours || offer.hours || '',
+      is24h: store?.is24h ?? offer.is24h ?? false,
+      selfService: store?.selfService ?? offer.selfService ?? false,
+    };
+  });
+
+  // Cross-platform image lookup: prefer any valid imageUrl for a normalizedKey
+  const imageByKey = new Map();
+  for (const o of enrichedOffers) {
+    if (o.imageUrl && !imageByKey.has(o.normalizedKey)) {
+      imageByKey.set(o.normalizedKey, o.imageUrl);
+    }
+  }
+  for (const o of enrichedOffers) {
+    if (!o.imageUrl && imageByKey.has(o.normalizedKey)) {
+      o.imageUrl = imageByKey.get(o.normalizedKey);
+    }
+  }
+
+  // Group into unified models ("以车找店")
+  const modelBuckets = new Map();
+  for (const offer of enrichedOffers) {
+    const key = offer.normalizedKey;
+    let bucket = modelBuckets.get(key);
+    if (!bucket) {
+      bucket = {
+        key,
+        displayName: cleanDisplayName(offer.modelName),
+        rawNames: new Set(),
+        imageUrl: offer.imageUrl || null,
+        category: offer.category,
+        bodyStyle: offer.bodyStyle,
+        energyType: offer.energyType,
+        seats: offer.seats,
+        isNewEnergy: offer.isNewEnergy,
+        isSedan: offer.isSedan,
+        isSuv: offer.isSuv,
+        isLuxury: offer.isLuxury,
+        isMpv: offer.isMpv,
+        isSports: offer.isSports,
+        isOffroad: offer.isOffroad,
+        isSpecialty: offer.isSpecialty,
+        hasJingPlate: false,
+        has24h: false,
+        hasSelfService: false,
+        platforms: new Set(),
+        cities: new Set(),
+        districts: new Set(),
+        offers: [],
+      };
+      modelBuckets.set(key, bucket);
+    }
+    bucket.rawNames.add(offer.modelName);
+    const candidateName = cleanDisplayName(offer.modelName);
+    if (candidateName.length < bucket.displayName.length && candidateName.length >= 3) {
+      bucket.displayName = candidateName;
+    }
+    if (!bucket.imageUrl && offer.imageUrl) bucket.imageUrl = offer.imageUrl;
+    if (offer.isJingPlate) bucket.hasJingPlate = true;
+    if (offer.is24h) bucket.has24h = true;
+    if (offer.selfService) bucket.hasSelfService = true;
+    if (offer.isNewEnergy) {
+      bucket.isNewEnergy = true;
+      if (bucket.energyType === '燃油') bucket.energyType = offer.energyType;
+    }
+    if (offer.isSedan) bucket.isSedan = true;
+    if (offer.isSuv) bucket.isSuv = true;
+    if (offer.isLuxury) bucket.isLuxury = true;
+    if (offer.isMpv) bucket.isMpv = true;
+    if (offer.isSports) { bucket.isSports = true; bucket.category = '跑车'; }
+    if (offer.isOffroad) { bucket.isOffroad = true; bucket.category = '越野车'; }
+    if (offer.isSpecialty) bucket.isSpecialty = true;
+    bucket.platforms.add(offer.platform);
+    if (offer.cityName) bucket.cities.add(offer.cityName);
+    if (offer.district) bucket.districts.add(offer.district);
+    bucket.offers.push(offer);
+  }
+
+  const models = [];
+  for (const bucket of modelBuckets.values()) {
+    bucket.offers.sort((a, b) => a.dailyPrice - b.dailyPrice);
+    const minDailyPrice = bucket.offers[0].dailyPrice;
+    const maxDailyPrice = bucket.offers[bucket.offers.length - 1].dailyPrice;
+    const avgDailyPrice = Math.round(
+      bucket.offers.reduce((sum, o) => sum + o.dailyPrice, 0) / bucket.offers.length
+    );
+    const uniqueStoreIds = new Set(bucket.offers.map((o) => `${o.platform}:${o.storeId}`));
+    const cheapestOffer = bucket.offers[0];
+    const builtinSpec = lookupBuiltinSpec(bucket.key, bucket.displayName);
+    const specHighlight = builtinSpec
+      ? [builtinSpec.drive, builtinSpec.accel].filter(Boolean).slice(0, 2).join(' · ')
+      : null;
+
+    models.push({
+      key: bucket.key,
+      displayName: bucket.displayName,
+      rawNames: Array.from(bucket.rawNames),
+      imageUrl: bucket.imageUrl,
+      sampleDesc: cheapestOffer.modelDesc || '',
+      guidePrice: builtinSpec?.guidePrice || null,
+      specHighlight,
+      category: bucket.category,
+      bodyStyle: bucket.bodyStyle,
+      energyType: bucket.energyType,
+      seats: bucket.seats,
+      isNewEnergy: bucket.isNewEnergy,
+      isSedan: bucket.isSedan,
+      isSuv: bucket.isSuv,
+      isLuxury: bucket.isLuxury,
+      isMpv: bucket.isMpv,
+      isSports: bucket.isSports,
+      isOffroad: bucket.isOffroad,
+      isSpecialty: bucket.isSpecialty,
+      hasJingPlate: bucket.hasJingPlate,
+      has24h: bucket.has24h,
+      hasSelfService: bucket.hasSelfService,
+      platforms: Array.from(bucket.platforms),
+      cities: Array.from(bucket.cities),
+      districts: Array.from(bucket.districts),
+      storeCount: uniqueStoreIds.size,
+      offerCount: bucket.offers.length,
+      minDailyPrice,
+      maxDailyPrice,
+      avgDailyPrice,
+      priceSpread: Math.round(maxDailyPrice - minDailyPrice),
+      minTotalPrice: Math.round(minDailyPrice * days),
+      cheapestStore: {
+        platform: cheapestOffer.platform,
+        cityId: cheapestOffer.cityId,
+        cityName: cheapestOffer.cityName,
+        storeId: cheapestOffer.storeId,
+        storeName: cheapestOffer.storeName,
+        district: cheapestOffer.district,
+        lat: cheapestOffer.lat,
+        lon: cheapestOffer.lon,
+      },
+      offers: bucket.offers,
+    });
+  }
+
+  models.sort((a, b) => a.minDailyPrice - b.minDailyPrice);
+
+  // Store-centric summary for map pins
+  const storeOffersMap = new Map();
+  for (const offer of enrichedOffers) {
+    const sk = `${offer.platform}:${offer.storeId}`;
+    if (!storeOffersMap.has(sk)) storeOffersMap.set(sk, []);
+    storeOffersMap.get(sk).push(offer);
+  }
+
+  const stores = Array.from(storesMap.values()).map((s) => {
+    const sk = `${s.platform}:${s.storeId}`;
+    const sOffers = (storeOffersMap.get(sk) || []).sort((a, b) => a.dailyPrice - b.dailyPrice);
+    return {
+      ...s,
+      pricedModelCount: sOffers.length,
+      minDailyPrice: sOffers.length ? sOffers[0].dailyPrice : null,
+      maxDailyPrice: sOffers.length ? sOffers[sOffers.length - 1].dailyPrice : null,
+      cheapestModelName: sOffers.length ? cleanDisplayName(sOffers[0].modelName) : null,
+    };
+  });
+
+  // Curated deals ribbon
+  const uniqueCityCount = new Set(enrichedOffers.map((o) => o.cityId)).size;
+  const multiCity = uniqueCityCount > 1;
+  const deals = [];
+  const cheapestOverall = models[0];
+  if (cheapestOverall) {
+    deals.push({
+      id: 'deal-cheapest',
+      badge: multiCity ? '跨城地板价' : '全城地板价',
+      accent: 'emerald',
+      modelKey: cheapestOverall.key,
+      title: cheapestOverall.displayName,
+      subtitle: `${cheapestOverall.cheapestStore.cityName ? `${cheapestOverall.cheapestStore.cityName} · ` : ''}${cheapestOverall.cheapestStore.storeName}`,
+      guidePrice: cheapestOverall.guidePrice || null,
+      specHighlight: cheapestOverall.specHighlight || null,
+      dailyPrice: cheapestOverall.minDailyPrice,
+      imageUrl: cheapestOverall.imageUrl,
+      platform: cheapestOverall.cheapestStore.platform,
+    });
+  }
+  const cheapestLuxury = models.find((m) => m.isLuxury);
+  if (cheapestLuxury) {
+    deals.push({
+      id: 'deal-luxury',
+      badge: '低价开豪车',
+      accent: 'amber',
+      modelKey: cheapestLuxury.key,
+      title: cheapestLuxury.displayName,
+      subtitle: `${cheapestLuxury.cheapestStore.cityName} · ${cheapestLuxury.cheapestStore.storeName}`,
+      guidePrice: cheapestLuxury.guidePrice || null,
+      specHighlight: cheapestLuxury.specHighlight || null,
+      dailyPrice: cheapestLuxury.minDailyPrice,
+      imageUrl: cheapestLuxury.imageUrl,
+      platform: cheapestLuxury.cheapestStore.platform,
+    });
+  }
+  const cheapestOffroad = models.find((m) => m.isOffroad) || models.find((m) => m.isSports);
+  if (cheapestOffroad) {
+    deals.push({
+      id: 'deal-offroad',
+      badge: cheapestOffroad.isOffroad ? '硬派越野低价' : '跑车/个性低价',
+      accent: 'blue',
+      modelKey: cheapestOffroad.key,
+      title: cheapestOffroad.displayName,
+      subtitle: `${cheapestOffroad.cheapestStore.cityName} · ${cheapestOffroad.cheapestStore.storeName}`,
+      guidePrice: cheapestOffroad.guidePrice || null,
+      specHighlight: cheapestOffroad.specHighlight || null,
+      dailyPrice: cheapestOffroad.minDailyPrice,
+      imageUrl: cheapestOffroad.imageUrl,
+      platform: cheapestOffroad.cheapestStore.platform,
+    });
+  }
+  const biggestSpread = [...models]
+    .filter((m) => m.storeCount >= 2 && m.priceSpread > 0)
+    .sort((a, b) => b.priceSpread - a.priceSpread)[0];
+  if (biggestSpread) {
+    deals.push({
+      id: 'deal-spread',
+      badge: `${multiCity ? '跨店立省' : '同城立省'} ¥${biggestSpread.priceSpread}/天`,
+      accent: 'rose',
+      modelKey: biggestSpread.key,
+      title: biggestSpread.displayName,
+      subtitle: `低至 ¥${biggestSpread.minDailyPrice} vs 最高 ¥${biggestSpread.maxDailyPrice}`,
+      guidePrice: biggestSpread.guidePrice || null,
+      specHighlight: biggestSpread.specHighlight || null,
+      dailyPrice: biggestSpread.minDailyPrice,
+      imageUrl: biggestSpread.imageUrl,
+      platform: biggestSpread.cheapestStore.platform,
+    });
+  }
+
+  return {
+    rentalDays: days,
+    stores,
+    models,
+    offers: enrichedOffers,
+    deals,
+  };
+}

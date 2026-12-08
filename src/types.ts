@@ -1,0 +1,249 @@
+export type PlatformId = 'zuche' | 'ehi';
+
+export interface PlatformStatus {
+  status: 'idle' | 'ready' | 'partial' | 'needs-login' | 'error';
+  message: string;
+  updatedAt: string | null;
+  storeCount: number;
+  pricedStoreCount: number;
+  offerCount: number;
+  loggedIn?: boolean;
+}
+
+export interface ScanProgress {
+  running: boolean;
+  phase: string;
+  completed: number;
+  total: number;
+  message: string;
+  startedAt: string | null;
+}
+
+export interface BrowserSessionInfo {
+  chromeAvailable: boolean;
+  profileExists: boolean;
+  windowOpen: boolean;
+  loggedIn?: boolean;
+}
+
+export interface CitySummary {
+  id: string;
+  name: string;
+  province: string;
+  country: string;
+  center: { lat: number; lon: number };
+  hubCount: number;
+  synced: boolean;
+  updatedAt: string | null;
+  storeCount: number;
+  pricedStoreCount: number;
+  offerCount: number;
+  zucheStoreCount: number;
+  ehiStoreCount: number;
+}
+
+export interface Offer {
+  id: string;
+  platform: PlatformId;
+  cityId: string;
+  cityName: string;
+  province: string;
+  zucheCityId?: string | null;
+  storeId: string;
+  modelId: string;
+  modelName: string;
+  normalizedKey: string;
+  modelDesc: string;
+  nativeGroups: string[];
+  dailyPrice: number;
+  packagePrice: number;
+  totalRentPrice: number;
+  rentalDays: number;
+  priceDelta: number;
+  lowestSeen: number;
+  historyCount: number;
+  imageUrl: string | null;
+  bookable: boolean;
+  selfService: boolean;
+  storeName: string;
+  storeAddress: string;
+  district: string;
+  lat: number;
+  lon: number;
+  hours: string;
+  is24h: boolean;
+  bookingUrl: string;
+  pickupWebsite?: number | null;
+  pickupAppropriate?: number | null;
+  chainFlag?: boolean;
+  memberPriced?: boolean;
+  category: string;
+  bodyStyle: string;
+  energyType: string;
+  seats: number | null;
+  isNewEnergy: boolean;
+  isSedan: boolean;
+  isSuv: boolean;
+  isLuxury: boolean;
+  isMpv: boolean;
+  isSports: boolean;
+  isOffroad: boolean;
+  isSpecialty: boolean;
+  isJingPlate: boolean;
+  isNonJingPlate: boolean;
+}
+
+export interface GeoPlace {
+  id: string;
+  name: string;
+  subtitle: string;
+  lat: number;
+  lon: number;
+}
+
+export interface VehicleModel {
+  key: string;
+  displayName: string;
+  rawNames: string[];
+  imageUrl: string | null;
+  sampleDesc: string;
+  guidePrice?: string | null;
+  specHighlight?: string | null;
+  category: string;
+  bodyStyle: string;
+  energyType: string;
+  seats: number | null;
+  isNewEnergy: boolean;
+  isSedan: boolean;
+  isSuv: boolean;
+  isLuxury: boolean;
+  isMpv: boolean;
+  isSports: boolean;
+  isOffroad: boolean;
+  isSpecialty: boolean;
+  hasJingPlate: boolean;
+  has24h: boolean;
+  hasSelfService: boolean;
+  platforms: PlatformId[];
+  cities: string[];
+  districts: string[];
+  storeCount: number;
+  offerCount: number;
+  minDailyPrice: number;
+  maxDailyPrice: number;
+  avgDailyPrice: number;
+  priceSpread: number;
+  minTotalPrice: number;
+  cheapestStore: {
+    platform: PlatformId;
+    cityId: string;
+    cityName: string;
+    storeId: string;
+    storeName: string;
+    district: string;
+    lat: number;
+    lon: number;
+  };
+  offers: Offer[];
+}
+
+export interface StoreSummary {
+  platform: PlatformId;
+  cityId: string;
+  cityName: string;
+  province: string;
+  storeId: string;
+  name: string;
+  address: string;
+  district: string;
+  lat: number;
+  lon: number;
+  hours: string;
+  is24h: boolean;
+  selfService: boolean;
+  bookingUrl: string;
+  pricedModelCount: number;
+  minDailyPrice: number | null;
+  maxDailyPrice: number | null;
+  cheapestModelName: string | null;
+}
+
+export interface DealCard {
+  id: string;
+  badge: string;
+  accent: 'emerald' | 'amber' | 'blue' | 'rose';
+  modelKey: string;
+  title: string;
+  subtitle: string;
+  guidePrice?: string | null;
+  specHighlight?: string | null;
+  dailyPrice: number;
+  imageUrl: string | null;
+  platform: PlatformId;
+}
+
+export interface AnchorPoint {
+  id: string;
+  name: string;
+  cityId?: string;
+  lat: number;
+  lon: number;
+}
+
+export interface CarSpecsResponse {
+  key: string;
+  displayName: string;
+  seriesId: string | null;
+  dongchediUrl: string;
+  dongchedi3DUrl: string;
+  dongchediSearchUrl: string;
+  specs: {
+    guidePrice?: string;
+    dimensions?: string;
+    wheelbase?: string;
+    drive?: string;
+    accel?: string;
+    range?: string;
+  } | null;
+}
+
+export interface RadarResponse {
+  meta: {
+    selectedCityIds: string[];
+    pickupTime: string;
+    returnTime: string;
+    rentalDays: number;
+    updatedAt: string | null;
+    platforms: Record<PlatformId, PlatformStatus>;
+    ehiSession: BrowserSessionInfo;
+    zucheSession: BrowserSessionInfo;
+    scanProgress: ScanProgress;
+    counts: {
+      totalStores: number;
+      pricedStores: number;
+      uniqueModels: number;
+      totalOffers: number;
+    };
+  };
+  provinces: string[];
+  cities: CitySummary[];
+  anchors: AnchorPoint[];
+  deals: DealCard[];
+  models: VehicleModel[];
+  stores: StoreSummary[];
+}
+
+export type ViewMode = 'models' | 'map';
+export type ThemeMode = 'dark' | 'light';
+export type CategoryFilter =
+  | 'all'
+  | 'ev'
+  | 'sedan'
+  | 'suv'
+  | 'luxury'
+  | 'mpv'
+  | 'sports'
+  | 'offroad'
+  | 'specialty';
+export type SortOption = 'price' | 'totalCost' | 'distance' | 'spread' | 'stores';
+export type MapBasemap = 'amap' | 'carto';
