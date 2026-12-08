@@ -19,6 +19,16 @@ export interface ScanProgress {
   startedAt: string | null;
 }
 
+export interface BackgroundSyncStatus {
+  running: boolean;
+  activeWorkers: number;
+  p0Count: number;
+  p1Count: number;
+  p2Count: number;
+  inFlightCount: number;
+  syncingSelected: number;
+}
+
 export interface BrowserSessionInfo {
   chromeAvailable: boolean;
   profileExists: boolean;
@@ -26,11 +36,27 @@ export interface BrowserSessionInfo {
   loggedIn?: boolean;
 }
 
+export interface MacroRegion {
+  id: string;
+  name: string;
+  provinces: string[];
+}
+
+export interface RegionPreset {
+  id: string;
+  label: string;
+  sub: string;
+  cityIds: string[];
+}
+
 export interface CitySummary {
   id: string;
   name: string;
+  enName?: string;
   province: string;
   country: string;
+  tier?: number;
+  hot?: boolean;
   center: { lat: number; lon: number };
   hubCount: number;
   synced: boolean;
@@ -38,8 +64,6 @@ export interface CitySummary {
   storeCount: number;
   pricedStoreCount: number;
   offerCount: number;
-  zucheStoreCount: number;
-  ehiStoreCount: number;
 }
 
 export interface Offer {
@@ -134,6 +158,9 @@ export interface VehicleModel {
   avgDailyPrice: number;
   priceSpread: number;
   minTotalPrice: number;
+  nearestKm?: number;
+  bestTotalCost?: number;
+  bestTotalStoreName?: string;
   cheapestStore: {
     platform: PlatformId;
     cityId: string;
@@ -166,6 +193,8 @@ export interface StoreSummary {
   minDailyPrice: number | null;
   maxDailyPrice: number | null;
   cheapestModelName: string | null;
+  categories?: string[];
+  sampleModels?: string;
 }
 
 export interface DealCard {
@@ -210,10 +239,13 @@ export interface CarSpecsResponse {
 export interface RadarResponse {
   meta: {
     selectedCityIds: string[];
+    syncedCityCount?: number;
+    totalRegisteredCities?: number;
     pickupTime: string;
     returnTime: string;
     rentalDays: number;
     updatedAt: string | null;
+    backgroundSync?: BackgroundSyncStatus;
     platforms: Record<PlatformId, PlatformStatus>;
     ehiSession: BrowserSessionInfo;
     zucheSession: BrowserSessionInfo;
@@ -225,7 +257,9 @@ export interface RadarResponse {
       totalOffers: number;
     };
   };
+  macroRegions?: MacroRegion[];
   provinces: string[];
+  presets?: RegionPreset[];
   cities: CitySummary[];
   anchors: AnchorPoint[];
   deals: DealCard[];

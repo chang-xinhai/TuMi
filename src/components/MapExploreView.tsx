@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
   Car,
@@ -21,7 +21,6 @@ import { BeijingMap, type MapMarkerItem } from './BeijingMap';
 
 interface MapExploreViewProps {
   stores: StoreSummary[];
-  filteredOffers: Offer[];
   origin: AnchorPoint;
   panToOriginKey: string;
   selectedCitiesKey: string;
@@ -44,7 +43,7 @@ const RADIUS_OPTIONS = [
   { label: '10km', value: 10 },
   { label: '30km', value: 30 },
   { label: '100km', value: 100 },
-  { label: '全部', value: 9999 },
+  { label: '全部', value: 99999 },
 ];
 
 const MAP_CATEGORIES: { id: CategoryFilter; label: string }[] = [
@@ -58,9 +57,21 @@ const MAP_CATEGORIES: { id: CategoryFilter; label: string }[] = [
   { id: 'sports', label: '跑车' },
 ];
 
+function offerMatchesCategory(o: Offer, cat: CategoryFilter): boolean {
+  if (cat === 'all') return true;
+  if (cat === 'ev') return o.isNewEnergy;
+  if (cat === 'sedan') return o.isSedan;
+  if (cat === 'suv') return o.isSuv;
+  if (cat === 'luxury') return o.isLuxury;
+  if (cat === 'mpv') return o.isMpv;
+  if (cat === 'sports') return o.isSports;
+  if (cat === 'offroad') return o.isOffroad;
+  if (cat === 'specialty') return o.isSpecialty;
+  return true;
+}
+
 export function MapExploreView({
   stores,
-  filteredOffers,
   origin,
   panToOriginKey,
   selectedCitiesKey,
@@ -78,72 +89,65 @@ export function MapExploreView({
   probing,
   onSelectModelKey,
 }: MapExploreViewProps) {
-  const [radiusKm, setRadiusKm] = useState<number>(9999);
+  const [radiusKm, setRadiusKm] = useState<number>(99999);
   const [selectedStoreKey, setSelectedStoreKey] = useState<string | null>(null);
   const [hoveredStoreKey, setHoveredStoreKey] = useState<string | null>(null);
   const [showUnprobed, setShowUnprobed] = useState<boolean>(false);
-
-  const offersByStoreKey = useMemo(() => {
-    const map = new Map<string, Offer[]>();
-    for (const o of filteredOffers) {
-      const k = `${o.platform}:${o.storeId}`;
-      if (!map.has(k)) map.set(k, []);
-      map.get(k)!.push(o);
-    }
-    for (const list of map.values()) {
-      list.sort((a, b) => a.dailyPrice - b.dailyPrice);
-    }
-    return map;
-  }, [filteredOffers]);
+  const [storeOffers, setStoreOffers] = useState<Offer[]>([]);
+  const [loadingStoreOffers, setLoadingStoreOffers] = useState(false);
 
   const visibleStores = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
     return stores
-      .filter((s) => (platformFilter === 'all' ? true : s.platform === platformFilter))
-      .map((s) => {
-        const key = `${s.platform}:${s.storeId}`;
-        const distKm = haversineKm(origin.lat, origin.lon, s.lat, s.lon);
-        const sOffers = offersByStoreKey.get(key) || [];
-        return {
-          ...s,
-          key,
-          distKm,
-          matchedOffers: sOffers,
-          matchedMinPrice: sOffers.length ? sOffers[0].dailyPrice : null,
-        };
+      .filter((s) => {
+        if (platformFilter !== 'all' && s.platform !== platformFilter) return false;
+        if (category !== 'all' && s.pricedModelCount > 0) {
+          if (s.categories && !s.categories.includes(category)) return false;
+        }
+        if (q) {
+          const blob = `${s.cityName} ${s.province} ${s.name} ${s.address} ${s.sampleModels || ''}`.toLowerCase();
+          if (!blob.includes(q)) return false;
+        }
+        return true;
       })
+      .map((s) => ({
+        ...s,
+        key: `${s.platform}:${s.cityId}:${s.storeId}`,
+        distKm: haversineKm(origin.lat, origin.lon, s.lat, s.lon),
+      }))
       .filter((s) => s.distKm <= radiusKm)
       .sort((a, b) => {
-        const aHas = a.matchedOffers.length > 0 ? 0 : 1;
-        const bHas = b.matchedOffers.length > 0 ? 0 : 1;
+        const aHas = a.pricedModelCount > 0 ? 0 : 1;
+        const bHas = b.pricedModelCount > 0 ? 0 : 1;
         if (aHas !== bHas) return aHas - bHas;
         return a.distKm - b.distKm;
       });
-  }, [stores, platformFilter, origin, radiusKm, offersByStoreKey]);
+  }, [stores, platformFilter, category, searchQuery, origin, radiusKm]);
 
   const globalMinMatchedPrice = useMemo(() => {
     let min = Infinity;
     for (const s of visibleStores) {
-      if (s.matchedMinPrice !== null && s.matchedMinPrice < min) min = s.matchedMinPrice;
+      if (s.minDailyPrice !== null && s.minDailyPrice < min) min = s.minDailyPrice;
     }
     return Number.isFinite(min) ? min : null;
   }, [visibleStores]);
 
   const mapMarkers = useMemo<MapMarkerItem[]>(() => {
     return visibleStores
-      .filter((s) => s.matchedMinPrice !== null || showUnprobed)
+      .filter((s) => s.minDailyPrice !== null || showUnprobed)
       .map((s) => ({
         id: s.key,
         platform: s.platform,
         lat: s.lat,
         lon: s.lon,
         label:
-          s.matchedMinPrice !== null
-            ? `[${s.cityName}] ${s.name} · ¥${s.matchedMinPrice}起（${s.matchedOffers.length}款）`
+          s.minDailyPrice !== null
+            ? `[${s.cityName}] ${s.name} · ¥${s.minDailyPrice}起（${s.pricedModelCount}款）`
             : `[${s.cityName}] ${s.name}（点击探测报价）`,
-        price: s.matchedMinPrice,
-        priceLabel: s.matchedMinPrice !== null ? `¥${s.matchedMinPrice}起` : undefined,
-        isCheapest: s.matchedMinPrice !== null && s.matchedMinPrice === globalMinMatchedPrice,
-        probed: s.matchedMinPrice !== null,
+        price: s.minDailyPrice,
+        priceLabel: s.minDailyPrice !== null ? `¥${s.minDailyPrice}起` : undefined,
+        isCheapest: s.minDailyPrice !== null && s.minDailyPrice === globalMinMatchedPrice,
+        probed: s.minDailyPrice !== null,
       }));
   }, [visibleStores, showUnprobed, globalMinMatchedPrice]);
 
@@ -151,6 +155,41 @@ export function MapExploreView({
     () => visibleStores.find((s) => s.key === selectedStoreKey) || null,
     [visibleStores, selectedStoreKey]
   );
+
+  // On-demand single-store vehicle fetch (< 5ms) so nationwide Map Explore stays feather-light
+  useEffect(() => {
+    setStoreOffers([]);
+    if (!selectedStore) return;
+    let alive = true;
+    setLoadingStoreOffers(true);
+    fetch(
+      `/api/store?platform=${encodeURIComponent(selectedStore.platform)}&storeId=${encodeURIComponent(selectedStore.storeId)}&cityId=${encodeURIComponent(selectedStore.cityId)}`
+    )
+      .then((r) => r.json())
+      .then((json) => {
+        if (alive && Array.isArray(json?.offers)) {
+          setStoreOffers(json.offers);
+        }
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (alive) setLoadingStoreOffers(false);
+      });
+    return () => {
+      alive = false;
+    };
+  }, [selectedStore?.key]);
+
+  const displayedStoreOffers = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return storeOffers.filter((o) => {
+      if (!offerMatchesCategory(o, category)) return false;
+      if (q && !`${o.modelName} ${o.category} ${o.cityName} ${o.storeName}`.toLowerCase().includes(q)) {
+        return false;
+      }
+      return true;
+    });
+  }, [storeOffers, category, searchQuery]);
 
   return (
     <section className="fixed inset-0 z-0 h-screen w-screen overflow-hidden">
@@ -238,7 +277,7 @@ export function MapExploreView({
               type="text"
               value={searchQuery}
               onChange={(e) => onChangeSearchQuery(e.target.value)}
-              placeholder="在地图中搜车型、品牌或网点..."
+              placeholder="搜全国城市、车型或网点..."
               className="w-full bg-transparent px-2 text-[13px] font-medium text-[var(--ink)] placeholder:font-normal placeholder:text-[var(--ink-tertiary)] outline-none"
             />
             {searchQuery && (
@@ -348,7 +387,12 @@ export function MapExploreView({
             </div>
 
             <div className="flex-1 space-y-2 overflow-y-auto p-3.5">
-              {selectedStore.matchedOffers.length === 0 ? (
+              {loadingStoreOffers ? (
+                <div className="flex items-center justify-center gap-2 py-12 text-[12px] text-[var(--ink-secondary)]">
+                  <Loader2 className="h-4 w-4 animate-spin text-[var(--champagne-ink)]" />
+                  正在读取该网点在租车型...
+                </div>
+              ) : displayedStoreOffers.length === 0 ? (
                 <div className="rounded-[16px] bg-[var(--surface-subtle)] p-7 text-center">
                   <p className="text-[13px] font-medium text-[var(--ink)]">
                     该网点暂无当前筛选条件下的实时报价
@@ -366,7 +410,7 @@ export function MapExploreView({
                   </button>
                 </div>
               ) : (
-                selectedStore.matchedOffers.map((offer) => (
+                displayedStoreOffers.map((offer) => (
                   <div
                     key={offer.id}
                     onClick={() => onSelectModelKey(offer.normalizedKey)}
@@ -418,13 +462,13 @@ export function MapExploreView({
                 范围内网点（{visibleStores.length}）
               </span>
               <span className="text-[11px] text-[var(--ink-tertiary)] tabular-nums">
-                {visibleStores.filter((s) => s.matchedOffers.length > 0).length} 家实时报价
+                {visibleStores.filter((s) => s.pricedModelCount > 0).length} 家实时报价
               </span>
             </div>
 
             <div className="flex-1 space-y-2 overflow-y-auto px-3.5 pb-4">
-              {visibleStores.map((s) => {
-                const isPriced = s.matchedMinPrice !== null;
+              {visibleStores.slice(0, 180).map((s) => {
+                const isPriced = s.minDailyPrice !== null;
                 return (
                   <div
                     key={s.key}
@@ -454,7 +498,7 @@ export function MapExploreView({
                         </div>
                         <p className="mt-0.5 truncate text-[11px] text-[var(--ink-secondary)]">
                           {isPriced
-                            ? `${s.matchedOffers.length} 款可租 · 最低 ${s.matchedOffers[0].modelName}`
+                            ? `${s.pricedModelCount} 款可租 · 最低 ${s.cheapestModelName || '特惠车'}`
                             : s.address || '目录网点（点击探测报价）'}
                         </p>
                       </div>
@@ -462,7 +506,7 @@ export function MapExploreView({
                       <div className="shrink-0 text-right tabular-nums">
                         {isPriced ? (
                           <div className="font-display text-[17px] font-semibold text-[var(--ink)]">
-                            ¥{s.matchedMinPrice}
+                            ¥{s.minDailyPrice}
                             <span className="text-[10px] font-normal text-[var(--ink-tertiary)]">
                               起
                             </span>

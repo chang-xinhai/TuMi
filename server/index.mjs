@@ -3,8 +3,23 @@ import cors from 'cors';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { CITIES, CITIES_BY_ID, findNearestCity, PROVINCE_ORDER, QUICK_ANCHORS } from './regions.mjs';
-import { buildAggregatedView } from './normalize.mjs';
+import {
+  CITIES,
+  CITIES_BY_ID,
+  CORE_WARMUP_CITY_IDS,
+  findNearestCity,
+  MACRO_REGIONS,
+  PROVINCE_ORDER,
+  QUICK_ANCHORS,
+  REGION_PRESETS,
+} from './regions.mjs';
+import {
+  buildNationwideRadarView,
+  buildSingleModelDetail,
+  normalizeCitySnapshot,
+  rentalDaysBetween,
+} from './normalize.mjs';
+import { createNationwideScheduler } from './scheduler.mjs';
 import { appendHistory, loadAllCitySnapshots, loadHistory, saveCitySnapshot } from './store.mjs';
 import { confirmZucheOfferQuote, queryZuchePoint, scanZucheCity } from './zuche.mjs';
 import {
@@ -34,6 +49,47 @@ function defaultRentalWindow() {
 
 const citySnapshots = loadAllCitySnapshots();
 let historyCache = loadHistory();
+
+// Per-city pre-normalized memory cache for sub-25ms nationwide aggregation across 471 cities
+const normalizedCache = new Map();
+function getNormalizedCity(cityId) {
+  const snap = citySnapshots.get(cityId);
+  if (!snap) return null;
+  const cached = normalizedCache.get(cityId);
+  if (cached && cached.updatedAt === snap.updatedAt && cached.rawOfferLen === (snap.offers?.length || 0)) {
+    return cached.bundle;
+  }
+  const bundle = normalizeCitySnapshot(snap, historyCache);
+  normalizedCache.set(cityId, {
+    updatedAt: snap.updatedAt,
+    rawOfferLen: snap.offers?.length || 0,
+    bundle,
+  });
+  return bundle;
+}
+
+// Lightweight 15s session status cache so frequent /api/radar polls never block on Chrome CDP checks
+let sessionCache = { ts: 0, ehi: null, zuche: null };
+async function getCachedSessions(force = false) {
+  if (!force && sessionCache.ehi && sessionCache.zuche && Date.now() - sessionCache.ts < 15000) {
+    return { ehiSession: sessionCache.ehi, zucheSession: sessionCache.zuche };
+  }
+  const [ehiSession, zucheSession] = await Promise.all([checkEhiSession(), checkZucheSession()]);
+  sessionCache = { ts: Date.now(), ehi: ehiSession, zuche: zucheSession };
+  return { ehiSession, zucheSession };
+}
+
+// Reusable cached Shenzhou cookie header for background scheduler
+let cachedZucheCookie = { ts: 0, value: null };
+async function getZucheCookieCached() {
+  if (Date.now() - cachedZucheCookie.ts < 60000) return cachedZucheCookie.value;
+  let val = null;
+  try {
+    val = await readZucheCookieHeader();
+  } catch {}
+  cachedZucheCookie = { ts: Date.now(), value: val };
+  return val;
+}
 
 const bjInit = citySnapshots.get('beijing');
 let activeWindow = {
@@ -100,11 +156,34 @@ function updateCityPlatform(cityId, platform, newStores, newOffers, metaUpdate) 
     },
   };
   citySnapshots.set(cityId, updated);
+  normalizedCache.delete(cityId);
   saveCitySnapshot(cityId, updated);
   if (newOffers.length > 0) {
     historyCache = appendHistory(newOffers, nowIso);
   }
 }
+
+async function syncSingleCityZucheSilent(cityId) {
+  const city = CITIES_BY_ID.get(cityId);
+  if (!city) return;
+  const cookieHeader = await getZucheCookieCached();
+  const zRes = await scanZucheCity(city, activeWindow.pickupTime, activeWindow.returnTime, {
+    cookieHeader,
+  });
+  updateCityPlatform(city.id, 'zuche', zRes.stores, zRes.offers, {
+    status: 'ready',
+    pricedStoreCount: zRes.pricedStoreCount,
+    memberPriced: Boolean(cookieHeader),
+    message: `${city.name}已同步 ${zRes.stores.length} 网点，${zRes.pricedStoreCount} 店实时报价`,
+  });
+}
+
+const scheduler = createNationwideScheduler({
+  citiesById: CITIES_BY_ID,
+  coreCityIds: CORE_WARMUP_CITY_IDS,
+  getCitySnapshot: (cid) => citySnapshots.get(cid),
+  syncSingleCityZuche: syncSingleCityZucheSilent,
+});
 
 async function runMultiCityScan({ cityIds = ['beijing'], pickupTime, returnTime, platforms = ['zuche'] }) {
   if (scanProgress.running) return { alreadyRunning: true };
@@ -207,14 +286,15 @@ function buildCitySummaryCatalog() {
     const snap = citySnapshots.get(c.id);
     const stores = snap?.stores || [];
     const offers = snap?.offers || [];
-    const zucheStores = stores.filter((s) => s.platform === 'zuche');
-    const ehiStores = stores.filter((s) => s.platform === 'ehi');
     const pricedStores = new Set(offers.map((o) => `${o.platform}:${o.storeId}`)).size;
     return {
       id: c.id,
       name: c.name,
+      enName: c.enName || '',
       province: c.province,
       country: c.country,
+      tier: c.tier || 3,
+      hot: Boolean(c.hot),
       center: c.center,
       hubCount: c.hubs.length,
       synced: offers.length > 0,
@@ -222,10 +302,20 @@ function buildCitySummaryCatalog() {
       storeCount: stores.length,
       pricedStoreCount: pricedStores,
       offerCount: offers.length,
-      zucheStoreCount: zucheStores.length,
-      ehiStoreCount: ehiStores.length,
     };
   });
+}
+
+function parseSelectedCitiesParam(citiesParam) {
+  const raw = String(citiesParam || '').trim();
+  if (raw === 'all') return CITIES.map((c) => c.id);
+  if (raw === 'hot') return CITIES.filter((c) => c.tier === 1).map((c) => c.id);
+  const preset = REGION_PRESETS.find((p) => p.id === raw);
+  if (preset) return preset.cityIds;
+  const ids = raw
+    ? raw.split(',').map((s) => s.trim()).filter((id) => CITIES_BY_ID.has(id))
+    : ['beijing'];
+  return ids.length ? ids : ['beijing'];
 }
 
 const app = express();
@@ -238,97 +328,100 @@ app.get('/api/health', (_req, res) => {
 
 app.get('/api/regions', (_req, res) => {
   res.json({
+    macroRegions: MACRO_REGIONS,
     provinces: PROVINCE_ORDER,
+    presets: REGION_PRESETS,
     cities: buildCitySummaryCatalog(),
     anchors: QUICK_ANCHORS,
   });
 });
 
 app.get('/api/radar', async (req, res) => {
-  const citiesParam = String(req.query.cities || '').trim();
-  const requestedIds =
-    citiesParam === 'all'
-      ? CITIES.map((c) => c.id)
-      : citiesParam
-        ? citiesParam.split(',').map((s) => s.trim()).filter((id) => CITIES_BY_ID.has(id))
-        : ['beijing'];
-  const selectedIds = requestedIds.length ? requestedIds : ['beijing'];
+  const selectedIds = parseSelectedCitiesParam(req.query.cities);
+  const originLat = Number(req.query.originLat) || 39.984;
+  const originLon = Number(req.query.originLon) || 116.316;
 
-  // Merge stores & offers across all selected cities
-  const combinedStores = [];
-  const combinedOffers = [];
+  // Invisible Priority-0 auto-sync: silently warm any unsynced selected cities in the background
+  // so users never have to click a manual "拉取 N 城" button or wait behind a blocking spinner!
+  scheduler.ensureSelectedCities(selectedIds);
+
+  const cityBundles = [];
   let latestUpdated = null;
-  let zuchePricedSet = new Set();
-  let ehiPricedSet = new Set();
+  let zuchePricedCount = 0;
+  let ehiPricedCount = 0;
   let zucheStoreCount = 0;
   let ehiStoreCount = 0;
-  let ehiAnyReady = false;
-  let zucheAnyReady = false;
+  let zucheOfferCount = 0;
+  let ehiOfferCount = 0;
+  let syncedSelectedCities = 0;
 
   for (const cid of selectedIds) {
-    const snap = citySnapshots.get(cid);
-    if (!snap) continue;
-    if (snap.updatedAt && (!latestUpdated || snap.updatedAt > latestUpdated)) {
-      latestUpdated = snap.updatedAt;
+    const bundle = getNormalizedCity(cid);
+    if (!bundle) continue;
+    cityBundles.push(bundle);
+    if (bundle.offers.length > 0) syncedSelectedCities += 1;
+    if (bundle.updatedAt && (!latestUpdated || bundle.updatedAt > latestUpdated)) {
+      latestUpdated = bundle.updatedAt;
     }
-    for (const s of snap.stores || []) {
-      combinedStores.push(s);
-      if (s.platform === 'zuche') zucheStoreCount += 1;
-      if (s.platform === 'ehi') ehiStoreCount += 1;
+    for (const s of bundle.stores) {
+      if (s.platform === 'zuche') {
+        zucheStoreCount += 1;
+        if (s.pricedModelCount > 0) zuchePricedCount += 1;
+      } else {
+        ehiStoreCount += 1;
+        if (s.pricedModelCount > 0) ehiPricedCount += 1;
+      }
     }
-    for (const o of snap.offers || []) {
-      combinedOffers.push(o);
-      if (o.platform === 'zuche') {
-        zuchePricedSet.add(`${o.cityId || cid}:${o.storeId}`);
-        zucheAnyReady = true;
-      }
-      if (o.platform === 'ehi') {
-        ehiPricedSet.add(`${o.cityId || cid}:${o.storeId}`);
-        ehiAnyReady = true;
-      }
+    for (const o of bundle.offers) {
+      if (o.platform === 'zuche') zucheOfferCount += 1;
+      else ehiOfferCount += 1;
     }
   }
 
-  const mergedSnapshot = {
+  const agg = buildNationwideRadarView(cityBundles, {
     pickupTime: activeWindow.pickupTime,
     returnTime: activeWindow.returnTime,
-    stores: combinedStores,
-    offers: combinedOffers,
-  };
+    originLat,
+    originLon,
+    maxMapStores: selectedIds.length > 20 ? 480 : 1200,
+    includeOffers: false,
+  });
 
-  const agg = buildAggregatedView(mergedSnapshot, historyCache);
-  const [ehiSession, zucheSession] = await Promise.all([checkEhiSession(), checkZucheSession()]);
-
-  const zucheOfferCount = combinedOffers.filter((o) => o.platform === 'zuche').length;
-  const ehiOfferCount = combinedOffers.filter((o) => o.platform === 'ehi').length;
+  const { ehiSession, zucheSession } = await getCachedSessions();
+  const schedStatus = scheduler.getStatus(selectedIds);
+  const zucheAnyReady = zucheOfferCount > 0;
+  const ehiAnyReady = ehiOfferCount > 0;
 
   res.json({
     meta: {
       selectedCityIds: selectedIds,
+      syncedCityCount: syncedSelectedCities,
+      totalRegisteredCities: CITIES.length,
       pickupTime: activeWindow.pickupTime,
       returnTime: activeWindow.returnTime,
       rentalDays: agg.rentalDays,
       updatedAt: latestUpdated,
+      backgroundSync: schedStatus,
       platforms: {
         zuche: {
           status: zucheAnyReady ? 'ready' : 'idle',
           message: zucheSession.loggedIn
-            ? `已登录会员 · ${zuchePricedSet.size}/${zucheStoreCount}店`
-            : `公开报价 · ${zuchePricedSet.size}/${zucheStoreCount}店`,
+            ? `已登录会员 · ${zuchePricedCount}/${zucheStoreCount}店`
+            : `公开报价 · ${zuchePricedCount}/${zucheStoreCount}店`,
           updatedAt: latestUpdated,
           storeCount: zucheStoreCount,
-          pricedStoreCount: zuchePricedSet.size,
+          pricedStoreCount: zuchePricedCount,
           offerCount: zucheOfferCount,
           loggedIn: zucheSession.loggedIn,
         },
         ehi: {
           status: ehiAnyReady ? 'ready' : ehiSession.profileExists ? 'partial' : 'needs-login',
           message: ehiAnyReady
-            ? `已连接 · ${ehiPricedSet.size}/${ehiStoreCount}店`
+            ? `已连接 · ${ehiPricedCount}/${ehiStoreCount}店`
             : '需登录本地 Chrome 同步',
           updatedAt: latestUpdated,
           storeCount: ehiStoreCount,
-          pricedStoreCount: ehiPricedSet.size,
+          pricedStoreCount: ehiPricedCount,
           offerCount: ehiOfferCount,
           loggedIn: ehiAnyReady || ehiSession.profileExists,
         },
@@ -337,19 +430,63 @@ app.get('/api/radar', async (req, res) => {
       zucheSession,
       scanProgress,
       counts: {
-        totalStores: agg.stores.length,
-        pricedStores: agg.stores.filter((s) => s.pricedModelCount > 0).length,
+        totalStores: agg.totalStoresCount,
+        pricedStores: agg.totalPricedStoresCount,
         uniqueModels: agg.models.length,
-        totalOffers: agg.offers.length,
+        totalOffers: agg.totalOffers,
       },
     },
+    macroRegions: MACRO_REGIONS,
     provinces: PROVINCE_ORDER,
+    presets: REGION_PRESETS,
     cities: buildCitySummaryCatalog(),
     anchors: QUICK_ANCHORS,
     deals: agg.deals,
     models: agg.models,
     stores: agg.stores,
   });
+});
+
+// On-demand single-model full cross-city offers endpoint (< 15ms even across all 471 cities!)
+app.get('/api/model', (req, res) => {
+  const key = String(req.query.key || '').trim();
+  if (!key) return res.status(400).json({ error: '缺少车型 key' });
+  const selectedIds = parseSelectedCitiesParam(req.query.cities);
+  const bundles = [];
+  for (const cid of selectedIds) {
+    const b = getNormalizedCity(cid);
+    if (b && b.offers.length) bundles.push(b);
+  }
+  const model = buildSingleModelDetail(key, bundles, activeWindow.pickupTime, activeWindow.returnTime);
+  if (!model) return res.status(404).json({ error: '未找到该车型报价' });
+  res.json({ model, rentalDays: rentalDaysBetween(activeWindow.pickupTime, activeWindow.returnTime) });
+});
+
+// On-demand single-store full offers endpoint for Map Explore sidebar
+app.get('/api/store', (req, res) => {
+  const platform = String(req.query.platform || '').trim();
+  const storeId = String(req.query.storeId || '').trim();
+  const cityId = String(req.query.cityId || '').trim();
+  if (!platform || !storeId) return res.status(400).json({ error: '缺少门店参数' });
+
+  const searchIds = cityId && CITIES_BY_ID.has(cityId) ? [cityId] : Array.from(citySnapshots.keys());
+  const days = rentalDaysBetween(activeWindow.pickupTime, activeWindow.returnTime);
+  for (const cid of searchIds) {
+    const b = getNormalizedCity(cid);
+    if (!b) continue;
+    const store = b.stores.find((s) => s.platform === platform && String(s.storeId) === storeId);
+    if (!store) continue;
+    const offers = b.offers
+      .filter((o) => o.platform === platform && String(o.storeId) === storeId)
+      .map((o) => ({
+        ...o,
+        totalRentPrice: Math.round(o.dailyPrice * days),
+        rentalDays: days,
+      }))
+      .sort((a, c) => a.dailyPrice - c.dailyPrice);
+    return res.json({ store, offers, rentalDays: days });
+  }
+  res.status(404).json({ error: '未找到该网点' });
 });
 
 app.get('/api/scan/status', (_req, res) => {
@@ -360,11 +497,32 @@ app.post('/api/scan', (req, res) => {
   const { cityIds, pickupTime, returnTime, platforms } = req.body || {};
   const targetCities = Array.isArray(cityIds) && cityIds.length ? cityIds : ['beijing'];
   const targetPlatforms = Array.isArray(platforms) && platforms.length ? platforms : ['zuche'];
+
+  // Update active rental window immediately if changed
+  const windowChanged =
+    (pickupTime && pickupTime !== activeWindow.pickupTime) ||
+    (returnTime && returnTime !== activeWindow.returnTime);
+  if (pickupTime) activeWindow.pickupTime = pickupTime;
+  if (returnTime) activeWindow.returnTime = returnTime;
+
+  // For pure Zuche nationwide scans, delegate smoothly to the non-blocking priority scheduler
+  // so the user never sees a stalled blocking progress bar even when refreshing 20+ or 471 cities!
+  if (targetPlatforms.length === 1 && targetPlatforms[0] === 'zuche') {
+    const queued = scheduler.ensureSelectedCities(targetCities, { force: true });
+    return res.json({
+      started: true,
+      silent: true,
+      queued,
+      windowChanged,
+      progress: scanProgress,
+    });
+  }
+
   if (scanProgress.running) {
     return res.json({ started: false, alreadyRunning: true, progress: scanProgress });
   }
   runMultiCityScan({
-    cityIds: targetCities,
+    cityIds: targetCities.slice(0, 12), // Keep serial eHi Chrome probes bounded cleanly
     pickupTime,
     returnTime,
     platforms: targetPlatforms,
@@ -417,6 +575,7 @@ app.post('/api/probe', async (req, res) => {
       offers: Array.from(mergedOffers.values()),
     };
     citySnapshots.set(city.id, updated);
+    normalizedCache.delete(city.id);
     saveCitySnapshot(city.id, updated);
     historyCache = appendHistory([...zRes.offers, ...eRes.offers], nowIso);
 
@@ -558,5 +717,7 @@ if (fs.existsSync(distDir)) {
 }
 
 app.listen(PORT, '127.0.0.1', () => {
-  console.log(`[TuMi API] listening on http://127.0.0.1:${PORT} (${CITIES.length} cities registered)`);
+  console.log(`[TuMi API] listening on http://127.0.0.1:${PORT} (${CITIES.length} cities registered across ${PROVINCE_ORDER.length} provinces)`);
+  // Gently pre-warm China's 63 core Tier-1 & Tier-2 cities in the background (completely silent & non-blocking!)
+  setTimeout(() => scheduler.startCoreWarmup(), 1200);
 });

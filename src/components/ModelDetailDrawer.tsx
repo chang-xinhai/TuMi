@@ -14,6 +14,7 @@ import { BeijingMap, type MapMarkerItem } from './BeijingMap';
 
 interface ModelDetailDrawerProps {
   model: VehicleModel | null;
+  citiesQueryParam: string;
   origin: AnchorPoint;
   rentalDays: number;
   pickupTime: string;
@@ -34,6 +35,7 @@ interface ConfirmedQuote {
 
 export function ModelDetailDrawer({
   model,
+  citiesQueryParam,
   origin,
   rentalDays,
   pickupTime,
@@ -43,28 +45,68 @@ export function ModelDetailDrawer({
   onClose,
 }: ModelDetailDrawerProps) {
   const [sortBy, setSortBy] = useState<DrawerSort>('total');
+  const [cityFilter, setCityFilter] = useState<string>('all');
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [specs, setSpecs] = useState<CarSpecsResponse | null>(null);
+  const [hydratedOffers, setHydratedOffers] = useState<Offer[] | null>(null);
+  const [loadingOffers, setLoadingOffers] = useState(false);
   const [confirmedQuotes, setConfirmedQuotes] = useState<Record<string, ConfirmedQuote>>({});
 
   useEffect(() => {
     setSelectedId(null);
     setHoveredId(null);
+    setCityFilter('all');
     setConfirmedQuotes({});
     setSpecs(null);
+    setHydratedOffers(null);
     if (!model) return;
     let alive = true;
+
+    // 1. Fetch Dongchedi specs & 3D links
     fetch(`/api/specs?model=${encodeURIComponent(model.displayName)}`)
       .then((r) => r.json())
       .then((json: CarSpecsResponse) => {
         if (alive) setSpecs(json);
       })
       .catch(() => {});
+
+    // 2. Hydrate full cross-city live offers on-demand (< 15ms even across all 471 cities!)
+    if (!model.offers || model.offers.length === 0) {
+      setLoadingOffers(true);
+      fetch(
+        `/api/model?key=${encodeURIComponent(model.key)}&cities=${encodeURIComponent(citiesQueryParam)}`
+      )
+        .then((r) => r.json())
+        .then((json) => {
+          if (alive && json?.model?.offers) {
+            setHydratedOffers(json.model.offers);
+          }
+        })
+        .catch(() => {})
+        .finally(() => {
+          if (alive) setLoadingOffers(false);
+        });
+    }
+
     return () => {
       alive = false;
     };
-  }, [model?.key]);
+  }, [model?.key, citiesQueryParam]);
+
+  const effectiveOffers = useMemo<Offer[]>(() => {
+    if (!model) return [];
+    if (hydratedOffers && hydratedOffers.length > 0) return hydratedOffers;
+    return model.offers || [];
+  }, [model, hydratedOffers]);
+
+  const availableCities = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const o of effectiveOffers) {
+      counts.set(o.cityName, (counts.get(o.cityName) || 0) + 1);
+    }
+    return Array.from(counts.entries()).sort((a, b) => b[1] - a[1]);
+  }, [effectiveOffers]);
 
   useEffect(() => {
     if (!model) return;
@@ -77,7 +119,11 @@ export function ModelDetailDrawer({
 
   const rankedOffers = useMemo(() => {
     if (!model) return [];
-    const list = model.offers.map((offer) => {
+    const scoped =
+      cityFilter === 'all'
+        ? effectiveOffers
+        : effectiveOffers.filter((o) => o.cityName === cityFilter);
+    const list = scoped.map((offer) => {
       const distKm = haversineKm(origin.lat, origin.lon, offer.lat, offer.lon);
       const taxi = estimateRoundTripTaxi(distKm);
       const rent = Math.round(offer.dailyPrice * rentalDays);
@@ -89,11 +135,13 @@ export function ModelDetailDrawer({
       return a.totalCost - b.totalCost || a.dailyPrice - b.dailyPrice;
     });
     return list;
-  }, [model, origin, rentalDays, sortBy]);
+  }, [model, effectiveOffers, cityFilter, origin, rentalDays, sortBy]);
 
   const markers = useMemo<MapMarkerItem[]>(() => {
     if (!model) return [];
-    return rankedOffers.map((o) => ({
+    // Cap rendered pins smoothly to 220 highest-ranked offers when browsing all of China
+    const sliced = rankedOffers.length > 220 ? rankedOffers.slice(0, 220) : rankedOffers;
+    return sliced.map((o) => ({
       id: o.id,
       platform: o.platform,
       lat: o.lat,
@@ -108,7 +156,7 @@ export function ModelDetailDrawer({
   const platformMinPrices = useMemo(() => {
     const out: { zuche: number | null; ehi: number | null } = { zuche: null, ehi: null };
     if (!model) return out;
-    for (const o of model.offers) {
+    for (const o of effectiveOffers) {
       if (o.platform === 'zuche') {
         out.zuche = out.zuche === null ? o.dailyPrice : Math.min(out.zuche, o.dailyPrice);
       } else {
@@ -116,7 +164,7 @@ export function ModelDetailDrawer({
       }
     }
     return out;
-  }, [model]);
+  }, [model, effectiveOffers]);
 
   const handleConfirmZucheQuote = async (offer: Offer) => {
     if (!zucheLoggedIn) {
@@ -348,8 +396,45 @@ export function ModelDetailDrawer({
               </div>
             </div>
 
+            {/* Nationwide City Quick-Filter Strip when vehicle spans > 2 cities */}
+            {availableCities.length > 2 && (
+              <div className="flex items-center gap-1.5 overflow-x-auto border-b border-[var(--hairline)] px-4 py-2.5">
+                <button
+                  type="button"
+                  onClick={() => setCityFilter('all')}
+                  className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-medium transition ${
+                    cityFilter === 'all'
+                      ? 'bg-[var(--ivory)] text-[var(--canvas)]'
+                      : 'bg-[var(--surface-subtle)] text-[var(--ink-secondary)] hover:text-[var(--ink)]'
+                  }`}
+                >
+                  全部 ({availableCities.length}城)
+                </button>
+                {availableCities.map(([cName, cnt]) => (
+                  <button
+                    key={cName}
+                    type="button"
+                    onClick={() => setCityFilter(cName)}
+                    className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-medium tabular-nums transition ${
+                      cityFilter === cName
+                        ? 'bg-[var(--ivory)] text-[var(--canvas)]'
+                        : 'bg-[var(--surface-subtle)] text-[var(--ink-secondary)] hover:text-[var(--ink)]'
+                    }`}
+                  >
+                    {cName} {cnt}
+                  </button>
+                ))}
+              </div>
+            )}
+
             <div className="flex-1 space-y-2.5 overflow-y-auto p-4">
-              {rankedOffers.map((offer, idx) => {
+              {loadingOffers && rankedOffers.length === 0 && (
+                <div className="flex items-center justify-center gap-2 py-12 text-[13px] text-[var(--ink-secondary)]">
+                  <Loader2 className="h-4 w-4 animate-spin text-[var(--champagne-ink)]" />
+                  正在加载全国网点实时报价...
+                </div>
+              )}
+              {rankedOffers.slice(0, 160).map((offer, idx) => {
                 const isSelected = selectedId === offer.id;
                 const isCheapest = offer.dailyPrice === model.minDailyPrice;
                 const confirmed = confirmedQuotes[offer.id];

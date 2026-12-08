@@ -2,7 +2,6 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import type {
   AnchorPoint,
   CategoryFilter,
-  Offer,
   PlatformId,
   RadarResponse,
   SortOption,
@@ -27,15 +26,31 @@ const DEFAULT_ORIGIN: AnchorPoint = {
   lon: 116.306,
 };
 
+function encodeCitiesParam(
+  ids: string[],
+  allCityCount: number,
+  presets: { id: string; cityIds: string[] }[] = []
+): string {
+  if (allCityCount > 0 && ids.length >= allCityCount) return 'all';
+  const idSet = new Set(ids);
+  for (const p of presets) {
+    if (p.cityIds.length === ids.length && p.cityIds.every((x) => idSet.has(x))) {
+      return p.id;
+    }
+  }
+  return ids.join(',');
+}
+
 function loadSavedCityIds(): string[] {
   try {
     const raw = localStorage.getItem('tumi_selected_cities');
+    if (raw === '"all"' || raw === 'all') return ['__all__'];
     if (raw) {
       const arr = JSON.parse(raw);
       if (Array.isArray(arr) && arr.length > 0) return arr;
     }
   } catch {}
-  return ['beijing', 'tianjin'];
+  return ['__all__'];
 }
 
 function fmtDate(d: Date): string {
@@ -119,30 +134,53 @@ export default function App() {
     }, 4200);
   }, []);
 
-  const handleChangeSelectedCities = useCallback((ids: string[]) => {
-    const clean = ids.length ? ids : ['beijing'];
-    setSelectedCityIds(clean);
-    if (!clean.includes('beijing')) {
-      setOnlyJingPlate(false);
-    }
-    try {
-      localStorage.setItem('tumi_selected_cities', JSON.stringify(clean));
-    } catch {}
-  }, []);
+  const handleChangeSelectedCities = useCallback(
+    (ids: string[]) => {
+      const clean = ids.length ? ids : ['beijing'];
+      setSelectedCityIds(clean);
+      if (!clean.includes('beijing') && !clean.includes('__all__')) {
+        setOnlyJingPlate(false);
+      }
+      try {
+        const total = data?.cities?.length || 0;
+        if (total > 0 && clean.length >= total) {
+          localStorage.setItem('tumi_selected_cities', JSON.stringify('all'));
+        } else {
+          localStorage.setItem('tumi_selected_cities', JSON.stringify(clean));
+        }
+      } catch {}
+    },
+    [data?.cities?.length]
+  );
 
   const handleChangeViewMode = useCallback((mode: ViewMode) => {
     setViewMode(mode);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
+  const citiesQueryParam = useMemo(() => {
+    if (selectedCityIds.includes('__all__')) return 'all';
+    return encodeCitiesParam(selectedCityIds, data?.cities?.length || 0, data?.presets || []);
+  }, [selectedCityIds, data?.cities?.length, data?.presets]);
+
   const fetchRadar = useCallback(
     async (cityIdsOverride?: string[]) => {
-      const ids = cityIdsOverride || selectedCityIds;
+      const param = cityIdsOverride
+        ? encodeCitiesParam(cityIdsOverride, data?.cities?.length || 0, data?.presets || [])
+        : citiesQueryParam;
       try {
-        const res = await fetch(`/api/radar?cities=${encodeURIComponent(ids.join(','))}`);
+        const qs = new URLSearchParams({
+          cities: param,
+          originLat: origin.lat.toFixed(5),
+          originLon: origin.lon.toFixed(5),
+        });
+        const res = await fetch(`/api/radar?${qs.toString()}`);
         if (!res.ok) return;
         const json: RadarResponse = await res.json();
         setData(json);
+        if (selectedCityIds.includes('__all__') && json.cities.length > 0) {
+          setSelectedCityIds(json.cities.map((c) => c.id));
+        }
         setLoading(false);
         if (!datesInitialized && json.meta.pickupTime && json.meta.returnTime) {
           setPickupDate(json.meta.pickupTime.slice(0, 10));
@@ -151,7 +189,7 @@ export default function App() {
         }
       } catch {}
     },
-    [selectedCityIds, datesInitialized]
+    [citiesQueryParam, origin.lat, origin.lon, datesInitialized, data?.cities?.length, data?.presets, selectedCityIds]
   );
 
   useEffect(() => {
@@ -162,16 +200,18 @@ export default function App() {
   }, [theme]);
 
   useEffect(() => {
-    fetchRadar(selectedCityIds);
-  }, [selectedCityIds, fetchRadar]);
+    fetchRadar();
+  }, [fetchRadar]);
 
-  // Smooth polling while backend scan is active
+  // Invisible gentle polling while newly selected cities stream in or explicit scan runs
+  const syncingSelected = data?.meta.backgroundSync?.syncingSelected ?? 0;
+  const isScanning = data?.meta.scanProgress.running ?? false;
   useEffect(() => {
-    const isRunning = data?.meta.scanProgress.running ?? false;
-    if (!isRunning) return;
-    const timer = setInterval(() => fetchRadar(), 1200);
+    if (!isScanning && syncingSelected <= 0) return;
+    const interval = isScanning ? 1200 : 2200;
+    const timer = setInterval(() => fetchRadar(), interval);
     return () => clearInterval(timer);
-  }, [data?.meta.scanProgress.running, fetchRadar]);
+  }, [isScanning, syncingSelected, fetchRadar]);
 
   const handleSelectOrigin = useCallback((a: AnchorPoint) => {
     setOrigin(a);
@@ -342,14 +382,9 @@ export default function App() {
     const matched: EnrichedModel[] = [];
     for (const model of baseModels) {
       if (!matchesCategory(model, category)) continue;
-
-      const validOffers = model.offers.filter((o) => {
-        if (platformFilter !== 'all' && o.platform !== platformFilter) return false;
-        if (onlyJingPlate && !o.isJingPlate) return false;
-        if (onlySelfOr24h && !o.selfService && !o.is24h) return false;
-        return true;
-      });
-      if (validOffers.length === 0) continue;
+      if (platformFilter !== 'all' && !model.platforms.includes(platformFilter)) continue;
+      if (onlyJingPlate && !model.hasJingPlate) continue;
+      if (onlySelfOr24h && !model.hasSelfService && !model.has24h) continue;
 
       if (q) {
         const text = [
@@ -360,42 +395,15 @@ export default function App() {
           model.energyType,
           model.cities.join(' '),
           model.districts.join(' '),
-          validOffers.map((o) => `${o.cityName} ${o.storeName} ${o.storeAddress}`).join(' '),
+          model.cheapestStore.cityName,
+          model.cheapestStore.storeName,
         ]
           .join(' ')
           .toLowerCase();
         if (!text.includes(q)) continue;
       }
 
-      const sortedOffers = [...validOffers].sort((a, b) => a.dailyPrice - b.dailyPrice);
-      const minP = sortedOffers[0].dailyPrice;
-      const maxP = sortedOffers[sortedOffers.length - 1].dailyPrice;
-      const storeIds = new Set(sortedOffers.map((o) => `${o.platform}:${o.storeId}`));
-      const scopedCities = Array.from(new Set(sortedOffers.map((o) => o.cityName)));
-
-      const scopedModel = {
-        ...model,
-        offers: sortedOffers,
-        cities: scopedCities,
-        storeCount: storeIds.size,
-        offerCount: sortedOffers.length,
-        minDailyPrice: minP,
-        maxDailyPrice: maxP,
-        priceSpread: Math.round(maxP - minP),
-        minTotalPrice: Math.round(minP * rentalDays),
-        cheapestStore: {
-          platform: sortedOffers[0].platform,
-          cityId: sortedOffers[0].cityId,
-          cityName: sortedOffers[0].cityName,
-          storeId: sortedOffers[0].storeId,
-          storeName: sortedOffers[0].storeName,
-          district: sortedOffers[0].district,
-          lat: sortedOffers[0].lat,
-          lon: sortedOffers[0].lon,
-        },
-      };
-
-      matched.push(enrichModelWithOrigin(scopedModel, origin, rentalDays));
+      matched.push(enrichModelWithOrigin(model, origin, rentalDays));
     }
 
     matched.sort((a, b) => {
@@ -419,9 +427,17 @@ export default function App() {
     rentalDays,
   ]);
 
-  const filteredOffers = useMemo<Offer[]>(() => {
-    return filteredModels.flatMap((m) => m.offers);
-  }, [filteredModels]);
+  const regionSummaryLabel = useMemo(() => {
+    const total = data?.cities?.length || 0;
+    if (total > 0 && selectedCityIds.length >= total) return `全国 ${total} 城`;
+    const matchedPreset = (data?.presets || []).find(
+      (p) =>
+        p.cityIds.length === selectedCityIds.length &&
+        p.cityIds.every((id) => selectedCityIds.includes(id))
+    );
+    if (matchedPreset) return matchedPreset.label;
+    return `${selectedCityIds.length} 城`;
+  }, [data?.cities?.length, data?.presets, selectedCityIds]);
 
   const selectedModel = useMemo(() => {
     if (!selectedModelKey) return null;
@@ -471,8 +487,9 @@ export default function App() {
             startedAt: null,
           }
         }
-        selectedCityCount={selectedCityIds.length}
+        regionSummaryLabel={regionSummaryLabel}
         uniqueModelCount={data?.meta.counts.uniqueModels || 0}
+        silentSyncing={syncingSelected > 0}
         onOpenAccountModal={(tab) => setAccountModal({ open: true, tab })}
         onRefresh={() => triggerScan()}
       />
@@ -480,7 +497,9 @@ export default function App() {
       {viewMode === 'models' ? (
         <>
           <CommandDock
-            provinces={data?.provinces || ['北京', '天津', '河北']}
+            macroRegions={data?.macroRegions || []}
+            provinces={data?.provinces || ['北京', '上海', '天津', '重庆']}
+            presets={data?.presets || []}
             cities={data?.cities || []}
             selectedCityIds={selectedCityIds}
             onChangeSelectedCities={handleChangeSelectedCities}
@@ -538,10 +557,9 @@ export default function App() {
       ) : (
         <MapExploreView
           stores={allStores}
-          filteredOffers={filteredOffers}
           origin={origin}
           panToOriginKey={panToOriginKey}
-          selectedCitiesKey={`${selectedCityIds.join(',')}-${allStores.length}`}
+          selectedCitiesKey={`${citiesQueryParam}-${allStores.length}`}
           rentalDays={rentalDays}
           platformFilter={platformFilter}
           onChangePlatformFilter={setPlatformFilter}
@@ -560,6 +578,7 @@ export default function App() {
 
       <ModelDetailDrawer
         model={selectedModel}
+        citiesQueryParam={citiesQueryParam}
         origin={origin}
         rentalDays={rentalDays}
         pickupTime={data?.meta.pickupTime || `${pickupDate} 10:00`}

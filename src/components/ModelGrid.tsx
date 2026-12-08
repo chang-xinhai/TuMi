@@ -200,6 +200,25 @@ export function enrichModelWithOrigin(
   origin: AnchorPoint,
   rentalDays: number
 ): EnrichedModel {
+  // Fast path for lean nationwide API payloads (server pre-computed exact nearestKm & bestTotalCost)
+  if (!model.offers || model.offers.length === 0) {
+    const fallbackDist =
+      model.nearestKm !== undefined
+        ? model.nearestKm
+        : haversineKm(origin.lat, origin.lon, model.cheapestStore.lat, model.cheapestStore.lon);
+    const fallbackCost =
+      model.bestTotalCost !== undefined
+        ? model.bestTotalCost
+        : Math.round(model.minDailyPrice * rentalDays) + estimateRoundTripTaxi(fallbackDist);
+    return {
+      ...model,
+      nearestKm: Number.isFinite(fallbackDist) ? fallbackDist : 0,
+      bestTotalCost: Number.isFinite(fallbackCost) ? fallbackCost : model.minTotalPrice,
+      bestTotalStoreName:
+        model.bestTotalStoreName || `${model.cheapestStore.cityName} · ${model.cheapestStore.storeName}`,
+    };
+  }
+
   let nearestKm = Infinity;
   let bestTotalCost = Infinity;
   let bestTotalStoreName = model.cheapestStore.storeName;

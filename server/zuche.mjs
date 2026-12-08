@@ -14,6 +14,84 @@ const BASE_HEADERS = {
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+function distSqKm(a, b) {
+  const dLat = (a.lat - b.lat) * 111;
+  const dLon = (a.lon - b.lon) * 85;
+  return dLat * dLat + dLon * dLon;
+}
+
+/**
+ * Automatically selects optimal, geographically spread probe coordinates directly
+ * from a city's real Shenzhou store directory (no manual hub lists needed for 471 cities!).
+ * Prioritizes airports & high-speed rail stations first (richest inventory & model diversity),
+ * then farthest-point-samples remaining distinct districts.
+ */
+function selectAutoProbePoints(city, dirStores) {
+  if (city.hubs?.length) return city.hubs;
+  const targetCount =
+    city.tier === 1
+      ? Math.min(6, Math.max(1, dirStores.length))
+      : city.tier === 2
+        ? Math.min(3, Math.max(1, dirStores.length))
+        : dirStores.length <= 6
+          ? 1
+          : 2;
+
+  if (!dirStores.length) {
+    return [{ id: city.id, name: city.name, ...city.center }];
+  }
+
+  const picked = [];
+  const usedIds = new Set();
+
+  const priorityRegex = /(机场|高铁|东站|南站|北站|西站|火车站|客运站)/;
+  for (const s of dirStores) {
+    if (picked.length >= Math.min(2, targetCount)) break;
+    if (priorityRegex.test(s.name) && !usedIds.has(s.storeId)) {
+      if (picked.every((p) => distSqKm(p, s) > 9)) {
+        picked.push({ id: s.storeId, name: s.name, lat: s.lat, lon: s.lon });
+        usedIds.add(s.storeId);
+      }
+    }
+  }
+
+  if (picked.length === 0) {
+    let best = dirStores[0];
+    let bestD = Infinity;
+    for (const s of dirStores) {
+      const d = distSqKm(s, city.center);
+      if (d < bestD) {
+        bestD = d;
+        best = s;
+      }
+    }
+    picked.push({ id: best.storeId, name: best.name, lat: best.lat, lon: best.lon });
+    usedIds.add(best.storeId);
+  }
+
+  while (picked.length < targetCount) {
+    let farthest = null;
+    let farthestMinDist = -1;
+    for (const s of dirStores) {
+      if (usedIds.has(s.storeId)) continue;
+      let minD = Infinity;
+      for (const p of picked) {
+        const d = distSqKm(s, p);
+        if (d < minD) minD = d;
+      }
+      if (minD > farthestMinDist) {
+        farthestMinDist = minD;
+        farthest = s;
+      }
+    }
+    if (!farthest || farthestMinDist < 4) break;
+    picked.push({ id: farthest.storeId, name: farthest.name, lat: farthest.lat, lon: farthest.lon });
+    usedIds.add(farthest.storeId);
+  }
+
+  return picked;
+}
+
 async function postGateway(uri, payload, { cookieHeader = null, retries = 1 } = {}) {
   const url = `${ZUCHE_BASE}/api/gw.do?uri=${encodeURIComponent(uri)}`;
   const body = new URLSearchParams({ data: JSON.stringify(payload) }).toString();
@@ -248,7 +326,7 @@ export async function scanZucheCity(
   const offerMap = new Map();
   const errors = [];
 
-  const hubs = city.hubs?.length ? city.hubs : [{ id: city.id, name: city.name, ...city.center }];
+  const hubs = selectAutoProbePoints(city, dirStores);
   const queue = [...hubs];
   let done = 0;
 
@@ -279,11 +357,11 @@ export async function scanZucheCity(
       }
       done += 1;
       onProgress({ hubName: `${city.name} · ${hub.name}`, done, total: hubs.length, offerCount: offerMap.size });
-      await sleep(120);
+      if (queue.length > 0) await sleep(90 + Math.floor(Math.random() * 110));
     }
   }
 
-  const concurrency = hubs.length >= 4 ? 2 : 1;
+  const concurrency = Math.min(city.tier === 1 ? 3 : 2, hubs.length);
   await Promise.all(Array.from({ length: concurrency }, () => worker()));
 
   return {

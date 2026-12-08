@@ -1,0 +1,7538 @@
+[
+  {
+    "id": "beijing",
+    "name": "北京",
+    "enName": "Beijing",
+    "province": "北京",
+    "country": "中国",
+    "zucheCityId": "1",
+    "ehiCityId": 2,
+    "code": "110100",
+    "tier": 1,
+    "hot": true,
+    "center": {
+      "lat": 39.90403,
+      "lon": 116.407526
+    }
+  },
+  {
+    "id": "tianjin",
+    "name": "天津",
+    "enName": "Tianjin",
+    "province": "天津",
+    "country": "中国",
+    "zucheCityId": "2",
+    "ehiCityId": 77,
+    "code": "120100",
+    "tier": 1,
+    "hot": true,
+    "center": {
+      "lat": 39.084158,
+      "lon": 117.200983
+    }
+  },
+  {
+    "id": "qingdao",
+    "name": "青岛",
+    "enName": "Qingdao",
+    "province": "山东",
+    "country": "中国",
+    "zucheCityId": "4",
+    "ehiCityId": 5,
+    "code": "370200",
+    "tier": 1,
+    "hot": true,
+    "center": {
+      "lat": 36.067082,
+      "lon": 120.382639
+    }
+  },
+  {
+    "id": "shanghai",
+    "name": "上海",
+    "enName": "Shanghai",
+    "province": "上海",
+    "country": "中国",
+    "zucheCityId": "6",
+    "ehiCityId": 1,
+    "code": "310100",
+    "tier": 1,
+    "hot": true,
+    "center": {
+      "lat": 31.230416,
+      "lon": 121.473701
+    }
+  },
+  {
+    "id": "nanjing",
+    "name": "南京",
+    "enName": "Nanjing",
+    "province": "江苏",
+    "country": "中国",
+    "zucheCityId": "7",
+    "ehiCityId": 5,
+    "code": "320100",
+    "tier": 1,
+    "hot": true,
+    "center": {
+      "lat": 32.060255,
+      "lon": 118.796877
+    }
+  },
+  {
+    "id": "hangzhou",
+    "name": "杭州",
+    "enName": "Hangzhou",
+    "province": "浙江",
+    "country": "中国",
+    "zucheCityId": "8",
+    "ehiCityId": 5,
+    "code": "330100",
+    "tier": 1,
+    "hot": true,
+    "center": {
+      "lat": 30.274084,
+      "lon": 120.15507
+    }
+  },
+  {
+    "id": "chengdu",
+    "name": "成都",
+    "enName": "Chengdu",
+    "province": "四川",
+    "country": "中国",
+    "zucheCityId": "11",
+    "ehiCityId": 5,
+    "code": "510100",
+    "tier": 1,
+    "hot": true,
+    "center": {
+      "lat": 30.572269,
+      "lon": 104.066541
+    }
+  },
+  {
+    "id": "chongqing",
+    "name": "重庆",
+    "enName": "Chongqing",
+    "province": "重庆",
+    "country": "中国",
+    "zucheCityId": "12",
+    "ehiCityId": 5,
+    "code": "500100",
+    "tier": 1,
+    "hot": true,
+    "center": {
+      "lat": 29.563009,
+      "lon": 106.551556
+    }
+  },
+  {
+    "id": "guangzhou",
+    "name": "广州",
+    "enName": "Guangzhou",
+    "province": "广东",
+    "country": "中国",
+    "zucheCityId": "14",
+    "ehiCityId": 3,
+    "code": "440100",
+    "tier": 1,
+    "hot": true,
+    "center": {
+      "lat": 23.129162,
+      "lon": 113.264434
+    }
+  },
+  {
+    "id": "shenzhen",
+    "name": "深圳",
+    "enName": "Shenzhen",
+    "province": "广东",
+    "country": "中国",
+    "zucheCityId": "15",
+    "ehiCityId": 4,
+    "code": "440300",
+    "tier": 1,
+    "hot": true,
+    "center": {
+      "lat": 22.543099,
+      "lon": 114.057868
+    }
+  },
+  {
+    "id": "sanya",
+    "name": "三亚",
+    "enName": "Sanya",
+    "province": "海南",
+    "country": "中国",
+    "zucheCityId": "17",
+    "ehiCityId": 5,
+    "code": "460200",
+    "tier": 1,
+    "hot": true,
+    "center": {
+      "lat": 18.252847,
+      "lon": 109.511909
+    }
+  },
+  {
+    "id": "xiamen",
+    "name": "厦门",
+    "enName": "Xiamen",
+    "province": "福建",
+    "country": "中国",
+    "zucheCityId": "18",
+    "ehiCityId": 5,
+    "code": "350200",
+    "tier": 1,
+    "hot": true,
+    "center": {
+      "lat": 24.479833,
+      "lon": 118.089425
+    }
+  },
+  {
+    "id": "wuhan",
+    "name": "武汉",
+    "enName": "Wuhan",
+    "province": "湖北",
+    "country": "中国",
+    "zucheCityId": "20",
+    "ehiCityId": 5,
+    "code": "420100",
+    "tier": 1,
+    "hot": true,
+    "center": {
+      "lat": 30.593098,
+      "lon": 114.305392
+    }
+  },
+  {
+    "id": "shenyang",
+    "name": "沈阳",
+    "enName": "Shenyang",
+    "province": "辽宁",
+    "country": "中国",
+    "zucheCityId": "21",
+    "ehiCityId": 5,
+    "code": "210100",
+    "tier": 1,
+    "hot": true,
+    "center": {
+      "lat": 41.805698,
+      "lon": 123.431474
+    }
+  },
+  {
+    "id": "xian",
+    "name": "西安",
+    "enName": "Xian",
+    "province": "陕西",
+    "country": "中国",
+    "zucheCityId": "22",
+    "ehiCityId": 5,
+    "code": "610100",
+    "tier": 1,
+    "hot": true,
+    "center": {
+      "lat": 34.341568,
+      "lon": 108.940174
+    }
+  },
+  {
+    "id": "changchun",
+    "name": "长春",
+    "enName": "Changchun",
+    "province": "吉林",
+    "country": "中国",
+    "zucheCityId": "23",
+    "ehiCityId": 5,
+    "code": "220100",
+    "tier": 1,
+    "hot": true,
+    "center": {
+      "lat": 43.817071,
+      "lon": 125.323544
+    }
+  },
+  {
+    "id": "changsha",
+    "name": "长沙",
+    "enName": "Changsha",
+    "province": "湖南",
+    "country": "中国",
+    "zucheCityId": "24",
+    "ehiCityId": 5,
+    "code": "430100",
+    "tier": 1,
+    "hot": true,
+    "center": {
+      "lat": 28.228209,
+      "lon": 112.938814
+    }
+  },
+  {
+    "id": "haerbin",
+    "name": "哈尔滨",
+    "enName": "Haerbin",
+    "province": "黑龙江",
+    "country": "中国",
+    "zucheCityId": "25",
+    "ehiCityId": 5,
+    "code": "230100",
+    "tier": 1,
+    "hot": true,
+    "center": {
+      "lat": 45.803775,
+      "lon": 126.534967
+    }
+  },
+  {
+    "id": "kunming",
+    "name": "昆明",
+    "enName": "Kunming",
+    "province": "云南",
+    "country": "中国",
+    "zucheCityId": "27",
+    "ehiCityId": 5,
+    "code": "530100",
+    "tier": 1,
+    "hot": true,
+    "center": {
+      "lat": 24.880095,
+      "lon": 102.832891
+    }
+  },
+  {
+    "id": "zhengzhou",
+    "name": "郑州",
+    "enName": "Zhengzhou",
+    "province": "河南",
+    "country": "中国",
+    "zucheCityId": "31",
+    "ehiCityId": 5,
+    "code": "410100",
+    "tier": 1,
+    "hot": true,
+    "center": {
+      "lat": 34.746599,
+      "lon": 113.625368
+    }
+  },
+  {
+    "id": "lanzhou",
+    "name": "兰州",
+    "enName": "Lanzhou",
+    "province": "甘肃",
+    "country": "中国",
+    "zucheCityId": "306",
+    "ehiCityId": 5,
+    "code": "620100",
+    "tier": 1,
+    "hot": true,
+    "center": {
+      "lat": 36.061089,
+      "lon": 103.834303
+    }
+  },
+  {
+    "id": "xining",
+    "name": "西宁",
+    "enName": "Xining",
+    "province": "青海",
+    "country": "中国",
+    "zucheCityId": "319",
+    "ehiCityId": 5,
+    "code": "630100",
+    "tier": 1,
+    "hot": true,
+    "center": {
+      "lat": 36.617144,
+      "lon": 101.778228
+    }
+  },
+  {
+    "id": "yinchuan",
+    "name": "银川",
+    "enName": "Yinchuan",
+    "province": "宁夏",
+    "country": "中国",
+    "zucheCityId": "326",
+    "ehiCityId": 5,
+    "code": "640100",
+    "tier": 1,
+    "hot": true,
+    "center": {
+      "lat": 38.487193,
+      "lon": 106.230909
+    }
+  },
+  {
+    "id": "wulumuqi",
+    "name": "乌鲁木齐",
+    "enName": "Wulumuqi",
+    "province": "新疆",
+    "country": "中国",
+    "zucheCityId": "329",
+    "ehiCityId": 5,
+    "code": "650100",
+    "tier": 1,
+    "hot": true,
+    "center": {
+      "lat": 43.825592,
+      "lon": 87.616848
+    }
+  },
+  {
+    "id": "dalian",
+    "name": "大连",
+    "enName": "Dalian",
+    "province": "辽宁",
+    "country": "中国",
+    "zucheCityId": "3",
+    "ehiCityId": 5,
+    "code": "210200",
+    "tier": 2,
+    "hot": false,
+    "center": {
+      "lat": 38.914003,
+      "lon": 121.614682
+    }
+  },
+  {
+    "id": "jinan",
+    "name": "济南",
+    "enName": "Jinan",
+    "province": "山东",
+    "country": "中国",
+    "zucheCityId": "5",
+    "ehiCityId": 5,
+    "code": "370100",
+    "tier": 2,
+    "hot": false,
+    "center": {
+      "lat": 36.651216,
+      "lon": 117.119999
+    }
+  },
+  {
+    "id": "fuzhou",
+    "name": "福州",
+    "enName": "Fuzhou",
+    "province": "福建",
+    "country": "中国",
+    "zucheCityId": "13",
+    "ehiCityId": null,
+    "code": "350100",
+    "tier": 2,
+    "hot": false,
+    "center": {
+      "lat": 26.074507,
+      "lon": 119.296494
+    }
+  },
+  {
+    "id": "haikou",
+    "name": "海口",
+    "enName": "Haikou",
+    "province": "海南",
+    "country": "中国",
+    "zucheCityId": "16",
+    "ehiCityId": 5,
+    "code": "460100",
+    "tier": 2,
+    "hot": false,
+    "center": {
+      "lat": 20.044001,
+      "lon": 110.198293
+    }
+  },
+  {
+    "id": "suzhou",
+    "name": "苏州",
+    "enName": "Suzhou",
+    "province": "江苏",
+    "country": "中国",
+    "zucheCityId": "19",
+    "ehiCityId": null,
+    "code": "320500",
+    "tier": 2,
+    "hot": false,
+    "center": {
+      "lat": 31.298886,
+      "lon": 120.585315
+    }
+  },
+  {
+    "id": "hefei",
+    "name": "合肥",
+    "enName": "Hefei",
+    "province": "安徽",
+    "country": "中国",
+    "zucheCityId": "26",
+    "ehiCityId": 5,
+    "code": "340100",
+    "tier": 2,
+    "hot": false,
+    "center": {
+      "lat": 31.820586,
+      "lon": 117.227239
+    }
+  },
+  {
+    "id": "nanchang",
+    "name": "南昌",
+    "enName": "Nanchang",
+    "province": "江西",
+    "country": "中国",
+    "zucheCityId": "28",
+    "ehiCityId": 5,
+    "code": "360100",
+    "tier": 2,
+    "hot": false,
+    "center": {
+      "lat": 28.682892,
+      "lon": 115.858197
+    }
+  },
+  {
+    "id": "ningbo",
+    "name": "宁波",
+    "enName": "Ningbo",
+    "province": "浙江",
+    "country": "中国",
+    "zucheCityId": "29",
+    "ehiCityId": 5,
+    "code": "330200",
+    "tier": 2,
+    "hot": false,
+    "center": {
+      "lat": 29.874556,
+      "lon": 121.550357
+    }
+  },
+  {
+    "id": "taiyuan",
+    "name": "太原",
+    "enName": "Taiyuan",
+    "province": "山西",
+    "country": "中国",
+    "zucheCityId": "30",
+    "ehiCityId": 5,
+    "code": "140100",
+    "tier": 2,
+    "hot": false,
+    "center": {
+      "lat": 37.87059,
+      "lon": 112.548879
+    }
+  },
+  {
+    "id": "zhuhai",
+    "name": "珠海",
+    "enName": "Zhuhai",
+    "province": "广东",
+    "country": "中国",
+    "zucheCityId": "32",
+    "ehiCityId": 5,
+    "code": "440400",
+    "tier": 2,
+    "hot": false,
+    "center": {
+      "lat": 22.270715,
+      "lon": 113.576726
+    }
+  },
+  {
+    "id": "shijiazhuang",
+    "name": "石家庄",
+    "enName": "Shijiazhuang",
+    "province": "河北",
+    "country": "中国",
+    "zucheCityId": "33",
+    "ehiCityId": 47,
+    "code": "130100",
+    "tier": 2,
+    "hot": false,
+    "center": {
+      "lat": 38.042307,
+      "lon": 114.51486
+    }
+  },
+  {
+    "id": "huhehaote",
+    "name": "呼和浩特",
+    "enName": "Huhehaote",
+    "province": "内蒙古",
+    "country": "中国",
+    "zucheCityId": "54",
+    "ehiCityId": 5,
+    "code": "150100",
+    "tier": 2,
+    "hot": false,
+    "center": {
+      "lat": 40.842585,
+      "lon": 111.74918
+    }
+  },
+  {
+    "id": "wuxi",
+    "name": "无锡",
+    "enName": "Wuxi",
+    "province": "江苏",
+    "country": "中国",
+    "zucheCityId": "116",
+    "ehiCityId": 5,
+    "code": "320200",
+    "tier": 2,
+    "hot": false,
+    "center": {
+      "lat": 31.491169,
+      "lon": 120.31191
+    }
+  },
+  {
+    "id": "xuzhou",
+    "name": "徐州",
+    "enName": "Xuzhou",
+    "province": "江苏",
+    "country": "中国",
+    "zucheCityId": "117",
+    "ehiCityId": 5,
+    "code": "320300",
+    "tier": 2,
+    "hot": false,
+    "center": {
+      "lat": 34.205768,
+      "lon": 117.284124
+    }
+  },
+  {
+    "id": "changzhou",
+    "name": "常州",
+    "enName": "Changzhou",
+    "province": "江苏",
+    "country": "中国",
+    "zucheCityId": "119",
+    "ehiCityId": 5,
+    "code": "320400",
+    "tier": 2,
+    "hot": false,
+    "center": {
+      "lat": 31.810689,
+      "lon": 119.973987
+    }
+  },
+  {
+    "id": "nantong",
+    "name": "南通",
+    "enName": "Nantong",
+    "province": "江苏",
+    "country": "中国",
+    "zucheCityId": "122",
+    "ehiCityId": 5,
+    "code": "320600",
+    "tier": 2,
+    "hot": false,
+    "center": {
+      "lat": 31.980171,
+      "lon": 120.894291
+    }
+  },
+  {
+    "id": "wenzhou",
+    "name": "温州",
+    "enName": "Wenzhou",
+    "province": "浙江",
+    "country": "中国",
+    "zucheCityId": "127",
+    "ehiCityId": 5,
+    "code": "330300",
+    "tier": 2,
+    "hot": false,
+    "center": {
+      "lat": 27.994267,
+      "lon": 120.699366
+    }
+  },
+  {
+    "id": "quanzhou",
+    "name": "泉州",
+    "enName": "Quanzhou",
+    "province": "福建",
+    "country": "中国",
+    "zucheCityId": "157",
+    "ehiCityId": 5,
+    "code": "350500",
+    "tier": 2,
+    "hot": false,
+    "center": {
+      "lat": 24.874132,
+      "lon": 118.675675
+    }
+  },
+  {
+    "id": "yantai",
+    "name": "烟台",
+    "enName": "Yantai",
+    "province": "山东",
+    "country": "中国",
+    "zucheCityId": "175",
+    "ehiCityId": 5,
+    "code": "370600",
+    "tier": 2,
+    "hot": false,
+    "center": {
+      "lat": 37.463822,
+      "lon": 121.447935
+    }
+  },
+  {
+    "id": "weihai",
+    "name": "威海",
+    "enName": "Weihai",
+    "province": "山东",
+    "country": "中国",
+    "zucheCityId": "176",
+    "ehiCityId": null,
+    "code": "371000",
+    "tier": 2,
+    "hot": false,
+    "center": {
+      "lat": 37.513068,
+      "lon": 122.120419
+    }
+  },
+  {
+    "id": "luoyang",
+    "name": "洛阳",
+    "enName": "Luoyang",
+    "province": "河南",
+    "country": "中国",
+    "zucheCityId": "182",
+    "ehiCityId": 5,
+    "code": "410300",
+    "tier": 2,
+    "hot": false,
+    "center": {
+      "lat": 34.619682,
+      "lon": 112.45404
+    }
+  },
+  {
+    "id": "yichang",
+    "name": "宜昌",
+    "enName": "Yichang",
+    "province": "湖北",
+    "country": "中国",
+    "zucheCityId": "213",
+    "ehiCityId": 5,
+    "code": "420500",
+    "tier": 2,
+    "hot": false,
+    "center": {
+      "lat": 30.691967,
+      "lon": 111.286471
+    }
+  },
+  {
+    "id": "zhangjiajie",
+    "name": "张家界",
+    "enName": "Zhangjiajie",
+    "province": "湖南",
+    "country": "中国",
+    "zucheCityId": "216",
+    "ehiCityId": null,
+    "code": "430800",
+    "tier": 2,
+    "hot": false,
+    "center": {
+      "lat": 29.117096,
+      "lon": 110.479191
+    }
+  },
+  {
+    "id": "foshan",
+    "name": "佛山",
+    "enName": "Foshan",
+    "province": "广东",
+    "country": "中国",
+    "zucheCityId": "227",
+    "ehiCityId": 5,
+    "code": "440600",
+    "tier": 2,
+    "hot": false,
+    "center": {
+      "lat": 23.021548,
+      "lon": 113.121416
+    }
+  },
+  {
+    "id": "dongguan",
+    "name": "东莞",
+    "enName": "Dongguan",
+    "province": "广东",
+    "country": "中国",
+    "zucheCityId": "229",
+    "ehiCityId": 5,
+    "code": "441900",
+    "tier": 2,
+    "hot": false,
+    "center": {
+      "lat": 23.020536,
+      "lon": 113.751765
+    }
+  },
+  {
+    "id": "nanning",
+    "name": "南宁",
+    "enName": "Nanning",
+    "province": "广西",
+    "country": "中国",
+    "zucheCityId": "242",
+    "ehiCityId": 5,
+    "code": "450100",
+    "tier": 2,
+    "hot": false,
+    "center": {
+      "lat": 22.817002,
+      "lon": 108.366543
+    }
+  },
+  {
+    "id": "guilin",
+    "name": "桂林",
+    "enName": "Guilin",
+    "province": "广西",
+    "country": "中国",
+    "zucheCityId": "247",
+    "ehiCityId": 5,
+    "code": "450300",
+    "tier": 2,
+    "hot": false,
+    "center": {
+      "lat": 25.273566,
+      "lon": 110.290194
+    }
+  },
+  {
+    "id": "lijiang",
+    "name": "丽江",
+    "enName": "Lijiang",
+    "province": "云南",
+    "country": "中国",
+    "zucheCityId": "292",
+    "ehiCityId": 5,
+    "code": "530700",
+    "tier": 2,
+    "hot": false,
+    "center": {
+      "lat": 26.855047,
+      "lon": 100.22775
+    }
+  },
+  {
+    "id": "dali",
+    "name": "大理",
+    "enName": "Dali",
+    "province": "云南",
+    "country": "中国",
+    "zucheCityId": "293",
+    "ehiCityId": 5,
+    "code": "532901",
+    "tier": 2,
+    "hot": false,
+    "center": {
+      "lat": 25.678466,
+      "lon": 100.301614
+    }
+  },
+  {
+    "id": "xishuangbanna",
+    "name": "西双版纳",
+    "enName": "xishuangbanna",
+    "province": "云南",
+    "country": "中国",
+    "zucheCityId": "296",
+    "ehiCityId": 5,
+    "code": "532800",
+    "tier": 2,
+    "hot": false,
+    "center": {
+      "lat": 22.007351,
+      "lon": 100.797777
+    }
+  },
+  {
+    "id": "lasa",
+    "name": "拉萨",
+    "enName": "Lasa",
+    "province": "西藏",
+    "country": "中国",
+    "zucheCityId": "297",
+    "ehiCityId": null,
+    "code": "540100",
+    "tier": 2,
+    "hot": false,
+    "center": {
+      "lat": 29.645554,
+      "lon": 91.140856
+    }
+  },
+  {
+    "id": "kashi",
+    "name": "喀什",
+    "enName": "Kashi",
+    "province": "新疆",
+    "country": "中国",
+    "zucheCityId": "332",
+    "ehiCityId": null,
+    "code": "653100",
+    "tier": 2,
+    "hot": false,
+    "center": {
+      "lat": 39.4704,
+      "lon": 75.989755
+    }
+  },
+  {
+    "id": "guiyang",
+    "name": "贵阳",
+    "enName": "Guiyang",
+    "province": "贵州",
+    "country": "中国",
+    "zucheCityId": "339",
+    "ehiCityId": null,
+    "code": "520100",
+    "tier": 2,
+    "hot": false,
+    "center": {
+      "lat": 26.647661,
+      "lon": 106.630153
+    }
+  },
+  {
+    "id": "dunhuang",
+    "name": "敦煌",
+    "enName": "Dunhuang",
+    "province": "甘肃",
+    "country": "中国",
+    "zucheCityId": "417",
+    "ehiCityId": null,
+    "code": "620982",
+    "tier": 2,
+    "hot": false,
+    "center": {
+      "lat": 40.142141,
+      "lon": 94.66201
+    }
+  },
+  {
+    "id": "changbaishan",
+    "name": "长白山",
+    "enName": "changbaishan",
+    "province": "吉林",
+    "country": "中国",
+    "zucheCityId": "420",
+    "ehiCityId": null,
+    "code": "220623",
+    "tier": 2,
+    "hot": false,
+    "center": {
+      "lat": 42.068798,
+      "lon": 127.609248
+    }
+  },
+  {
+    "id": "yanji",
+    "name": "延吉",
+    "enName": "Yanji",
+    "province": "吉林",
+    "country": "中国",
+    "zucheCityId": "483",
+    "ehiCityId": null,
+    "code": "222401",
+    "tier": 2,
+    "hot": false,
+    "center": {
+      "lat": 42.906368,
+      "lon": 129.509369
+    }
+  },
+  {
+    "id": "xianggelila",
+    "name": "香格里拉",
+    "enName": "Xianggelila",
+    "province": "云南",
+    "country": "中国",
+    "zucheCityId": "914",
+    "ehiCityId": null,
+    "code": "533401",
+    "tier": 2,
+    "hot": false,
+    "center": {
+      "lat": 27.823053,
+      "lon": 99.705929
+    }
+  },
+  {
+    "id": "altai",
+    "name": "阿勒泰",
+    "enName": "Altai",
+    "province": "新疆",
+    "country": "中国",
+    "zucheCityId": "928",
+    "ehiCityId": null,
+    "code": "654301",
+    "tier": 2,
+    "hot": false,
+    "center": {
+      "lat": 47.828964,
+      "lon": 88.131064
+    }
+  },
+  {
+    "id": "linzhishi",
+    "name": "林芝",
+    "enName": "linzhishi",
+    "province": "西藏",
+    "country": "中国",
+    "zucheCityId": "1101",
+    "ehiCityId": null,
+    "code": "540400",
+    "tier": 2,
+    "hot": false,
+    "center": {
+      "lat": 29.648943,
+      "lon": 94.361558
+    }
+  },
+  {
+    "id": "chengde",
+    "name": "承德",
+    "enName": "Chengde",
+    "province": "河北",
+    "country": "中国",
+    "zucheCityId": "34",
+    "ehiCityId": 166,
+    "code": "130800",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 40.954071,
+      "lon": 117.96241
+    }
+  },
+  {
+    "id": "handan",
+    "name": "邯郸",
+    "enName": "Handan",
+    "province": "河北",
+    "country": "中国",
+    "zucheCityId": "35",
+    "ehiCityId": 159,
+    "code": "130400",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 36.625657,
+      "lon": 114.538961
+    }
+  },
+  {
+    "id": "zhangjiakou",
+    "name": "张家口",
+    "enName": "Zhangjiakou",
+    "province": "河北",
+    "country": "中国",
+    "zucheCityId": "37",
+    "ehiCityId": 242,
+    "code": "130700",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 40.824418,
+      "lon": 114.887543
+    }
+  },
+  {
+    "id": "langfang",
+    "name": "廊坊",
+    "enName": "Langfang",
+    "province": "河北",
+    "country": "中国",
+    "zucheCityId": "38",
+    "ehiCityId": 162,
+    "code": "131000",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 39.538047,
+      "lon": 116.683752
+    }
+  },
+  {
+    "id": "tangshan",
+    "name": "唐山",
+    "enName": "Tangshan",
+    "province": "河北",
+    "country": "中国",
+    "zucheCityId": "40",
+    "ehiCityId": 83,
+    "code": "130200",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 39.630867,
+      "lon": 118.180193
+    }
+  },
+  {
+    "id": "xingtai",
+    "name": "邢台",
+    "enName": "Xingtai",
+    "province": "河北",
+    "country": "中国",
+    "zucheCityId": "43",
+    "ehiCityId": 165,
+    "code": "130500",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 37.070589,
+      "lon": 114.504844
+    }
+  },
+  {
+    "id": "yangquan",
+    "name": "阳泉",
+    "enName": "Yangquan",
+    "province": "山西",
+    "country": "中国",
+    "zucheCityId": "44",
+    "ehiCityId": null,
+    "code": "140300",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 37.856971,
+      "lon": 113.580519
+    }
+  },
+  {
+    "id": "datong",
+    "name": "大同",
+    "enName": "Datong",
+    "province": "山西",
+    "country": "中国",
+    "zucheCityId": "45",
+    "ehiCityId": 5,
+    "code": "140200",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 40.076762,
+      "lon": 113.300129
+    }
+  },
+  {
+    "id": "shuozhou",
+    "name": "朔州",
+    "enName": "Shuozhou",
+    "province": "山西",
+    "country": "中国",
+    "zucheCityId": "47",
+    "ehiCityId": null,
+    "code": "140600",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 39.331595,
+      "lon": 112.432825
+    }
+  },
+  {
+    "id": "linfen",
+    "name": "临汾",
+    "enName": "Linfen",
+    "province": "山西",
+    "country": "中国",
+    "zucheCityId": "51",
+    "ehiCityId": 5,
+    "code": "141000",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 36.088005,
+      "lon": 111.518976
+    }
+  },
+  {
+    "id": "yuncheng",
+    "name": "运城",
+    "enName": "Yuncheng",
+    "province": "山西",
+    "country": "中国",
+    "zucheCityId": "52",
+    "ehiCityId": 5,
+    "code": "140800",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 35.026412,
+      "lon": 111.007528
+    }
+  },
+  {
+    "id": "baotou",
+    "name": "包头",
+    "enName": "Baotou",
+    "province": "内蒙古",
+    "country": "中国",
+    "zucheCityId": "55",
+    "ehiCityId": 5,
+    "code": "150200",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 40.657449,
+      "lon": 109.840347
+    }
+  },
+  {
+    "id": "wulanchabu",
+    "name": "乌兰察布",
+    "enName": "Wulanchabu",
+    "province": "内蒙古",
+    "country": "中国",
+    "zucheCityId": "56",
+    "ehiCityId": null,
+    "code": "150900",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 40.994785,
+      "lon": 113.132585
+    }
+  },
+  {
+    "id": "bayannaoer",
+    "name": "巴彦淖尔",
+    "enName": "bayannaoer",
+    "province": "内蒙古",
+    "country": "中国",
+    "zucheCityId": "57",
+    "ehiCityId": null,
+    "code": "150800",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 40.743213,
+      "lon": 107.387657
+    }
+  },
+  {
+    "id": "wuhai",
+    "name": "乌海",
+    "enName": "Wuhai",
+    "province": "内蒙古",
+    "country": "中国",
+    "zucheCityId": "58",
+    "ehiCityId": null,
+    "code": "150300",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 39.655388,
+      "lon": 106.794249
+    }
+  },
+  {
+    "id": "eerduosi",
+    "name": "鄂尔多斯",
+    "enName": "Eerduosi",
+    "province": "内蒙古",
+    "country": "中国",
+    "zucheCityId": "59",
+    "ehiCityId": null,
+    "code": "150600",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 39.608266,
+      "lon": 109.781327
+    }
+  },
+  {
+    "id": "alashanmeng",
+    "name": "阿拉善盟",
+    "enName": "Alashanmeng",
+    "province": "内蒙古",
+    "country": "中国",
+    "zucheCityId": "60",
+    "ehiCityId": null,
+    "code": "152900",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 38.851892,
+      "lon": 105.728969
+    }
+  },
+  {
+    "id": "hulunbeier",
+    "name": "呼伦贝尔",
+    "enName": "Hulunbeier",
+    "province": "内蒙古",
+    "country": "中国",
+    "zucheCityId": "61",
+    "ehiCityId": null,
+    "code": "150700",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 49.211574,
+      "lon": 119.765744
+    }
+  },
+  {
+    "id": "chifeng",
+    "name": "赤峰",
+    "enName": "Chifeng",
+    "province": "内蒙古",
+    "country": "中国",
+    "zucheCityId": "64",
+    "ehiCityId": null,
+    "code": "150400",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 42.257817,
+      "lon": 118.886856
+    }
+  },
+  {
+    "id": "tongliao",
+    "name": "通辽",
+    "enName": "Tongliao",
+    "province": "内蒙古",
+    "country": "中国",
+    "zucheCityId": "65",
+    "ehiCityId": null,
+    "code": "150500",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 43.65289,
+      "lon": 122.243444
+    }
+  },
+  {
+    "id": "tieling",
+    "name": "铁岭",
+    "enName": "Tieling",
+    "province": "辽宁",
+    "country": "中国",
+    "zucheCityId": "66",
+    "ehiCityId": null,
+    "code": "211200",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 42.223769,
+      "lon": 123.726166
+    }
+  },
+  {
+    "id": "fushun",
+    "name": "抚顺",
+    "enName": "Fushun",
+    "province": "辽宁",
+    "country": "中国",
+    "zucheCityId": "67",
+    "ehiCityId": 5,
+    "code": "210400",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 41.880872,
+      "lon": 123.957208
+    }
+  },
+  {
+    "id": "chaoyang",
+    "name": "朝阳",
+    "enName": "Chaoyang",
+    "province": "辽宁",
+    "country": "中国",
+    "zucheCityId": "68",
+    "ehiCityId": null,
+    "code": "211300",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 41.573734,
+      "lon": 120.450372
+    }
+  },
+  {
+    "id": "fuxin",
+    "name": "阜新",
+    "enName": "Fuxin",
+    "province": "辽宁",
+    "country": "中国",
+    "zucheCityId": "70",
+    "ehiCityId": null,
+    "code": "210900",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 42.021619,
+      "lon": 121.670323
+    }
+  },
+  {
+    "id": "panjin",
+    "name": "盘锦",
+    "enName": "Panjin",
+    "province": "辽宁",
+    "country": "中国",
+    "zucheCityId": "72",
+    "ehiCityId": null,
+    "code": "211100",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 41.119997,
+      "lon": 122.070714
+    }
+  },
+  {
+    "id": "dandong",
+    "name": "丹东",
+    "enName": "Dandong",
+    "province": "辽宁",
+    "country": "中国",
+    "zucheCityId": "76",
+    "ehiCityId": 5,
+    "code": "210600",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 40.000499,
+      "lon": 124.354706
+    }
+  },
+  {
+    "id": "songyuan",
+    "name": "松原",
+    "enName": "Songyuan",
+    "province": "吉林",
+    "country": "中国",
+    "zucheCityId": "79",
+    "ehiCityId": null,
+    "code": "220700",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 45.141789,
+      "lon": 124.825117
+    }
+  },
+  {
+    "id": "siping",
+    "name": "四平",
+    "enName": "Siping",
+    "province": "吉林",
+    "country": "中国",
+    "zucheCityId": "80",
+    "ehiCityId": null,
+    "code": "220300",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 43.166419,
+      "lon": 124.350398
+    }
+  },
+  {
+    "id": "liaoyuan",
+    "name": "辽源",
+    "enName": "Liaoyuan",
+    "province": "吉林",
+    "country": "中国",
+    "zucheCityId": "81",
+    "ehiCityId": null,
+    "code": "220400",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 42.887918,
+      "lon": 125.143532
+    }
+  },
+  {
+    "id": "tonghua",
+    "name": "通化",
+    "enName": "Tonghua",
+    "province": "吉林",
+    "country": "中国",
+    "zucheCityId": "83",
+    "ehiCityId": null,
+    "code": "220500",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 41.728401,
+      "lon": 125.939697
+    }
+  },
+  {
+    "id": "qiqihaer",
+    "name": "齐齐哈尔",
+    "enName": "Qiqihaer",
+    "province": "黑龙江",
+    "country": "中国",
+    "zucheCityId": "86",
+    "ehiCityId": null,
+    "code": "230200",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 47.354348,
+      "lon": 123.918186
+    }
+  },
+  {
+    "id": "daqing",
+    "name": "大庆",
+    "enName": "Daqing",
+    "province": "黑龙江",
+    "country": "中国",
+    "zucheCityId": "87",
+    "ehiCityId": null,
+    "code": "230600",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 46.589309,
+      "lon": 125.103784
+    }
+  },
+  {
+    "id": "suihua",
+    "name": "绥化",
+    "enName": "Suihua",
+    "province": "黑龙江",
+    "country": "中国",
+    "zucheCityId": "89",
+    "ehiCityId": null,
+    "code": "231200",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 46.653845,
+      "lon": 126.968887
+    }
+  },
+  {
+    "id": "qitaihe",
+    "name": "七台河",
+    "enName": "Qitaihe",
+    "province": "黑龙江",
+    "country": "中国",
+    "zucheCityId": "90",
+    "ehiCityId": null,
+    "code": "230900",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 45.771726,
+      "lon": 131.003138
+    }
+  },
+  {
+    "id": "jixi",
+    "name": "鸡西",
+    "enName": "Jixi",
+    "province": "黑龙江",
+    "country": "中国",
+    "zucheCityId": "91",
+    "ehiCityId": null,
+    "code": "230300",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 45.295075,
+      "lon": 130.969333
+    }
+  },
+  {
+    "id": "heihe",
+    "name": "黑河",
+    "enName": "Heihe",
+    "province": "黑龙江",
+    "country": "中国",
+    "zucheCityId": "92",
+    "ehiCityId": null,
+    "code": "231100",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 50.245329,
+      "lon": 127.52856
+    }
+  },
+  {
+    "id": "hegang",
+    "name": "鹤岗",
+    "enName": "Hegang",
+    "province": "黑龙江",
+    "country": "中国",
+    "zucheCityId": "94",
+    "ehiCityId": null,
+    "code": "230400",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 47.349916,
+      "lon": 130.297964
+    }
+  },
+  {
+    "id": "jiamusi",
+    "name": "佳木斯",
+    "enName": "Jiamusi",
+    "province": "黑龙江",
+    "country": "中国",
+    "zucheCityId": "95",
+    "ehiCityId": null,
+    "code": "230800",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 46.799922,
+      "lon": 130.318917
+    }
+  },
+  {
+    "id": "shuangyashan",
+    "name": "双鸭山",
+    "enName": "Shuangyashan",
+    "province": "黑龙江",
+    "country": "中国",
+    "zucheCityId": "96",
+    "ehiCityId": null,
+    "code": "230500",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 46.646508,
+      "lon": 131.159133
+    }
+  },
+  {
+    "id": "lianyungang",
+    "name": "连云港",
+    "enName": "Lianyungang",
+    "province": "江苏",
+    "country": "中国",
+    "zucheCityId": "118",
+    "ehiCityId": null,
+    "code": "320700",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 34.596653,
+      "lon": 119.221611
+    }
+  },
+  {
+    "id": "yangzhou",
+    "name": "扬州",
+    "enName": "Yangzhou",
+    "province": "江苏",
+    "country": "中国",
+    "zucheCityId": "120",
+    "ehiCityId": 5,
+    "code": "321000",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 32.39421,
+      "lon": 119.412966
+    }
+  },
+  {
+    "id": "suqian",
+    "name": "宿迁",
+    "enName": "Suqian",
+    "province": "江苏",
+    "country": "中国",
+    "zucheCityId": "123",
+    "ehiCityId": null,
+    "code": "321300",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 33.963232,
+      "lon": 118.275198
+    }
+  },
+  {
+    "id": "yancheng",
+    "name": "盐城",
+    "enName": "Yancheng",
+    "province": "江苏",
+    "country": "中国",
+    "zucheCityId": "125",
+    "ehiCityId": 5,
+    "code": "320900",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 33.347382,
+      "lon": 120.163561
+    }
+  },
+  {
+    "id": "taizhoujiangsu",
+    "name": "泰州",
+    "enName": "Taizhoujiangsu",
+    "province": "江苏",
+    "country": "中国",
+    "zucheCityId": "126",
+    "ehiCityId": null,
+    "code": "321200",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 32.455778,
+      "lon": 119.923116
+    }
+  },
+  {
+    "id": "shaoxing",
+    "name": "绍兴",
+    "enName": "Shaoxing",
+    "province": "浙江",
+    "country": "中国",
+    "zucheCityId": "128",
+    "ehiCityId": 5,
+    "code": "330600",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 30.029752,
+      "lon": 120.580232
+    }
+  },
+  {
+    "id": "jinhua",
+    "name": "金华",
+    "enName": "Jinhua",
+    "province": "浙江",
+    "country": "中国",
+    "zucheCityId": "129",
+    "ehiCityId": 5,
+    "code": "330700",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 29.079059,
+      "lon": 119.647444
+    }
+  },
+  {
+    "id": "huzhou",
+    "name": "湖州",
+    "enName": "Huzhou",
+    "province": "浙江",
+    "country": "中国",
+    "zucheCityId": "130",
+    "ehiCityId": null,
+    "code": "330500",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 30.894348,
+      "lon": 120.086823
+    }
+  },
+  {
+    "id": "jiaxing",
+    "name": "嘉兴",
+    "enName": "Jiaxing",
+    "province": "浙江",
+    "country": "中国",
+    "zucheCityId": "131",
+    "ehiCityId": 5,
+    "code": "330400",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 30.746129,
+      "lon": 120.755486
+    }
+  },
+  {
+    "id": "zhoushan",
+    "name": "舟山",
+    "enName": "Zhoushan",
+    "province": "浙江",
+    "country": "中国",
+    "zucheCityId": "132",
+    "ehiCityId": null,
+    "code": "330900",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 29.985295,
+      "lon": 122.207215
+    }
+  },
+  {
+    "id": "quzhou",
+    "name": "衢州",
+    "enName": "Quzhou",
+    "province": "浙江",
+    "country": "中国",
+    "zucheCityId": "133",
+    "ehiCityId": null,
+    "code": "330800",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 28.970079,
+      "lon": 118.859457
+    }
+  },
+  {
+    "id": "taizhou",
+    "name": "台州",
+    "enName": "Taizhou",
+    "province": "浙江",
+    "country": "中国",
+    "zucheCityId": "134",
+    "ehiCityId": null,
+    "code": "331000",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 28.656386,
+      "lon": 121.420757
+    }
+  },
+  {
+    "id": "lishui",
+    "name": "丽水",
+    "enName": "Lishui",
+    "province": "浙江",
+    "country": "中国",
+    "zucheCityId": "135",
+    "ehiCityId": null,
+    "code": "331100",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 28.46763,
+      "lon": 119.922796
+    }
+  },
+  {
+    "id": "wuhu",
+    "name": "芜湖",
+    "enName": "Wuhu",
+    "province": "安徽",
+    "country": "中国",
+    "zucheCityId": "136",
+    "ehiCityId": 5,
+    "code": "340200",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 31.352859,
+      "lon": 118.432941
+    }
+  },
+  {
+    "id": "bengbu",
+    "name": "蚌埠",
+    "enName": "Bengbu",
+    "province": "安徽",
+    "country": "中国",
+    "zucheCityId": "137",
+    "ehiCityId": 5,
+    "code": "340300",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 32.916287,
+      "lon": 117.389719
+    }
+  },
+  {
+    "id": "suzhouanhui",
+    "name": "宿州",
+    "enName": "Suzhouanhui",
+    "province": "安徽",
+    "country": "中国",
+    "zucheCityId": "138",
+    "ehiCityId": null,
+    "code": "341300",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 33.646373,
+      "lon": 116.964356
+    }
+  },
+  {
+    "id": "huaibei",
+    "name": "淮北",
+    "enName": "Huaibei",
+    "province": "安徽",
+    "country": "中国",
+    "zucheCityId": "139",
+    "ehiCityId": null,
+    "code": "340600",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 33.955844,
+      "lon": 116.798265
+    }
+  },
+  {
+    "id": "huainan",
+    "name": "淮南",
+    "enName": "Huainan",
+    "province": "安徽",
+    "country": "中国",
+    "zucheCityId": "140",
+    "ehiCityId": null,
+    "code": "340400",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 32.625478,
+      "lon": 116.999932
+    }
+  },
+  {
+    "id": "bozhou",
+    "name": "亳州",
+    "enName": "Bozhou",
+    "province": "安徽",
+    "country": "中国",
+    "zucheCityId": "141",
+    "ehiCityId": null,
+    "code": "341600",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 33.844582,
+      "lon": 115.778676
+    }
+  },
+  {
+    "id": "fuyanganhui",
+    "name": "阜阳",
+    "enName": "Fuyanganhui",
+    "province": "安徽",
+    "country": "中国",
+    "zucheCityId": "142",
+    "ehiCityId": null,
+    "code": "341200",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 32.890124,
+      "lon": 115.814204
+    }
+  },
+  {
+    "id": "xuancheng",
+    "name": "宣城",
+    "enName": "Xuancheng",
+    "province": "安徽",
+    "country": "中国",
+    "zucheCityId": "145",
+    "ehiCityId": null,
+    "code": "341800",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 30.940718,
+      "lon": 118.758816
+    }
+  },
+  {
+    "id": "luan",
+    "name": "六安",
+    "enName": "Luan",
+    "province": "安徽",
+    "country": "中国",
+    "zucheCityId": "146",
+    "ehiCityId": 5,
+    "code": "341500",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 31.733699,
+      "lon": 116.521854
+    }
+  },
+  {
+    "id": "anqing",
+    "name": "安庆",
+    "enName": "Anqing",
+    "province": "安徽",
+    "country": "中国",
+    "zucheCityId": "147",
+    "ehiCityId": null,
+    "code": "340800",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 30.543494,
+      "lon": 117.063754
+    }
+  },
+  {
+    "id": "chuzhou",
+    "name": "滁州",
+    "enName": "Chuzhou",
+    "province": "安徽",
+    "country": "中国",
+    "zucheCityId": "150",
+    "ehiCityId": null,
+    "code": "341100",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 32.301556,
+      "lon": 118.317106
+    }
+  },
+  {
+    "id": "nanping",
+    "name": "南平",
+    "enName": "Nanping",
+    "province": "福建",
+    "country": "中国",
+    "zucheCityId": "152",
+    "ehiCityId": null,
+    "code": "350700",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 26.641768,
+      "lon": 118.177708
+    }
+  },
+  {
+    "id": "ningde",
+    "name": "宁德",
+    "enName": "Ningde",
+    "province": "福建",
+    "country": "中国",
+    "zucheCityId": "153",
+    "ehiCityId": null,
+    "code": "350900",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 26.665617,
+      "lon": 119.547932
+    }
+  },
+  {
+    "id": "sanming",
+    "name": "三明",
+    "enName": "Sanming",
+    "province": "福建",
+    "country": "中国",
+    "zucheCityId": "154",
+    "ehiCityId": null,
+    "code": "350400",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 26.263406,
+      "lon": 117.638678
+    }
+  },
+  {
+    "id": "xinyu",
+    "name": "新余",
+    "enName": "Xinyu",
+    "province": "江西",
+    "country": "中国",
+    "zucheCityId": "158",
+    "ehiCityId": null,
+    "code": "360500",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 27.817808,
+      "lon": 114.917346
+    }
+  },
+  {
+    "id": "yichunjiangxi",
+    "name": "宜春",
+    "enName": "yichunjiangxi",
+    "province": "江西",
+    "country": "中国",
+    "zucheCityId": "159",
+    "ehiCityId": null,
+    "code": "360900",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 27.815619,
+      "lon": 114.416778
+    }
+  },
+  {
+    "id": "jian",
+    "name": "吉安",
+    "enName": "Jian",
+    "province": "江西",
+    "country": "中国",
+    "zucheCityId": "160",
+    "ehiCityId": 5,
+    "code": "360800",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 27.113443,
+      "lon": 114.992509
+    }
+  },
+  {
+    "id": "jiujiang",
+    "name": "九江",
+    "enName": "Jiujiang",
+    "province": "江西",
+    "country": "中国",
+    "zucheCityId": "161",
+    "ehiCityId": 5,
+    "code": "360400",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 29.705077,
+      "lon": 116.00193
+    }
+  },
+  {
+    "id": "shangrao",
+    "name": "上饶",
+    "enName": "Shangrao",
+    "province": "江西",
+    "country": "中国",
+    "zucheCityId": "162",
+    "ehiCityId": 5,
+    "code": "361100",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 28.454863,
+      "lon": 117.943433
+    }
+  },
+  {
+    "id": "jingdezhen",
+    "name": "景德镇",
+    "enName": "Jingdezhen",
+    "province": "江西",
+    "country": "中国",
+    "zucheCityId": "163",
+    "ehiCityId": null,
+    "code": "360200",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 29.268835,
+      "lon": 117.178419
+    }
+  },
+  {
+    "id": "fuzhoujiangxi",
+    "name": "抚州",
+    "enName": "Fuzhoujiangxi",
+    "province": "江西",
+    "country": "中国",
+    "zucheCityId": "164",
+    "ehiCityId": null,
+    "code": "361000",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 27.949217,
+      "lon": 116.358181
+    }
+  },
+  {
+    "id": "yingtan",
+    "name": "鹰潭",
+    "enName": "Yingtan",
+    "province": "江西",
+    "country": "中国",
+    "zucheCityId": "165",
+    "ehiCityId": null,
+    "code": "360600",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 28.260189,
+      "lon": 117.069202
+    }
+  },
+  {
+    "id": "pingxiang",
+    "name": "萍乡",
+    "enName": "Pingxiang",
+    "province": "江西",
+    "country": "中国",
+    "zucheCityId": "166",
+    "ehiCityId": null,
+    "code": "360300",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 27.622768,
+      "lon": 113.854556
+    }
+  },
+  {
+    "id": "liaocheng",
+    "name": "聊城",
+    "enName": "Liaocheng",
+    "province": "山东",
+    "country": "中国",
+    "zucheCityId": "168",
+    "ehiCityId": null,
+    "code": "371500",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 36.456703,
+      "lon": 115.985371
+    }
+  },
+  {
+    "id": "binzhou",
+    "name": "滨州",
+    "enName": "Binzhou",
+    "province": "山东",
+    "country": "中国",
+    "zucheCityId": "169",
+    "ehiCityId": null,
+    "code": "371600",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 37.38199,
+      "lon": 117.970703
+    }
+  },
+  {
+    "id": "dongying",
+    "name": "东营",
+    "enName": "Dongying",
+    "province": "山东",
+    "country": "中国",
+    "zucheCityId": "170",
+    "ehiCityId": null,
+    "code": "370500",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 37.434751,
+      "lon": 118.674767
+    }
+  },
+  {
+    "id": "taian",
+    "name": "泰安",
+    "enName": "Taian",
+    "province": "山东",
+    "country": "中国",
+    "zucheCityId": "171",
+    "ehiCityId": null,
+    "code": "370900",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 36.200252,
+      "lon": 117.087614
+    }
+  },
+  {
+    "id": "zibo",
+    "name": "淄博",
+    "enName": "Zibo",
+    "province": "山东",
+    "country": "中国",
+    "zucheCityId": "173",
+    "ehiCityId": 5,
+    "code": "370300",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 36.813487,
+      "lon": 118.054927
+    }
+  },
+  {
+    "id": "weifang",
+    "name": "潍坊",
+    "enName": "Weifang",
+    "province": "山东",
+    "country": "中国",
+    "zucheCityId": "174",
+    "ehiCityId": 5,
+    "code": "370700",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 36.706774,
+      "lon": 119.161755
+    }
+  },
+  {
+    "id": "linyi",
+    "name": "临沂",
+    "enName": "Linyi",
+    "province": "山东",
+    "country": "中国",
+    "zucheCityId": "177",
+    "ehiCityId": null,
+    "code": "371300",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 35.104672,
+      "lon": 118.356448
+    }
+  },
+  {
+    "id": "heze",
+    "name": "菏泽",
+    "enName": "Heze",
+    "province": "山东",
+    "country": "中国",
+    "zucheCityId": "179",
+    "ehiCityId": null,
+    "code": "371700",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 35.23375,
+      "lon": 115.480656
+    }
+  },
+  {
+    "id": "jining",
+    "name": "济宁",
+    "enName": "Jining",
+    "province": "山东",
+    "country": "中国",
+    "zucheCityId": "180",
+    "ehiCityId": null,
+    "code": "370800",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 35.414921,
+      "lon": 116.587098
+    }
+  },
+  {
+    "id": "zaozhuang",
+    "name": "枣庄",
+    "enName": "Zaozhuang",
+    "province": "山东",
+    "country": "中国",
+    "zucheCityId": "181",
+    "ehiCityId": null,
+    "code": "370400",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 34.810487,
+      "lon": 117.323725
+    }
+  },
+  {
+    "id": "kaifeng",
+    "name": "开封",
+    "enName": "Kaifeng",
+    "province": "河南",
+    "country": "中国",
+    "zucheCityId": "183",
+    "ehiCityId": null,
+    "code": "410200",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 34.797239,
+      "lon": 114.307581
+    }
+  },
+  {
+    "id": "pingdingshan",
+    "name": "平顶山",
+    "enName": "Pingdingshan",
+    "province": "河南",
+    "country": "中国",
+    "zucheCityId": "184",
+    "ehiCityId": null,
+    "code": "410400",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 33.766169,
+      "lon": 113.192661
+    }
+  },
+  {
+    "id": "xuchang",
+    "name": "许昌",
+    "enName": "Xuchang",
+    "province": "河南",
+    "country": "中国",
+    "zucheCityId": "185",
+    "ehiCityId": 5,
+    "code": "411000",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 34.035506,
+      "lon": 113.85264
+    }
+  },
+  {
+    "id": "nanyang",
+    "name": "南阳",
+    "enName": "Nanyang",
+    "province": "河南",
+    "country": "中国",
+    "zucheCityId": "187",
+    "ehiCityId": null,
+    "code": "411300",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 32.990833,
+      "lon": 112.528321
+    }
+  },
+  {
+    "id": "sanmenxia",
+    "name": "三门峡",
+    "enName": "Sanmenxia",
+    "province": "河南",
+    "country": "中国",
+    "zucheCityId": "188",
+    "ehiCityId": null,
+    "code": "411200",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 34.772493,
+      "lon": 111.200135
+    }
+  },
+  {
+    "id": "zhoukou",
+    "name": "周口",
+    "enName": "Zhoukou",
+    "province": "河南",
+    "country": "中国",
+    "zucheCityId": "189",
+    "ehiCityId": null,
+    "code": "411600",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 33.626149,
+      "lon": 114.696951
+    }
+  },
+  {
+    "id": "shangqiu",
+    "name": "商丘",
+    "enName": "Shangqiu",
+    "province": "河南",
+    "country": "中国",
+    "zucheCityId": "190",
+    "ehiCityId": null,
+    "code": "411400",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 34.414172,
+      "lon": 115.65637
+    }
+  },
+  {
+    "id": "jiaozuo",
+    "name": "焦作",
+    "enName": "Jiaozuo",
+    "province": "河南",
+    "country": "中国",
+    "zucheCityId": "191",
+    "ehiCityId": null,
+    "code": "410800",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 35.215892,
+      "lon": 113.241823
+    }
+  },
+  {
+    "id": "anyang",
+    "name": "安阳",
+    "enName": "Anyang",
+    "province": "河南",
+    "country": "中国",
+    "zucheCityId": "193",
+    "ehiCityId": null,
+    "code": "410500",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 36.097577,
+      "lon": 114.392392
+    }
+  },
+  {
+    "id": "hebi",
+    "name": "鹤壁",
+    "enName": "Hebi",
+    "province": "河南",
+    "country": "中国",
+    "zucheCityId": "194",
+    "ehiCityId": null,
+    "code": "410600",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 35.747225,
+      "lon": 114.297272
+    }
+  },
+  {
+    "id": "xinxiang",
+    "name": "新乡",
+    "enName": "Xinxiang",
+    "province": "河南",
+    "country": "中国",
+    "zucheCityId": "195",
+    "ehiCityId": null,
+    "code": "410700",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 35.303004,
+      "lon": 113.9268
+    }
+  },
+  {
+    "id": "zhumadian",
+    "name": "驻马店",
+    "enName": "Zhumadian",
+    "province": "河南",
+    "country": "中国",
+    "zucheCityId": "196",
+    "ehiCityId": null,
+    "code": "411700",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 33.011529,
+      "lon": 114.022298
+    }
+  },
+  {
+    "id": "xinyang",
+    "name": "信阳",
+    "enName": "Xinyang",
+    "province": "河南",
+    "country": "中国",
+    "zucheCityId": "197",
+    "ehiCityId": null,
+    "code": "411500",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 32.146983,
+      "lon": 114.091023
+    }
+  },
+  {
+    "id": "xiaogan",
+    "name": "孝感",
+    "enName": "Xiaogan",
+    "province": "湖北",
+    "country": "中国",
+    "zucheCityId": "198",
+    "ehiCityId": null,
+    "code": "420900",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 30.924568,
+      "lon": 113.916902
+    }
+  },
+  {
+    "id": "shiyan",
+    "name": "十堰",
+    "enName": "Shiyan",
+    "province": "湖北",
+    "country": "中国",
+    "zucheCityId": "199",
+    "ehiCityId": null,
+    "code": "420300",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 32.629397,
+      "lon": 110.79799
+    }
+  },
+  {
+    "id": "jingmen",
+    "name": "荆门",
+    "enName": "Jingmen",
+    "province": "湖北",
+    "country": "中国",
+    "zucheCityId": "202",
+    "ehiCityId": 5,
+    "code": "420800",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 31.035423,
+      "lon": 112.199265
+    }
+  },
+  {
+    "id": "suizhou",
+    "name": "随州",
+    "enName": "Suizhou",
+    "province": "湖北",
+    "country": "中国",
+    "zucheCityId": "203",
+    "ehiCityId": null,
+    "code": "421300",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 31.690215,
+      "lon": 113.382458
+    }
+  },
+  {
+    "id": "xianning",
+    "name": "咸宁",
+    "enName": "Xianning",
+    "province": "湖北",
+    "country": "中国",
+    "zucheCityId": "204",
+    "ehiCityId": 5,
+    "code": "421200",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 29.841443,
+      "lon": 114.322492
+    }
+  },
+  {
+    "id": "huanggang",
+    "name": "黄冈",
+    "enName": "Huanggang",
+    "province": "湖北",
+    "country": "中国",
+    "zucheCityId": "205",
+    "ehiCityId": null,
+    "code": "421100",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 30.453905,
+      "lon": 114.872316
+    }
+  },
+  {
+    "id": "ezhou",
+    "name": "鄂州",
+    "enName": "ezhou",
+    "province": "湖北",
+    "country": "中国",
+    "zucheCityId": "206",
+    "ehiCityId": null,
+    "code": "420700",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 30.39194,
+      "lon": 114.894843
+    }
+  },
+  {
+    "id": "huangshi",
+    "name": "黄石",
+    "enName": "Huangshi",
+    "province": "湖北",
+    "country": "中国",
+    "zucheCityId": "207",
+    "ehiCityId": null,
+    "code": "420200",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 30.199652,
+      "lon": 115.03852
+    }
+  },
+  {
+    "id": "jingzhou",
+    "name": "荆州",
+    "enName": "Jingzhou",
+    "province": "湖北",
+    "country": "中国",
+    "zucheCityId": "208",
+    "ehiCityId": null,
+    "code": "421000",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 30.335165,
+      "lon": 112.239741
+    }
+  },
+  {
+    "id": "tianmen",
+    "name": "天门",
+    "enName": "Tianmen",
+    "province": "湖北",
+    "country": "中国",
+    "zucheCityId": "210",
+    "ehiCityId": null,
+    "code": "429006",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 30.661214,
+      "lon": 113.175786
+    }
+  },
+  {
+    "id": "enshi",
+    "name": "恩施",
+    "enName": "Enshi",
+    "province": "湖北",
+    "country": "中国",
+    "zucheCityId": "212",
+    "ehiCityId": null,
+    "code": "422800",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 30.272156,
+      "lon": 109.488172
+    }
+  },
+  {
+    "id": "yueyang",
+    "name": "岳阳",
+    "enName": "Yueyang",
+    "province": "湖南",
+    "country": "中国",
+    "zucheCityId": "214",
+    "ehiCityId": 5,
+    "code": "430600",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 29.357104,
+      "lon": 113.128958
+    }
+  },
+  {
+    "id": "xiangxi",
+    "name": "湘西土家族苗族自治州",
+    "enName": "Xiangxi",
+    "province": "湖南",
+    "country": "中国",
+    "zucheCityId": "215",
+    "ehiCityId": null,
+    "code": "433100",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 28.311947,
+      "lon": 109.739172
+    }
+  },
+  {
+    "id": "changde",
+    "name": "常德",
+    "enName": "Changde",
+    "province": "湖南",
+    "country": "中国",
+    "zucheCityId": "217",
+    "ehiCityId": 5,
+    "code": "430700",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 29.031673,
+      "lon": 111.698497
+    }
+  },
+  {
+    "id": "yiyang",
+    "name": "益阳",
+    "enName": "Yiyang",
+    "province": "湖南",
+    "country": "中国",
+    "zucheCityId": "218",
+    "ehiCityId": null,
+    "code": "430900",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 28.55386,
+      "lon": 112.35518
+    }
+  },
+  {
+    "id": "loudi",
+    "name": "娄底",
+    "enName": "Loudi",
+    "province": "湖南",
+    "country": "中国",
+    "zucheCityId": "219",
+    "ehiCityId": null,
+    "code": "431300",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 27.700062,
+      "lon": 111.993497
+    }
+  },
+  {
+    "id": "xiangtan",
+    "name": "湘潭",
+    "enName": "Xiangtan",
+    "province": "湖南",
+    "country": "中国",
+    "zucheCityId": "220",
+    "ehiCityId": 5,
+    "code": "430300",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 27.829738,
+      "lon": 112.944049
+    }
+  },
+  {
+    "id": "hengyang",
+    "name": "衡阳",
+    "enName": "Hengyang",
+    "province": "湖南",
+    "country": "中国",
+    "zucheCityId": "221",
+    "ehiCityId": 5,
+    "code": "430400",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 26.89323,
+      "lon": 112.571997
+    }
+  },
+  {
+    "id": "zhuzhou",
+    "name": "株洲",
+    "enName": "Zhuzhou",
+    "province": "湖南",
+    "country": "中国",
+    "zucheCityId": "222",
+    "ehiCityId": 5,
+    "code": "430200",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 27.82755,
+      "lon": 113.134002
+    }
+  },
+  {
+    "id": "yongzhou",
+    "name": "永州",
+    "enName": "Yongzhou",
+    "province": "湖南",
+    "country": "中国",
+    "zucheCityId": "223",
+    "ehiCityId": null,
+    "code": "431100",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 26.420394,
+      "lon": 111.613445
+    }
+  },
+  {
+    "id": "chenzhou",
+    "name": "郴州",
+    "enName": "Chenzhou",
+    "province": "湖南",
+    "country": "中国",
+    "zucheCityId": "224",
+    "ehiCityId": null,
+    "code": "431000",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 25.770509,
+      "lon": 113.014717
+    }
+  },
+  {
+    "id": "huaihua",
+    "name": "怀化",
+    "enName": "Huaihua",
+    "province": "湖南",
+    "country": "中国",
+    "zucheCityId": "225",
+    "ehiCityId": null,
+    "code": "431200",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 27.554978,
+      "lon": 109.998488
+    }
+  },
+  {
+    "id": "shaoyang",
+    "name": "邵阳",
+    "enName": "Shaoyang",
+    "province": "湖南",
+    "country": "中国",
+    "zucheCityId": "226",
+    "ehiCityId": null,
+    "code": "430500",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 27.238892,
+      "lon": 111.467791
+    }
+  },
+  {
+    "id": "zhongshan",
+    "name": "中山",
+    "enName": "Zhongshan",
+    "province": "广东",
+    "country": "中国",
+    "zucheCityId": "228",
+    "ehiCityId": 5,
+    "code": "442000",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 22.517645,
+      "lon": 113.392782
+    }
+  },
+  {
+    "id": "qingyuan",
+    "name": "清远",
+    "enName": "Qingyuan",
+    "province": "广东",
+    "country": "中国",
+    "zucheCityId": "230",
+    "ehiCityId": null,
+    "code": "441800",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 23.681763,
+      "lon": 113.056031
+    }
+  },
+  {
+    "id": "huizhou",
+    "name": "惠州",
+    "enName": "Huizhou",
+    "province": "广东",
+    "country": "中国",
+    "zucheCityId": "231",
+    "ehiCityId": 5,
+    "code": "441300",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 23.111847,
+      "lon": 114.416196
+    }
+  },
+  {
+    "id": "shaoguan",
+    "name": "韶关",
+    "enName": "Shaoguan",
+    "province": "广东",
+    "country": "中国",
+    "zucheCityId": "232",
+    "ehiCityId": 5,
+    "code": "440200",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 24.810403,
+      "lon": 113.597522
+    }
+  },
+  {
+    "id": "meizhou",
+    "name": "梅州",
+    "enName": "Meizhou",
+    "province": "广东",
+    "country": "中国",
+    "zucheCityId": "234",
+    "ehiCityId": 5,
+    "code": "441400",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 24.288615,
+      "lon": 116.122238
+    }
+  },
+  {
+    "id": "chaozhou",
+    "name": "潮州",
+    "enName": "Chaozhou",
+    "province": "广东",
+    "country": "中国",
+    "zucheCityId": "235",
+    "ehiCityId": null,
+    "code": "445100",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 23.65695,
+      "lon": 116.622603
+    }
+  },
+  {
+    "id": "jieyang",
+    "name": "揭阳",
+    "enName": "Jieyang",
+    "province": "广东",
+    "country": "中国",
+    "zucheCityId": "236",
+    "ehiCityId": null,
+    "code": "445200",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 23.549993,
+      "lon": 116.372831
+    }
+  },
+  {
+    "id": "shantou",
+    "name": "汕头",
+    "enName": "Shantou",
+    "province": "广东",
+    "country": "中国",
+    "zucheCityId": "237",
+    "ehiCityId": 5,
+    "code": "440500",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 23.354091,
+      "lon": 116.681972
+    }
+  },
+  {
+    "id": "yunfu",
+    "name": "云浮",
+    "enName": "Yunfu",
+    "province": "广东",
+    "country": "中国",
+    "zucheCityId": "239",
+    "ehiCityId": null,
+    "code": "445300",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 22.915094,
+      "lon": 112.044491
+    }
+  },
+  {
+    "id": "yangjiang",
+    "name": "阳江",
+    "enName": "Yangjiang",
+    "province": "广东",
+    "country": "中国",
+    "zucheCityId": "240",
+    "ehiCityId": 5,
+    "code": "441700",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 21.857958,
+      "lon": 111.982232
+    }
+  },
+  {
+    "id": "jiangmen",
+    "name": "江门",
+    "enName": "Jiangmen",
+    "province": "广东",
+    "country": "中国",
+    "zucheCityId": "241",
+    "ehiCityId": 5,
+    "code": "440700",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 22.578738,
+      "lon": 113.081901
+    }
+  },
+  {
+    "id": "qinzhou",
+    "name": "钦州",
+    "enName": "Qinzhou",
+    "province": "广西",
+    "country": "中国",
+    "zucheCityId": "244",
+    "ehiCityId": null,
+    "code": "450700",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 21.979933,
+      "lon": 108.654146
+    }
+  },
+  {
+    "id": "beihai",
+    "name": "北海",
+    "enName": "Beihai",
+    "province": "广西",
+    "country": "中国",
+    "zucheCityId": "245",
+    "ehiCityId": null,
+    "code": "450500",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 21.481254,
+      "lon": 109.119927
+    }
+  },
+  {
+    "id": "liuzhou",
+    "name": "柳州",
+    "enName": "Liuzhou",
+    "province": "广西",
+    "country": "中国",
+    "zucheCityId": "246",
+    "ehiCityId": 5,
+    "code": "450200",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 24.325502,
+      "lon": 109.415953
+    }
+  },
+  {
+    "id": "guigang",
+    "name": "贵港",
+    "enName": "Guigang",
+    "province": "广西",
+    "country": "中国",
+    "zucheCityId": "248",
+    "ehiCityId": null,
+    "code": "450800",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 23.11153,
+      "lon": 109.598926
+    }
+  },
+  {
+    "id": "yulinguangxi",
+    "name": "玉林",
+    "enName": "yulinguangxi",
+    "province": "广西",
+    "country": "中国",
+    "zucheCityId": "249",
+    "ehiCityId": null,
+    "code": "450900",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 22.636379,
+      "lon": 110.164756
+    }
+  },
+  {
+    "id": "hezhou",
+    "name": "贺州",
+    "enName": "Hezhou",
+    "province": "广西",
+    "country": "中国",
+    "zucheCityId": "250",
+    "ehiCityId": null,
+    "code": "451100",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 24.403582,
+      "lon": 111.566694
+    }
+  },
+  {
+    "id": "wuzhou",
+    "name": "梧州",
+    "enName": "Wuzhou",
+    "province": "广西",
+    "country": "中国",
+    "zucheCityId": "251",
+    "ehiCityId": null,
+    "code": "450400",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 23.476962,
+      "lon": 111.279115
+    }
+  },
+  {
+    "id": "baise",
+    "name": "百色",
+    "enName": "Baise",
+    "province": "广西",
+    "country": "中国",
+    "zucheCityId": "252",
+    "ehiCityId": null,
+    "code": "451000",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 23.902333,
+      "lon": 106.618201
+    }
+  },
+  {
+    "id": "chongzuo",
+    "name": "崇左",
+    "enName": "Chongzuo",
+    "province": "广西",
+    "country": "中国",
+    "zucheCityId": "253",
+    "ehiCityId": null,
+    "code": "451400",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 22.376532,
+      "lon": 107.364711
+    }
+  },
+  {
+    "id": "hechi",
+    "name": "河池",
+    "enName": "Hechi",
+    "province": "广西",
+    "country": "中国",
+    "zucheCityId": "254",
+    "ehiCityId": null,
+    "code": "451200",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 24.692931,
+      "lon": 108.085261
+    }
+  },
+  {
+    "id": "laibin",
+    "name": "来宾",
+    "enName": "Laibin",
+    "province": "广西",
+    "country": "中国",
+    "zucheCityId": "255",
+    "ehiCityId": null,
+    "code": "451300",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 23.750306,
+      "lon": 109.221465
+    }
+  },
+  {
+    "id": "liangshan",
+    "name": "凉山",
+    "enName": "Liangshan",
+    "province": "四川",
+    "country": "中国",
+    "zucheCityId": "257",
+    "ehiCityId": null,
+    "code": "513400",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 27.88161,
+      "lon": 102.267335
+    }
+  },
+  {
+    "id": "panzhihua",
+    "name": "攀枝花",
+    "enName": "Panzhihua",
+    "province": "四川",
+    "country": "中国",
+    "zucheCityId": "258",
+    "ehiCityId": null,
+    "code": "510400",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 26.582347,
+      "lon": 101.718637
+    }
+  },
+  {
+    "id": "guangyuan",
+    "name": "广元",
+    "enName": "Guangyuan",
+    "province": "四川",
+    "country": "中国",
+    "zucheCityId": "259",
+    "ehiCityId": null,
+    "code": "510800",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 32.435435,
+      "lon": 105.843357
+    }
+  },
+  {
+    "id": "suining",
+    "name": "遂宁",
+    "enName": "Suining",
+    "province": "四川",
+    "country": "中国",
+    "zucheCityId": "261",
+    "ehiCityId": null,
+    "code": "510900",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 30.532847,
+      "lon": 105.592898
+    }
+  },
+  {
+    "id": "guangan",
+    "name": "广安",
+    "enName": "Guangan",
+    "province": "四川",
+    "country": "中国",
+    "zucheCityId": "262",
+    "ehiCityId": null,
+    "code": "511600",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 30.455961,
+      "lon": 106.633212
+    }
+  },
+  {
+    "id": "deyang",
+    "name": "德阳",
+    "enName": "Deyang",
+    "province": "四川",
+    "country": "中国",
+    "zucheCityId": "264",
+    "ehiCityId": null,
+    "code": "510600",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 31.126855,
+      "lon": 104.397894
+    }
+  },
+  {
+    "id": "bazhong",
+    "name": "巴中",
+    "enName": "Bazhong",
+    "province": "四川",
+    "country": "中国",
+    "zucheCityId": "265",
+    "ehiCityId": null,
+    "code": "511900",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 31.867903,
+      "lon": 106.747477
+    }
+  },
+  {
+    "id": "dazhou",
+    "name": "达州",
+    "enName": "Dazhou",
+    "province": "四川",
+    "country": "中国",
+    "zucheCityId": "266",
+    "ehiCityId": null,
+    "code": "511700",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 31.209571,
+      "lon": 107.468023
+    }
+  },
+  {
+    "id": "meishan",
+    "name": "眉山",
+    "enName": "Meishan",
+    "province": "四川",
+    "country": "中国",
+    "zucheCityId": "267",
+    "ehiCityId": null,
+    "code": "511400",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 30.075439,
+      "lon": 103.848538
+    }
+  },
+  {
+    "id": "leshan",
+    "name": "乐山",
+    "enName": "Leshan",
+    "province": "四川",
+    "country": "中国",
+    "zucheCityId": "268",
+    "ehiCityId": null,
+    "code": "511100",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 29.552106,
+      "lon": 103.765568
+    }
+  },
+  {
+    "id": "ziyang",
+    "name": "资阳",
+    "enName": "Ziyang",
+    "province": "四川",
+    "country": "中国",
+    "zucheCityId": "269",
+    "ehiCityId": null,
+    "code": "512000",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 30.128901,
+      "lon": 104.627636
+    }
+  },
+  {
+    "id": "neijiang",
+    "name": "内江",
+    "enName": "Neijiang",
+    "province": "四川",
+    "country": "中国",
+    "zucheCityId": "270",
+    "ehiCityId": null,
+    "code": "511000",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 29.580228,
+      "lon": 105.058433
+    }
+  },
+  {
+    "id": "zigong",
+    "name": "自贡",
+    "enName": "Zigong",
+    "province": "四川",
+    "country": "中国",
+    "zucheCityId": "271",
+    "ehiCityId": null,
+    "code": "510300",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 29.33903,
+      "lon": 104.778442
+    }
+  },
+  {
+    "id": "yibin",
+    "name": "宜宾",
+    "enName": "Yibin",
+    "province": "四川",
+    "country": "中国",
+    "zucheCityId": "272",
+    "ehiCityId": null,
+    "code": "511500",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 28.751768,
+      "lon": 104.643215
+    }
+  },
+  {
+    "id": "luzhou",
+    "name": "泸州",
+    "enName": "Luzhou",
+    "province": "四川",
+    "country": "中国",
+    "zucheCityId": "273",
+    "ehiCityId": null,
+    "code": "510500",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 28.871811,
+      "lon": 105.442258
+    }
+  },
+  {
+    "id": "yaan",
+    "name": "雅安",
+    "enName": "yaan",
+    "province": "四川",
+    "country": "中国",
+    "zucheCityId": "274",
+    "ehiCityId": null,
+    "code": "511800",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 29.980537,
+      "lon": 103.013261
+    }
+  },
+  {
+    "id": "jiuzhaigou",
+    "name": "九寨沟",
+    "enName": "Jiuzhaigou",
+    "province": "四川",
+    "country": "中国",
+    "zucheCityId": "275",
+    "ehiCityId": null,
+    "code": "513225",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 32.777372,
+      "lon": 103.619922
+    }
+  },
+  {
+    "id": "ganzi",
+    "name": "甘孜",
+    "enName": "Ganzi",
+    "province": "四川",
+    "country": "中国",
+    "zucheCityId": "276",
+    "ehiCityId": null,
+    "code": "513300",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 31.622934,
+      "lon": 99.992671
+    }
+  },
+  {
+    "id": "bijie",
+    "name": "毕节",
+    "enName": "Bijie",
+    "province": "贵州",
+    "country": "中国",
+    "zucheCityId": "279",
+    "ehiCityId": null,
+    "code": "520500",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 27.302589,
+      "lon": 105.283992
+    }
+  },
+  {
+    "id": "liupanshui",
+    "name": "六盘水",
+    "enName": "Liupanshui",
+    "province": "贵州",
+    "country": "中国",
+    "zucheCityId": "280",
+    "ehiCityId": null,
+    "code": "520200",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 26.592666,
+      "lon": 104.830359
+    }
+  },
+  {
+    "id": "qianxi",
+    "name": "黔西",
+    "enName": "Qianxi",
+    "province": "贵州",
+    "country": "中国",
+    "zucheCityId": "281",
+    "ehiCityId": null,
+    "code": "522300",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 27.007713,
+      "lon": 106.033544
+    }
+  },
+  {
+    "id": "anshun",
+    "name": "安顺",
+    "enName": "Anshun",
+    "province": "贵州",
+    "country": "中国",
+    "zucheCityId": "282",
+    "ehiCityId": null,
+    "code": "520400",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 26.253072,
+      "lon": 105.947593
+    }
+  },
+  {
+    "id": "tongren",
+    "name": "铜仁",
+    "enName": "Tongren",
+    "province": "贵州",
+    "country": "中国",
+    "zucheCityId": "284",
+    "ehiCityId": null,
+    "code": "520600",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 27.731514,
+      "lon": 109.189598
+    }
+  },
+  {
+    "id": "chuxiong",
+    "name": "楚雄",
+    "enName": "Chuxiong",
+    "province": "云南",
+    "country": "中国",
+    "zucheCityId": "285",
+    "ehiCityId": null,
+    "code": "532300",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 25.045532,
+      "lon": 101.528068
+    }
+  },
+  {
+    "id": "qujing",
+    "name": "曲靖",
+    "enName": "Qujing",
+    "province": "云南",
+    "country": "中国",
+    "zucheCityId": "286",
+    "ehiCityId": null,
+    "code": "530300",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 25.489999,
+      "lon": 103.796167
+    }
+  },
+  {
+    "id": "yuxi",
+    "name": "玉溪",
+    "enName": "Yuxi",
+    "province": "云南",
+    "country": "中国",
+    "zucheCityId": "287",
+    "ehiCityId": null,
+    "code": "530400",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 24.352036,
+      "lon": 102.546543
+    }
+  },
+  {
+    "id": "wenshan",
+    "name": "文山",
+    "enName": "Wenshan",
+    "province": "云南",
+    "country": "中国",
+    "zucheCityId": "289",
+    "ehiCityId": null,
+    "code": "532601",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 23.400983,
+      "lon": 104.21567
+    }
+  },
+  {
+    "id": "dehong",
+    "name": "德宏",
+    "enName": "Dehong",
+    "province": "云南",
+    "country": "中国",
+    "zucheCityId": "290",
+    "ehiCityId": null,
+    "code": "533100",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 24.433353,
+      "lon": 98.584895
+    }
+  },
+  {
+    "id": "nujiang",
+    "name": "怒江",
+    "enName": "Nujiang",
+    "province": "云南",
+    "country": "中国",
+    "zucheCityId": "291",
+    "ehiCityId": null,
+    "code": "533300",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 25.852547,
+      "lon": 98.853097
+    }
+  },
+  {
+    "id": "lincang",
+    "name": "临沧",
+    "enName": "Lincang",
+    "province": "云南",
+    "country": "中国",
+    "zucheCityId": "294",
+    "ehiCityId": null,
+    "code": "530900",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 23.877573,
+      "lon": 100.079583
+    }
+  },
+  {
+    "id": "baoji",
+    "name": "宝鸡",
+    "enName": "Baoji",
+    "province": "陕西",
+    "country": "中国",
+    "zucheCityId": "298",
+    "ehiCityId": 5,
+    "code": "610300",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 34.361979,
+      "lon": 107.237974
+    }
+  },
+  {
+    "id": "xianyang",
+    "name": "咸阳",
+    "enName": "Xianyang",
+    "province": "陕西",
+    "country": "中国",
+    "zucheCityId": "299",
+    "ehiCityId": null,
+    "code": "610400",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 34.329605,
+      "lon": 108.708991
+    }
+  },
+  {
+    "id": "tongchuan",
+    "name": "铜川",
+    "enName": "Tongchuan",
+    "province": "陕西",
+    "country": "中国",
+    "zucheCityId": "300",
+    "ehiCityId": null,
+    "code": "610200",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 34.896756,
+      "lon": 108.945233
+    }
+  },
+  {
+    "id": "yulin",
+    "name": "榆林",
+    "enName": "Yulin",
+    "province": "陕西",
+    "country": "中国",
+    "zucheCityId": "301",
+    "ehiCityId": null,
+    "code": "610800",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 38.28539,
+      "lon": 109.734589
+    }
+  },
+  {
+    "id": "yanan",
+    "name": "延安",
+    "enName": "Yanan",
+    "province": "陕西",
+    "country": "中国",
+    "zucheCityId": "302",
+    "ehiCityId": null,
+    "code": "610600",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 36.585455,
+      "lon": 109.489727
+    }
+  },
+  {
+    "id": "shangluo",
+    "name": "商洛",
+    "enName": "Shangluo",
+    "province": "陕西",
+    "country": "中国",
+    "zucheCityId": "303",
+    "ehiCityId": null,
+    "code": "611000",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 33.870422,
+      "lon": 109.940477
+    }
+  },
+  {
+    "id": "hanzhong",
+    "name": "汉中",
+    "enName": "Hanzhong",
+    "province": "陕西",
+    "country": "中国",
+    "zucheCityId": "304",
+    "ehiCityId": null,
+    "code": "610700",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 33.06748,
+      "lon": 107.023323
+    }
+  },
+  {
+    "id": "ankang",
+    "name": "安康",
+    "enName": "Ankang",
+    "province": "陕西",
+    "country": "中国",
+    "zucheCityId": "305",
+    "ehiCityId": null,
+    "code": "610900",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 32.684714,
+      "lon": 109.029022
+    }
+  },
+  {
+    "id": "baiyin",
+    "name": "白银",
+    "enName": "Baiyin",
+    "province": "甘肃",
+    "country": "中国",
+    "zucheCityId": "307",
+    "ehiCityId": null,
+    "code": "620400",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 36.544756,
+      "lon": 104.138559
+    }
+  },
+  {
+    "id": "linxia",
+    "name": "临夏",
+    "enName": "Linxia",
+    "province": "甘肃",
+    "country": "中国",
+    "zucheCityId": "308",
+    "ehiCityId": null,
+    "code": "622900",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 35.601182,
+      "lon": 103.210538
+    }
+  },
+  {
+    "id": "dingxi",
+    "name": "定西",
+    "enName": "Dingxi",
+    "province": "甘肃",
+    "country": "中国",
+    "zucheCityId": "309",
+    "ehiCityId": null,
+    "code": "621100",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 35.580662,
+      "lon": 104.626282
+    }
+  },
+  {
+    "id": "tianshui",
+    "name": "天水",
+    "enName": "Tianshui",
+    "province": "甘肃",
+    "country": "中国",
+    "zucheCityId": "310",
+    "ehiCityId": null,
+    "code": "620500",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 34.580863,
+      "lon": 105.724947
+    }
+  },
+  {
+    "id": "longnan",
+    "name": "陇南",
+    "enName": "Longnan",
+    "province": "甘肃",
+    "country": "中国",
+    "zucheCityId": "311",
+    "ehiCityId": null,
+    "code": "621200",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 33.400684,
+      "lon": 104.921841
+    }
+  },
+  {
+    "id": "pingliang",
+    "name": "平凉",
+    "enName": "Pingliang",
+    "province": "甘肃",
+    "country": "中国",
+    "zucheCityId": "312",
+    "ehiCityId": null,
+    "code": "620800",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 35.543051,
+      "lon": 106.66524
+    }
+  },
+  {
+    "id": "qingyang",
+    "name": "庆阳",
+    "enName": "Qingyang",
+    "province": "甘肃",
+    "country": "中国",
+    "zucheCityId": "313",
+    "ehiCityId": null,
+    "code": "621000",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 35.709077,
+      "lon": 107.643631
+    }
+  },
+  {
+    "id": "gannan",
+    "name": "甘南",
+    "enName": "Gannan",
+    "province": "甘肃",
+    "country": "中国",
+    "zucheCityId": "314",
+    "ehiCityId": null,
+    "code": "623000",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 34.983385,
+      "lon": 102.911027
+    }
+  },
+  {
+    "id": "jinchang",
+    "name": "金昌",
+    "enName": "Jinchang",
+    "province": "甘肃",
+    "country": "中国",
+    "zucheCityId": "316",
+    "ehiCityId": null,
+    "code": "620300",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 38.520089,
+      "lon": 102.188043
+    }
+  },
+  {
+    "id": "wuwei",
+    "name": "武威",
+    "enName": "Wuwei",
+    "province": "甘肃",
+    "country": "中国",
+    "zucheCityId": "317",
+    "ehiCityId": null,
+    "code": "620600",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 37.928264,
+      "lon": 102.638011
+    }
+  },
+  {
+    "id": "jiuquan",
+    "name": "酒泉",
+    "enName": "Jiuquan",
+    "province": "甘肃",
+    "country": "中国",
+    "zucheCityId": "318",
+    "ehiCityId": null,
+    "code": "620900",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 39.73241,
+      "lon": 98.494483
+    }
+  },
+  {
+    "id": "haidong",
+    "name": "海东",
+    "enName": "Haidong",
+    "province": "青海",
+    "country": "中国",
+    "zucheCityId": "321",
+    "ehiCityId": null,
+    "code": "630200",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 36.502039,
+      "lon": 102.104287
+    }
+  },
+  {
+    "id": "yushu",
+    "name": "玉树",
+    "enName": "Yushu",
+    "province": "青海",
+    "country": "中国",
+    "zucheCityId": "324",
+    "ehiCityId": null,
+    "code": "632700",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 33.011674,
+      "lon": 97.091934
+    }
+  },
+  {
+    "id": "guoluo",
+    "name": "果洛",
+    "enName": "Guoluo",
+    "province": "青海",
+    "country": "中国",
+    "zucheCityId": "325",
+    "ehiCityId": null,
+    "code": "632600",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 34.471431,
+      "lon": 100.244808
+    }
+  },
+  {
+    "id": "shizuishan",
+    "name": "石嘴山",
+    "enName": "Shizuishan",
+    "province": "宁夏",
+    "country": "中国",
+    "zucheCityId": "327",
+    "ehiCityId": null,
+    "code": "640200",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 38.983236,
+      "lon": 106.383303
+    }
+  },
+  {
+    "id": "guyuan",
+    "name": "固原",
+    "enName": "Guyuan",
+    "province": "宁夏",
+    "country": "中国",
+    "zucheCityId": "328",
+    "ehiCityId": null,
+    "code": "640400",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 36.015855,
+      "lon": 106.24261
+    }
+  },
+  {
+    "id": "hami",
+    "name": "哈密",
+    "enName": "Hami",
+    "province": "新疆",
+    "country": "中国",
+    "zucheCityId": "330",
+    "ehiCityId": null,
+    "code": "650500",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 42.818501,
+      "lon": 93.514916
+    }
+  },
+  {
+    "id": "kelamayi",
+    "name": "克拉玛依",
+    "enName": "Kelamayi",
+    "province": "新疆",
+    "country": "中国",
+    "zucheCityId": "331",
+    "ehiCityId": null,
+    "code": "650200",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 45.579888,
+      "lon": 84.889207
+    }
+  },
+  {
+    "id": "tulufan",
+    "name": "吐鲁番",
+    "enName": "Tulufan",
+    "province": "新疆",
+    "country": "中国",
+    "zucheCityId": "333",
+    "ehiCityId": null,
+    "code": "650400",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 42.951382,
+      "lon": 89.189651
+    }
+  },
+  {
+    "id": "chaohu",
+    "name": "巢湖",
+    "enName": "Chaohu",
+    "province": "安徽",
+    "country": "中国",
+    "zucheCityId": "334",
+    "ehiCityId": null,
+    "code": "340181",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 31.624464,
+      "lon": 117.890236
+    }
+  },
+  {
+    "id": "zhangye",
+    "name": "张掖",
+    "enName": "Zhangye",
+    "province": "甘肃",
+    "country": "中国",
+    "zucheCityId": "335",
+    "ehiCityId": null,
+    "code": "620700",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 38.925875,
+      "lon": 100.449818
+    }
+  },
+  {
+    "id": "shanwei",
+    "name": "汕尾",
+    "enName": "Shanwei",
+    "province": "广东",
+    "country": "中国",
+    "zucheCityId": "336",
+    "ehiCityId": null,
+    "code": "441500",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 22.786211,
+      "lon": 115.375278
+    }
+  },
+  {
+    "id": "zhanjiang",
+    "name": "湛江",
+    "enName": "Zhanjiang",
+    "province": "广东",
+    "country": "中国",
+    "zucheCityId": "337",
+    "ehiCityId": 5,
+    "code": "440800",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 21.270707,
+      "lon": 110.359377
+    }
+  },
+  {
+    "id": "zhaoqing",
+    "name": "肇庆",
+    "enName": "Zhaoqing",
+    "province": "广东",
+    "country": "中国",
+    "zucheCityId": "338",
+    "ehiCityId": 5,
+    "code": "441200",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 23.047191,
+      "lon": 112.465091
+    }
+  },
+  {
+    "id": "puyang",
+    "name": "濮阳",
+    "enName": "Puyang",
+    "province": "河南",
+    "country": "中国",
+    "zucheCityId": "340",
+    "ehiCityId": null,
+    "code": "410900",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 35.761829,
+      "lon": 115.029215
+    }
+  },
+  {
+    "id": "weinan",
+    "name": "渭南",
+    "enName": "Weinan",
+    "province": "陕西",
+    "country": "中国",
+    "zucheCityId": "343",
+    "ehiCityId": null,
+    "code": "610500",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 34.499995,
+      "lon": 109.509786
+    }
+  },
+  {
+    "id": "changji",
+    "name": "昌吉",
+    "enName": "Changji",
+    "province": "新疆",
+    "country": "中国",
+    "zucheCityId": "345",
+    "ehiCityId": null,
+    "code": "652300",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 44.011044,
+      "lon": 87.308995
+    }
+  },
+  {
+    "id": "yili",
+    "name": "伊犁",
+    "enName": "Yili",
+    "province": "新疆",
+    "country": "中国",
+    "zucheCityId": "346",
+    "ehiCityId": null,
+    "code": "654000",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 43.917106,
+      "lon": 81.323691
+    }
+  },
+  {
+    "id": "wujiaqu",
+    "name": "五家渠",
+    "enName": "Wujiaqu",
+    "province": "新疆",
+    "country": "中国",
+    "zucheCityId": "348",
+    "ehiCityId": null,
+    "code": "659004",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 44.166756,
+      "lon": 87.54324
+    }
+  },
+  {
+    "id": "shihezi",
+    "name": "石河子",
+    "enName": "Shihezi",
+    "province": "新疆",
+    "country": "中国",
+    "zucheCityId": "349",
+    "ehiCityId": null,
+    "code": "659001",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 44.302,
+      "lon": 86.035478
+    }
+  },
+  {
+    "id": "akesu",
+    "name": "阿克苏",
+    "enName": "Akesu",
+    "province": "新疆",
+    "country": "中国",
+    "zucheCityId": "356",
+    "ehiCityId": null,
+    "code": "652909",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 41.168779,
+      "lon": 80.260605
+    }
+  },
+  {
+    "id": "baoshan",
+    "name": "保山",
+    "enName": "Baoshan",
+    "province": "云南",
+    "country": "中国",
+    "zucheCityId": "357",
+    "ehiCityId": null,
+    "code": "530500",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 25.112046,
+      "lon": 99.161761
+    }
+  },
+  {
+    "id": "zhaotong",
+    "name": "昭通",
+    "enName": "zhaotong",
+    "province": "云南",
+    "country": "中国",
+    "zucheCityId": "358",
+    "ehiCityId": null,
+    "code": "530600",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 27.338257,
+      "lon": 103.717465
+    }
+  },
+  {
+    "id": "jilin",
+    "name": "吉林",
+    "enName": "Jilin",
+    "province": "吉林",
+    "country": "中国",
+    "zucheCityId": "360",
+    "ehiCityId": 5,
+    "code": "220200",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 43.837883,
+      "lon": 126.549576
+    }
+  },
+  {
+    "id": "dunhua",
+    "name": "敦化",
+    "enName": "Dunhua",
+    "province": "吉林",
+    "country": "中国",
+    "zucheCityId": "361",
+    "ehiCityId": null,
+    "code": "222403",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 43.372413,
+      "lon": 128.232013
+    }
+  },
+  {
+    "id": "kunshan",
+    "name": "昆山",
+    "enName": "Kunshan",
+    "province": "江苏",
+    "country": "中国",
+    "zucheCityId": "366",
+    "ehiCityId": 5,
+    "code": "320583",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 31.341479,
+      "lon": 120.974177
+    }
+  },
+  {
+    "id": "yiwu",
+    "name": "义乌",
+    "enName": "Yiwu",
+    "province": "浙江",
+    "country": "中国",
+    "zucheCityId": "368",
+    "ehiCityId": 5,
+    "code": "330782",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 29.306841,
+      "lon": 120.075058
+    }
+  },
+  {
+    "id": "dezhou",
+    "name": "德州",
+    "enName": "Dezhou",
+    "province": "山东",
+    "country": "中国",
+    "zucheCityId": "373",
+    "ehiCityId": null,
+    "code": "371400",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 37.434092,
+      "lon": 116.357464
+    }
+  },
+  {
+    "id": "kuerle",
+    "name": "库尔勒",
+    "enName": "kuerle",
+    "province": "新疆",
+    "country": "中国",
+    "zucheCityId": "376",
+    "ehiCityId": null,
+    "code": "652801",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 41.78196,
+      "lon": 86.2129
+    }
+  },
+  {
+    "id": "baoding",
+    "name": "保定",
+    "enName": "Baoding",
+    "province": "河北",
+    "country": "中国",
+    "zucheCityId": "377",
+    "ehiCityId": 136,
+    "code": "130600",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 38.873891,
+      "lon": 115.464806
+    }
+  },
+  {
+    "id": "jinzhou",
+    "name": "锦州",
+    "enName": "Jinzhou",
+    "province": "辽宁",
+    "country": "中国",
+    "zucheCityId": "378",
+    "ehiCityId": null,
+    "code": "210700",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 41.095119,
+      "lon": 121.127003
+    }
+  },
+  {
+    "id": "benxi",
+    "name": "本溪",
+    "enName": "Benxi",
+    "province": "辽宁",
+    "country": "中国",
+    "zucheCityId": "380",
+    "ehiCityId": null,
+    "code": "210500",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 41.294175,
+      "lon": 123.766485
+    }
+  },
+  {
+    "id": "rizhao",
+    "name": "日照",
+    "enName": "Rizhao",
+    "province": "山东",
+    "country": "中国",
+    "zucheCityId": "381",
+    "ehiCityId": null,
+    "code": "371100",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 35.416377,
+      "lon": 119.526888
+    }
+  },
+  {
+    "id": "xiantao",
+    "name": "仙桃",
+    "enName": "Xiantao",
+    "province": "湖北",
+    "country": "中国",
+    "zucheCityId": "382",
+    "ehiCityId": null,
+    "code": "429004",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 30.364953,
+      "lon": 113.453974
+    }
+  },
+  {
+    "id": "yichun",
+    "name": "伊春",
+    "enName": "Yichun",
+    "province": "黑龙江",
+    "country": "中国",
+    "zucheCityId": "385",
+    "ehiCityId": null,
+    "code": "230700",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 47.727536,
+      "lon": 128.841147
+    }
+  },
+  {
+    "id": "qianjiang",
+    "name": "潜江",
+    "enName": "Qianjiang",
+    "province": "湖北",
+    "country": "中国",
+    "zucheCityId": "388",
+    "ehiCityId": null,
+    "code": "429005",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 30.401954,
+      "lon": 112.900279
+    }
+  },
+  {
+    "id": "dangtu",
+    "name": "当涂",
+    "enName": "Dangtu",
+    "province": "安徽",
+    "country": "中国",
+    "zucheCityId": "391",
+    "ehiCityId": null,
+    "code": "340521",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 31.571213,
+      "lon": 118.497972
+    }
+  },
+  {
+    "id": "mianyang",
+    "name": "绵阳",
+    "enName": "Mianyang",
+    "province": "四川",
+    "country": "中国",
+    "zucheCityId": "392",
+    "ehiCityId": 5,
+    "code": "510700",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 31.46745,
+      "lon": 104.679114
+    }
+  },
+  {
+    "id": "huludao",
+    "name": "葫芦岛",
+    "enName": "Huludao",
+    "province": "辽宁",
+    "country": "中国",
+    "zucheCityId": "394",
+    "ehiCityId": 5,
+    "code": "211400",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 40.711052,
+      "lon": 120.836932
+    }
+  },
+  {
+    "id": "nanchong",
+    "name": "南充",
+    "enName": "Nanchong",
+    "province": "四川",
+    "country": "中国",
+    "zucheCityId": "397",
+    "ehiCityId": 5,
+    "code": "511300",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 30.837793,
+      "lon": 106.110698
+    }
+  },
+  {
+    "id": "duyun",
+    "name": "都匀",
+    "enName": "Duyun",
+    "province": "贵州",
+    "country": "中国",
+    "zucheCityId": "398",
+    "ehiCityId": null,
+    "code": "522701",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 26.305805,
+      "lon": 107.515768
+    }
+  },
+  {
+    "id": "qinhuangdao",
+    "name": "秦皇岛",
+    "enName": "Qinhuangdao",
+    "province": "河北",
+    "country": "中国",
+    "zucheCityId": "400",
+    "ehiCityId": 107,
+    "code": "130300",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 39.935385,
+      "lon": 119.600492
+    }
+  },
+  {
+    "id": "manzhouli",
+    "name": "满洲里",
+    "enName": "Manzhouli",
+    "province": "内蒙古",
+    "country": "中国",
+    "zucheCityId": "405",
+    "ehiCityId": null,
+    "code": "150781",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 49.59011,
+      "lon": 117.459644
+    }
+  },
+  {
+    "id": "taicang",
+    "name": "太仓",
+    "enName": "Taicang",
+    "province": "江苏",
+    "country": "中国",
+    "zucheCityId": "409",
+    "ehiCityId": 5,
+    "code": "320585",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 31.441361,
+      "lon": 121.125358
+    }
+  },
+  {
+    "id": "qufu",
+    "name": "曲阜",
+    "enName": "Qufu",
+    "province": "山东",
+    "country": "中国",
+    "zucheCityId": "410",
+    "ehiCityId": null,
+    "code": "370881",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 35.588929,
+      "lon": 116.999748
+    }
+  },
+  {
+    "id": "hanshan",
+    "name": "含山",
+    "enName": "Hanshan",
+    "province": "安徽",
+    "country": "中国",
+    "zucheCityId": "411",
+    "ehiCityId": null,
+    "code": "340522",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 31.735559,
+      "lon": 118.101448
+    }
+  },
+  {
+    "id": "fuqing",
+    "name": "福清",
+    "enName": "Fuqing",
+    "province": "福建",
+    "country": "中国",
+    "zucheCityId": "414",
+    "ehiCityId": null,
+    "code": "350181",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 25.72024,
+      "lon": 119.38411
+    }
+  },
+  {
+    "id": "huangshan",
+    "name": "黄山",
+    "enName": "Huangshan",
+    "province": "安徽",
+    "country": "中国",
+    "zucheCityId": "416",
+    "ehiCityId": null,
+    "code": "341000",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 29.714655,
+      "lon": 118.337481
+    }
+  },
+  {
+    "id": "jiayuguan",
+    "name": "嘉峪关",
+    "enName": "Jiayuguan",
+    "province": "甘肃",
+    "country": "中国",
+    "zucheCityId": "418",
+    "ehiCityId": null,
+    "code": "620200",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 39.77313,
+      "lon": 98.289152
+    }
+  },
+  {
+    "id": "xichang",
+    "name": "西昌",
+    "enName": "Xichang",
+    "province": "四川",
+    "country": "中国",
+    "zucheCityId": "423",
+    "ehiCityId": null,
+    "code": "513401",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 27.875757,
+      "lon": 102.242358
+    }
+  },
+  {
+    "id": "tengchong",
+    "name": "腾冲",
+    "enName": "Tengchong",
+    "province": "云南",
+    "country": "中国",
+    "zucheCityId": "424",
+    "ehiCityId": 5,
+    "code": "530581",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 25.020283,
+      "lon": 98.490276
+    }
+  },
+  {
+    "id": "wuyishan",
+    "name": "武夷山",
+    "enName": "Wuyishan",
+    "province": "福建",
+    "country": "中国",
+    "zucheCityId": "425",
+    "ehiCityId": 5,
+    "code": "350782",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 27.75538,
+      "lon": 118.03688
+    }
+  },
+  {
+    "id": "jianshui",
+    "name": "建水",
+    "enName": "Jianshui",
+    "province": "云南",
+    "country": "中国",
+    "zucheCityId": "438",
+    "ehiCityId": null,
+    "code": "532524",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 23.624976,
+      "lon": 102.820916
+    }
+  },
+  {
+    "id": "zhongwei",
+    "name": "中卫",
+    "enName": "Zhongwei",
+    "province": "宁夏",
+    "country": "中国",
+    "zucheCityId": "444",
+    "ehiCityId": null,
+    "code": "640500",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 37.499972,
+      "lon": 105.196902
+    }
+  },
+  {
+    "id": "pingtan",
+    "name": "平潭",
+    "enName": "Pingtan",
+    "province": "福建",
+    "country": "中国",
+    "zucheCityId": "448",
+    "ehiCityId": null,
+    "code": "350128",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 25.496505,
+      "lon": 119.786178
+    }
+  },
+  {
+    "id": "qionghai",
+    "name": "琼海",
+    "enName": "Qionghai",
+    "province": "海南",
+    "country": "中国",
+    "zucheCityId": "450",
+    "ehiCityId": null,
+    "code": "469002",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 19.259112,
+      "lon": 110.474524
+    }
+  },
+  {
+    "id": "qiandaohu",
+    "name": "千岛湖",
+    "enName": "Qiandaohu",
+    "province": "浙江",
+    "country": "中国",
+    "zucheCityId": "463",
+    "ehiCityId": null,
+    "code": "330128",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 29.545082,
+      "lon": 119.055172
+    }
+  },
+  {
+    "id": "kaili",
+    "name": "凯里",
+    "enName": "Kaili",
+    "province": "贵州",
+    "country": "中国",
+    "zucheCityId": "466",
+    "ehiCityId": null,
+    "code": "522601",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 26.582676,
+      "lon": 107.97599
+    }
+  },
+  {
+    "id": "yixing",
+    "name": "宜兴",
+    "enName": "Yixing",
+    "province": "江苏",
+    "country": "中国",
+    "zucheCityId": "470",
+    "ehiCityId": 5,
+    "code": "320282",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 31.362399,
+      "lon": 119.804423
+    }
+  },
+  {
+    "id": "xiangyang",
+    "name": "襄阳",
+    "enName": "Xiangyang",
+    "province": "湖北",
+    "country": "中国",
+    "zucheCityId": "471",
+    "ehiCityId": 5,
+    "code": "420600",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 32.008986,
+      "lon": 112.122414
+    }
+  },
+  {
+    "id": "mangshi",
+    "name": "芒市",
+    "enName": "Mangshi",
+    "province": "云南",
+    "country": "中国",
+    "zucheCityId": "474",
+    "ehiCityId": null,
+    "code": "533103",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 24.43369,
+      "lon": 98.588086
+    }
+  },
+  {
+    "id": "wanning",
+    "name": "万宁",
+    "enName": "Wanning",
+    "province": "海南",
+    "country": "中国",
+    "zucheCityId": "476",
+    "ehiCityId": null,
+    "code": "469006",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 18.793697,
+      "lon": 110.392605
+    }
+  },
+  {
+    "id": "wuyuan",
+    "name": "婺源",
+    "enName": "Wuyuan",
+    "province": "江西",
+    "country": "中国",
+    "zucheCityId": "477",
+    "ehiCityId": null,
+    "code": "361130",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 29.260649,
+      "lon": 117.841721
+    }
+  },
+  {
+    "id": "jiangyin",
+    "name": "江阴",
+    "enName": "Jiangyin",
+    "province": "江苏",
+    "country": "中国",
+    "zucheCityId": "481",
+    "ehiCityId": 5,
+    "code": "320281",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 31.889641,
+      "lon": 120.239272
+    }
+  },
+  {
+    "id": "changshu",
+    "name": "常熟",
+    "enName": "Changshu",
+    "province": "江苏",
+    "country": "中国",
+    "zucheCityId": "482",
+    "ehiCityId": null,
+    "code": "320581",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 31.649566,
+      "lon": 120.757951
+    }
+  },
+  {
+    "id": "xilinhaote",
+    "name": "锡林浩特",
+    "enName": "Xilinhaote",
+    "province": "内蒙古",
+    "country": "中国",
+    "zucheCityId": "484",
+    "ehiCityId": null,
+    "code": "152502",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 43.933417,
+      "lon": 116.085814
+    }
+  },
+  {
+    "id": "aershan",
+    "name": "阿尔山",
+    "enName": "Aershan",
+    "province": "内蒙古",
+    "country": "中国",
+    "zucheCityId": "485",
+    "ehiCityId": null,
+    "code": "152202",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 47.173362,
+      "lon": 119.945586
+    }
+  },
+  {
+    "id": "ruili",
+    "name": "瑞丽",
+    "enName": "Ruili",
+    "province": "云南",
+    "country": "中国",
+    "zucheCityId": "487",
+    "ehiCityId": null,
+    "code": "533102",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 23.992675,
+      "lon": 97.865828
+    }
+  },
+  {
+    "id": "leiyang",
+    "name": "耒阳",
+    "enName": "leiyang",
+    "province": "湖南",
+    "country": "中国",
+    "zucheCityId": "489",
+    "ehiCityId": null,
+    "code": "430481",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 26.404134,
+      "lon": 112.823054
+    }
+  },
+  {
+    "id": "zhangjiagang",
+    "name": "张家港",
+    "enName": "Zhangjiagang",
+    "province": "江苏",
+    "country": "中国",
+    "zucheCityId": "494",
+    "ehiCityId": null,
+    "code": "320582",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 31.876739,
+      "lon": 120.555979
+    }
+  },
+  {
+    "id": "wuzhong",
+    "name": "吴忠",
+    "enName": "Wuzhong",
+    "province": "宁夏",
+    "country": "中国",
+    "zucheCityId": "498",
+    "ehiCityId": null,
+    "code": "640300",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 37.99746,
+      "lon": 106.198393
+    }
+  },
+  {
+    "id": "yuyao",
+    "name": "余姚",
+    "enName": "Yuyao",
+    "province": "浙江",
+    "country": "中国",
+    "zucheCityId": "499",
+    "ehiCityId": null,
+    "code": "330281",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 30.043739,
+      "lon": 121.158368
+    }
+  },
+  {
+    "id": "daocheng",
+    "name": "稻城",
+    "enName": "Daocheng",
+    "province": "四川",
+    "country": "中国",
+    "zucheCityId": "500",
+    "ehiCityId": null,
+    "code": "513337",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 29.037007,
+      "lon": 100.298403
+    }
+  },
+  {
+    "id": "jingjiang",
+    "name": "靖江",
+    "enName": "Jingjiang",
+    "province": "江苏",
+    "country": "中国",
+    "zucheCityId": "502",
+    "ehiCityId": null,
+    "code": "321282",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 31.99775,
+      "lon": 120.265519
+    }
+  },
+  {
+    "id": "wenchang",
+    "name": "文昌",
+    "enName": "Wenchang",
+    "province": "海南",
+    "country": "中国",
+    "zucheCityId": "505",
+    "ehiCityId": null,
+    "code": "469005",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 19.549411,
+      "lon": 110.809833
+    }
+  },
+  {
+    "id": "danzhou",
+    "name": "儋州",
+    "enName": "Danzhou",
+    "province": "海南",
+    "country": "中国",
+    "zucheCityId": "506",
+    "ehiCityId": null,
+    "code": "460400",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 19.521134,
+      "lon": 109.580811
+    }
+  },
+  {
+    "id": "lingao",
+    "name": "临高",
+    "enName": "lingao",
+    "province": "海南",
+    "country": "中国",
+    "zucheCityId": "515",
+    "ehiCityId": null,
+    "code": "469024",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 19.91243,
+      "lon": 109.69077
+    }
+  },
+  {
+    "id": "puer",
+    "name": "普洱",
+    "enName": "puer",
+    "province": "云南",
+    "country": "中国",
+    "zucheCityId": "529",
+    "ehiCityId": null,
+    "code": "530800",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 22.825065,
+      "lon": 100.966512
+    }
+  },
+  {
+    "id": "yingkou",
+    "name": "营口",
+    "enName": "yingkou",
+    "province": "辽宁",
+    "country": "中国",
+    "zucheCityId": "536",
+    "ehiCityId": 5,
+    "code": "210800",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 40.667012,
+      "lon": 122.235417
+    }
+  },
+  {
+    "id": "maoming",
+    "name": "茂名",
+    "enName": "maoming",
+    "province": "广东",
+    "country": "中国",
+    "zucheCityId": "543",
+    "ehiCityId": 5,
+    "code": "440900",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 21.662999,
+      "lon": 110.925456
+    }
+  },
+  {
+    "id": "zunyi",
+    "name": "遵义",
+    "enName": "zunyi",
+    "province": "贵州",
+    "country": "中国",
+    "zucheCityId": "550",
+    "ehiCityId": null,
+    "code": "520300",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 27.725654,
+      "lon": 106.927389
+    }
+  },
+  {
+    "id": "mudanjiang",
+    "name": "牡丹江",
+    "enName": "mudanjiang",
+    "province": "黑龙江",
+    "country": "中国",
+    "zucheCityId": "557",
+    "ehiCityId": 5,
+    "code": "231000",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 44.551655,
+      "lon": 129.633163
+    }
+  },
+  {
+    "id": "maanshan",
+    "name": "马鞍山",
+    "enName": "maanshan",
+    "province": "安徽",
+    "country": "中国",
+    "zucheCityId": "564",
+    "ehiCityId": 5,
+    "code": "340500",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 31.670452,
+      "lon": 118.506759
+    }
+  },
+  {
+    "id": "ganzhou",
+    "name": "赣州",
+    "enName": "Ganzhou",
+    "province": "江西",
+    "country": "中国",
+    "zucheCityId": "571",
+    "ehiCityId": null,
+    "code": "360700",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 25.831829,
+      "lon": 114.935029
+    }
+  },
+  {
+    "id": "huaian",
+    "name": "淮安",
+    "enName": "huaian",
+    "province": "江苏",
+    "country": "中国",
+    "zucheCityId": "578",
+    "ehiCityId": 5,
+    "code": "320800",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 33.610353,
+      "lon": 119.015285
+    }
+  },
+  {
+    "id": "zhenjiang",
+    "name": "镇江",
+    "enName": "zhenjiang",
+    "province": "江苏",
+    "country": "中国",
+    "zucheCityId": "585",
+    "ehiCityId": 5,
+    "code": "321100",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 32.187849,
+      "lon": 119.425836
+    }
+  },
+  {
+    "id": "zhangzhou",
+    "name": "漳州",
+    "enName": "zhangzhou",
+    "province": "福建",
+    "country": "中国",
+    "zucheCityId": "592",
+    "ehiCityId": 5,
+    "code": "350600",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 24.512948,
+      "lon": 117.647481
+    }
+  },
+  {
+    "id": "longyan",
+    "name": "龙岩",
+    "enName": "longyan",
+    "province": "福建",
+    "country": "中国",
+    "zucheCityId": "599",
+    "ehiCityId": 5,
+    "code": "350800",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 25.075123,
+      "lon": 117.017536
+    }
+  },
+  {
+    "id": "heyuan",
+    "name": "河源",
+    "enName": "heyuan",
+    "province": "广东",
+    "country": "中国",
+    "zucheCityId": "606",
+    "ehiCityId": 5,
+    "code": "441600",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 23.743538,
+      "lon": 114.700447
+    }
+  },
+  {
+    "id": "liaoyang",
+    "name": "辽阳",
+    "enName": "liaoyang",
+    "province": "辽宁",
+    "country": "中国",
+    "zucheCityId": "613",
+    "ehiCityId": null,
+    "code": "211000",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 41.267244,
+      "lon": 123.236944
+    }
+  },
+  {
+    "id": "anshan",
+    "name": "鞍山",
+    "enName": "anshan",
+    "province": "辽宁",
+    "country": "中国",
+    "zucheCityId": "620",
+    "ehiCityId": 5,
+    "code": "210300",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 41.108647,
+      "lon": 122.994329
+    }
+  },
+  {
+    "id": "cangzhou",
+    "name": "沧州",
+    "enName": "cangzhou",
+    "province": "河北",
+    "country": "中国",
+    "zucheCityId": "627",
+    "ehiCityId": 164,
+    "code": "130900",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 38.304477,
+      "lon": 116.838834
+    }
+  },
+  {
+    "id": "hengshui",
+    "name": "衡水",
+    "enName": "hengshui",
+    "province": "河北",
+    "country": "中国",
+    "zucheCityId": "634",
+    "ehiCityId": 241,
+    "code": "131100",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 37.73892,
+      "lon": 115.670177
+    }
+  },
+  {
+    "id": "lvliang",
+    "name": "吕梁",
+    "enName": "lvliang",
+    "province": "山西",
+    "country": "中国",
+    "zucheCityId": "641",
+    "ehiCityId": null,
+    "code": "141100",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 37.518314,
+      "lon": 111.144319
+    }
+  },
+  {
+    "id": "changzhi",
+    "name": "长治",
+    "enName": "changzhi",
+    "province": "山西",
+    "country": "中国",
+    "zucheCityId": "648",
+    "ehiCityId": null,
+    "code": "140400",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 36.195386,
+      "lon": 113.116255
+    }
+  },
+  {
+    "id": "jinzhong",
+    "name": "晋中",
+    "enName": "jinzhong",
+    "province": "山西",
+    "country": "中国",
+    "zucheCityId": "655",
+    "ehiCityId": null,
+    "code": "140700",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 37.687024,
+      "lon": 112.752694
+    }
+  },
+  {
+    "id": "xinzhou",
+    "name": "忻州",
+    "enName": "xinzhou",
+    "province": "山西",
+    "country": "中国",
+    "zucheCityId": "662",
+    "ehiCityId": null,
+    "code": "140900",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 38.416663,
+      "lon": 112.734174
+    }
+  },
+  {
+    "id": "jincheng",
+    "name": "晋城",
+    "enName": "jincheng",
+    "province": "山西",
+    "country": "中国",
+    "zucheCityId": "669",
+    "ehiCityId": null,
+    "code": "140500",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 35.490701,
+      "lon": 112.851831
+    }
+  },
+  {
+    "id": "luohe",
+    "name": "漯河",
+    "enName": "luohe",
+    "province": "河南",
+    "country": "中国",
+    "zucheCityId": "676",
+    "ehiCityId": null,
+    "code": "411100",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 33.581412,
+      "lon": 114.016539
+    }
+  },
+  {
+    "id": "cixi",
+    "name": "慈溪",
+    "enName": "Cixi",
+    "province": "浙江",
+    "country": "中国",
+    "zucheCityId": "704",
+    "ehiCityId": null,
+    "code": "330282",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 30.171619,
+      "lon": 121.260696
+    }
+  },
+  {
+    "id": "putian",
+    "name": "莆田",
+    "enName": "Putian",
+    "province": "福建",
+    "country": "中国",
+    "zucheCityId": "725",
+    "ehiCityId": 5,
+    "code": "350300",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 25.454084,
+      "lon": 119.007777
+    }
+  },
+  {
+    "id": "liyang",
+    "name": "溧阳",
+    "enName": "Liyang",
+    "province": "江苏",
+    "country": "中国",
+    "zucheCityId": "732",
+    "ehiCityId": null,
+    "code": "320481",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 31.416967,
+      "lon": 119.484164
+    }
+  },
+  {
+    "id": "tongling",
+    "name": "铜陵",
+    "enName": "Tongling",
+    "province": "安徽",
+    "country": "中国",
+    "zucheCityId": "760",
+    "ehiCityId": null,
+    "code": "340700",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 30.945429,
+      "lon": 117.812079
+    }
+  },
+  {
+    "id": "chunan",
+    "name": "淳安",
+    "enName": "Chunan",
+    "province": "浙江",
+    "country": "中国",
+    "zucheCityId": "767",
+    "ehiCityId": null,
+    "code": "330127",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 29.609678,
+      "lon": 119.042015
+    }
+  },
+  {
+    "id": "fangchenggang",
+    "name": "防城港",
+    "enName": "Fangchenggang",
+    "province": "广西",
+    "country": "中国",
+    "zucheCityId": "781",
+    "ehiCityId": null,
+    "code": "450600",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 21.68686,
+      "lon": 108.353846
+    }
+  },
+  {
+    "id": "baicheng",
+    "name": "白城",
+    "enName": "Baicheng",
+    "province": "吉林",
+    "country": "中国",
+    "zucheCityId": "788",
+    "ehiCityId": null,
+    "code": "220800",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 45.619641,
+      "lon": 122.839024
+    }
+  },
+  {
+    "id": "danyang",
+    "name": "丹阳",
+    "enName": "danyang",
+    "province": "江苏",
+    "country": "中国",
+    "zucheCityId": "830",
+    "ehiCityId": null,
+    "code": "321181",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 32.034448,
+      "lon": 119.603928
+    }
+  },
+  {
+    "id": "zoucheng",
+    "name": "邹城",
+    "enName": "zoucheng",
+    "province": "山东",
+    "country": "中国",
+    "zucheCityId": "879",
+    "ehiCityId": null,
+    "code": "370883",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 35.407158,
+      "lon": 116.967364
+    }
+  },
+  {
+    "id": "qingan",
+    "name": "庆安",
+    "enName": "qingan",
+    "province": "黑龙江",
+    "country": "中国",
+    "zucheCityId": "886",
+    "ehiCityId": null,
+    "code": "231224",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 46.880628,
+      "lon": 127.507586
+    }
+  },
+  {
+    "id": "libo",
+    "name": "荔波",
+    "enName": "libo",
+    "province": "贵州",
+    "country": "中国",
+    "zucheCityId": "900",
+    "ehiCityId": null,
+    "code": "522722",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 25.410654,
+      "lon": 107.88645
+    }
+  },
+  {
+    "id": "hotan",
+    "name": "和田",
+    "enName": "Hotan",
+    "province": "新疆",
+    "country": "中国",
+    "zucheCityId": "935",
+    "ehiCityId": null,
+    "code": "653200",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 37.114157,
+      "lon": 79.922211
+    }
+  },
+  {
+    "id": "lichuan",
+    "name": "利川",
+    "enName": "lichuan",
+    "province": "湖北",
+    "country": "中国",
+    "zucheCityId": "977",
+    "ehiCityId": null,
+    "code": "422802",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 30.279972,
+      "lon": 108.941379
+    }
+  },
+  {
+    "id": "kuche",
+    "name": "库车",
+    "enName": "kuche",
+    "province": "新疆",
+    "country": "中国",
+    "zucheCityId": "1031",
+    "ehiCityId": null,
+    "code": "652902",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 41.720265,
+      "lon": 83.060231
+    }
+  },
+  {
+    "id": "xinganmeng",
+    "name": "兴安盟",
+    "enName": "xinganmeng",
+    "province": "内蒙古",
+    "country": "中国",
+    "zucheCityId": "1073",
+    "ehiCityId": null,
+    "code": "152200",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 46.077561,
+      "lon": 122.067042
+    }
+  },
+  {
+    "id": "aba",
+    "name": "阿坝",
+    "enName": "aba",
+    "province": "四川",
+    "country": "中国",
+    "zucheCityId": "1094",
+    "ehiCityId": null,
+    "code": "513200",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 31.899413,
+      "lon": 102.224653
+    }
+  },
+  {
+    "id": "rikaze",
+    "name": "日喀则",
+    "enName": "rikaze",
+    "province": "西藏",
+    "country": "中国",
+    "zucheCityId": "1108",
+    "ehiCityId": null,
+    "code": "540200",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 29.266869,
+      "lon": 88.880583
+    }
+  },
+  {
+    "id": "changdushi",
+    "name": "昌都",
+    "enName": "changdushi",
+    "province": "西藏",
+    "country": "中国",
+    "zucheCityId": "1115",
+    "ehiCityId": null,
+    "code": "540300",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 31.140969,
+      "lon": 97.17202
+    }
+  },
+  {
+    "id": "shannanshi",
+    "name": "山南",
+    "enName": "shannanshi",
+    "province": "西藏",
+    "country": "中国",
+    "zucheCityId": "1122",
+    "ehiCityId": null,
+    "code": "540500",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 29.237137,
+      "lon": 91.773134
+    }
+  },
+  {
+    "id": "alidiqu",
+    "name": "阿里",
+    "enName": "alidiqu",
+    "province": "西藏",
+    "country": "中国",
+    "zucheCityId": "1129",
+    "ehiCityId": null,
+    "code": "542500",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 32.501111,
+      "lon": 80.105804
+    }
+  },
+  {
+    "id": "naqushi",
+    "name": "那曲",
+    "enName": "naqushi",
+    "province": "西藏",
+    "country": "中国",
+    "zucheCityId": "1136",
+    "ehiCityId": null,
+    "code": "540600",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 31.476004,
+      "lon": 92.060211
+    }
+  },
+  {
+    "id": "geermu",
+    "name": "格尔木",
+    "enName": "geermu",
+    "province": "青海",
+    "country": "中国",
+    "zucheCityId": "1143",
+    "ehiCityId": null,
+    "code": "632801",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 36.407272,
+      "lon": 94.928293
+    }
+  },
+  {
+    "id": "chengmai",
+    "name": "澄迈",
+    "enName": "chengmai",
+    "province": "海南",
+    "country": "中国",
+    "zucheCityId": "1178",
+    "ehiCityId": null,
+    "code": "469023",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 19.738885,
+      "lon": 110.007497
+    }
+  },
+  {
+    "id": "lingshui",
+    "name": "陵水",
+    "enName": "lingshui",
+    "province": "海南",
+    "country": "中国",
+    "zucheCityId": "1185",
+    "ehiCityId": null,
+    "code": "469028",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 18.534426,
+      "lon": 110.034027
+    }
+  },
+  {
+    "id": "dongyangshi",
+    "name": "东阳",
+    "enName": "dongyangshi",
+    "province": "浙江",
+    "country": "中国",
+    "zucheCityId": "1199",
+    "ehiCityId": null,
+    "code": "330783",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 29.28787,
+      "lon": 120.20354
+    }
+  },
+  {
+    "id": "honghezhou",
+    "name": "红河州",
+    "enName": "honghezhou",
+    "province": "云南",
+    "country": "中国",
+    "zucheCityId": "1206",
+    "ehiCityId": null,
+    "code": "532500",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 23.36313,
+      "lon": 103.374799
+    }
+  },
+  {
+    "id": "xingyi",
+    "name": "兴义",
+    "enName": "xingyi",
+    "province": "贵州",
+    "country": "中国",
+    "zucheCityId": "1213",
+    "ehiCityId": null,
+    "code": "522301",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 25.090127,
+      "lon": 104.918194
+    }
+  },
+  {
+    "id": "xionganxinqu",
+    "name": "雄安新区",
+    "enName": "xionganxinqu",
+    "province": "河北",
+    "country": "中国",
+    "zucheCityId": "1241",
+    "ehiCityId": null,
+    "code": "130638",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 38.989452,
+      "lon": 115.98873
+    }
+  },
+  {
+    "id": "jishou",
+    "name": "吉首",
+    "enName": "jishou",
+    "province": "湖南",
+    "country": "中国",
+    "zucheCityId": "1248",
+    "ehiCityId": null,
+    "code": "433101",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 28.315052,
+      "lon": 109.718908
+    }
+  },
+  {
+    "id": "baishan",
+    "name": "白山",
+    "enName": "baishan",
+    "province": "吉林",
+    "country": "中国",
+    "zucheCityId": "1255",
+    "ehiCityId": null,
+    "code": "220600",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 41.939994,
+      "lon": 126.423587
+    }
+  },
+  {
+    "id": "chizhou",
+    "name": "池州",
+    "enName": "chizhou",
+    "province": "安徽",
+    "country": "中国",
+    "zucheCityId": "1276",
+    "ehiCityId": null,
+    "code": "341700",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 30.6648,
+      "lon": 117.491568
+    }
+  },
+  {
+    "id": "dongfang",
+    "name": "东方",
+    "enName": "dongfang",
+    "province": "海南",
+    "country": "中国",
+    "zucheCityId": "1304",
+    "ehiCityId": null,
+    "code": "469007",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 19.095187,
+      "lon": 108.651829
+    }
+  },
+  {
+    "id": "mengzi",
+    "name": "蒙自",
+    "enName": "mengzi",
+    "province": "云南",
+    "country": "中国",
+    "zucheCityId": "1339",
+    "ehiCityId": null,
+    "code": "532504",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 23.361887,
+      "lon": 103.359528
+    }
+  },
+  {
+    "id": "rugao",
+    "name": "如皋",
+    "enName": "rugao",
+    "province": "江苏",
+    "country": "中国",
+    "zucheCityId": "1451",
+    "ehiCityId": null,
+    "code": "320682",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 32.371493,
+      "lon": 120.574028
+    }
+  },
+  {
+    "id": "qidong",
+    "name": "启东",
+    "enName": "qidong",
+    "province": "江苏",
+    "country": "中国",
+    "zucheCityId": "1458",
+    "ehiCityId": null,
+    "code": "320681",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 31.792831,
+      "lon": 121.65523
+    }
+  },
+  {
+    "id": "hanchuan",
+    "name": "汉川",
+    "enName": "hanchuan",
+    "province": "湖北",
+    "country": "中国",
+    "zucheCityId": "1465",
+    "ehiCityId": null,
+    "code": "420984",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 30.673219,
+      "lon": 113.838068
+    }
+  },
+  {
+    "id": "wenling",
+    "name": "温岭",
+    "enName": "wenling",
+    "province": "浙江",
+    "country": "中国",
+    "zucheCityId": "1493",
+    "ehiCityId": null,
+    "code": "331081",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 28.372805,
+      "lon": 121.385435
+    }
+  },
+  {
+    "id": "jingxian",
+    "name": "泾县",
+    "enName": "Jingxian",
+    "province": "安徽",
+    "country": "中国",
+    "zucheCityId": "1556",
+    "ehiCityId": null,
+    "code": "341823",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 30.688793,
+      "lon": 118.419552
+    }
+  },
+  {
+    "id": "ledong",
+    "name": "乐东",
+    "enName": "ledong",
+    "province": "海南",
+    "country": "中国",
+    "zucheCityId": "1591",
+    "ehiCityId": null,
+    "code": "469027",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 18.750063,
+      "lon": 109.173384
+    }
+  },
+  {
+    "id": "fuquan",
+    "name": "福泉",
+    "enName": "fuquan",
+    "province": "贵州",
+    "country": "中国",
+    "zucheCityId": "1633",
+    "ehiCityId": null,
+    "code": "522702",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 26.686773,
+      "lon": 107.520371
+    }
+  },
+  {
+    "id": "zhuanghe",
+    "name": "庄河",
+    "enName": "zhuanghe",
+    "province": "辽宁",
+    "country": "中国",
+    "zucheCityId": "1682",
+    "ehiCityId": null,
+    "code": "210283",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 39.680825,
+      "lon": 122.965881
+    }
+  },
+  {
+    "id": "mile",
+    "name": "弥勒",
+    "enName": "mile",
+    "province": "云南",
+    "country": "中国",
+    "zucheCityId": "1696",
+    "ehiCityId": null,
+    "code": "532503",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 24.411774,
+      "lon": 103.414817
+    }
+  },
+  {
+    "id": "zouping",
+    "name": "邹平",
+    "enName": "zouping",
+    "province": "山东",
+    "country": "中国",
+    "zucheCityId": "1752",
+    "ehiCityId": null,
+    "code": "371681",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 36.863393,
+      "lon": 117.74313
+    }
+  },
+  {
+    "id": "dingzhou",
+    "name": "定州",
+    "enName": "dingzhou",
+    "province": "河北",
+    "country": "中国",
+    "zucheCityId": "1773",
+    "ehiCityId": null,
+    "code": "130682",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 38.516746,
+      "lon": 114.990321
+    }
+  },
+  {
+    "id": "xinji",
+    "name": "辛集",
+    "enName": "xinji",
+    "province": "河北",
+    "country": "中国",
+    "zucheCityId": "1801",
+    "ehiCityId": null,
+    "code": "130181",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 37.943239,
+      "lon": 115.217626
+    }
+  },
+  {
+    "id": "mohe",
+    "name": "漠河",
+    "enName": "mohe",
+    "province": "黑龙江",
+    "country": "中国",
+    "zucheCityId": "1808",
+    "ehiCityId": null,
+    "code": "232701",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 52.972465,
+      "lon": 122.539313
+    }
+  },
+  {
+    "id": "xuanwei",
+    "name": "宣威",
+    "enName": "xuanwei",
+    "province": "云南",
+    "country": "中国",
+    "zucheCityId": "1836",
+    "ehiCityId": null,
+    "code": "530381",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 26.218956,
+      "lon": 104.104255
+    }
+  },
+  {
+    "id": "jiagedaqi",
+    "name": "加格达奇",
+    "enName": "jiagedaqi",
+    "province": "黑龙江",
+    "country": "中国",
+    "zucheCityId": "1927",
+    "ehiCityId": null,
+    "code": "232761",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 50.408822,
+      "lon": 124.139742
+    }
+  },
+  {
+    "id": "antu",
+    "name": "安图",
+    "enName": "antu",
+    "province": "吉林",
+    "country": "中国",
+    "zucheCityId": "1983",
+    "ehiCityId": null,
+    "code": "222426",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 43.111978,
+      "lon": 128.899744
+    }
+  },
+  {
+    "id": "jiande",
+    "name": "建德",
+    "enName": "jiande",
+    "province": "浙江",
+    "country": "中国",
+    "zucheCityId": "2025",
+    "ehiCityId": null,
+    "code": "330182",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 29.474964,
+      "lon": 119.281195
+    }
+  },
+  {
+    "id": "tonglu",
+    "name": "桐庐",
+    "enName": "tonglu",
+    "province": "浙江",
+    "country": "中国",
+    "zucheCityId": "2172",
+    "ehiCityId": null,
+    "code": "330122",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 29.79418,
+      "lon": 119.691755
+    }
+  },
+  {
+    "id": "zhangshu",
+    "name": "樟树",
+    "enName": "zhangshu",
+    "province": "江西",
+    "country": "中国",
+    "zucheCityId": "2228",
+    "ehiCityId": null,
+    "code": "360982",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 28.054632,
+      "lon": 115.546174
+    }
+  },
+  {
+    "id": "sanhe",
+    "name": "三河",
+    "enName": "sanhe",
+    "province": "河北",
+    "country": "中国",
+    "zucheCityId": "2249",
+    "ehiCityId": null,
+    "code": "131082",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 39.982933,
+      "lon": 117.078269
+    }
+  },
+  {
+    "id": "wuwei-2256",
+    "name": "无为",
+    "enName": "wuwei",
+    "province": "安徽",
+    "country": "中国",
+    "zucheCityId": "2256",
+    "ehiCityId": null,
+    "code": "340281",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 31.304462,
+      "lon": 117.902265
+    }
+  },
+  {
+    "id": "xiangyun",
+    "name": "祥云",
+    "enName": "xiangyun",
+    "province": "云南",
+    "country": "中国",
+    "zucheCityId": "2340",
+    "ehiCityId": null,
+    "code": "532923",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 25.483727,
+      "lon": 100.549961
+    }
+  },
+  {
+    "id": "qiubeiixan",
+    "name": "丘北",
+    "enName": "qiubeiixan",
+    "province": "云南",
+    "country": "中国",
+    "zucheCityId": "2345",
+    "ehiCityId": null,
+    "code": "532626",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 24.05064,
+      "lon": 104.166713
+    }
+  },
+  {
+    "id": "baoting",
+    "name": "保亭",
+    "enName": "baoting",
+    "province": "海南",
+    "country": "中国",
+    "zucheCityId": "2352",
+    "ehiCityId": null,
+    "code": "469029",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 18.640339,
+      "lon": 109.700279
+    }
+  },
+  {
+    "id": "gaobeidian",
+    "name": "高碑店",
+    "enName": "gaobeidian",
+    "province": "河北",
+    "country": "中国",
+    "zucheCityId": "2359",
+    "ehiCityId": null,
+    "code": "130684",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 39.327233,
+      "lon": 115.873612
+    }
+  },
+  {
+    "id": "pulandian",
+    "name": "普兰店",
+    "enName": "pulandian",
+    "province": "辽宁",
+    "country": "中国",
+    "zucheCityId": "2366",
+    "ehiCityId": null,
+    "code": "210214",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 39.391565,
+      "lon": 121.938299
+    }
+  },
+  {
+    "id": "wafangdian",
+    "name": "瓦房店",
+    "enName": "wafangdian",
+    "province": "辽宁",
+    "country": "中国",
+    "zucheCityId": "2373",
+    "ehiCityId": null,
+    "code": "210281",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 39.62701,
+      "lon": 121.979463
+    }
+  },
+  {
+    "id": "delinbgha",
+    "name": "德令哈",
+    "enName": "delinbgha",
+    "province": "青海",
+    "country": "中国",
+    "zucheCityId": "2394",
+    "ehiCityId": null,
+    "code": "632802",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 37.369865,
+      "lon": 97.361528
+    }
+  },
+  {
+    "id": "suifenhe",
+    "name": "绥芬河",
+    "enName": "Suifenhe",
+    "province": "黑龙江",
+    "country": "中国",
+    "zucheCityId": "2401",
+    "ehiCityId": null,
+    "code": "231081",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 44.412487,
+      "lon": 131.151805
+    }
+  },
+  {
+    "id": "huoerguosi",
+    "name": "霍尔果斯",
+    "enName": "huoerguosi",
+    "province": "新疆",
+    "country": "中国",
+    "zucheCityId": "2408",
+    "ehiCityId": null,
+    "code": "654004",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 44.218381,
+      "lon": 80.414614
+    }
+  },
+  {
+    "id": "erlianhaote",
+    "name": "二连浩特",
+    "enName": "erlianhaote",
+    "province": "内蒙古",
+    "country": "中国",
+    "zucheCityId": "2415",
+    "ehiCityId": null,
+    "code": "152501",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 43.64285,
+      "lon": 111.949594
+    }
+  },
+  {
+    "id": "anda",
+    "name": "安达",
+    "enName": "anda",
+    "province": "黑龙江",
+    "country": "中国",
+    "zucheCityId": "2422",
+    "ehiCityId": null,
+    "code": "231281",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 46.451882,
+      "lon": 125.307629
+    }
+  },
+  {
+    "id": "tongyu",
+    "name": "通榆",
+    "enName": "tongyu",
+    "province": "吉林",
+    "country": "中国",
+    "zucheCityId": "2429",
+    "ehiCityId": null,
+    "code": "220822",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 44.812912,
+      "lon": 123.088093
+    }
+  },
+  {
+    "id": "lanshan",
+    "name": "蓝山",
+    "enName": "lanshan",
+    "province": "湖南",
+    "country": "中国",
+    "zucheCityId": "2436",
+    "ehiCityId": null,
+    "code": "431127",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 25.369575,
+      "lon": 112.195842
+    }
+  },
+  {
+    "id": "dashiqiao",
+    "name": "大石桥",
+    "enName": "dashiqiao",
+    "province": "辽宁",
+    "country": "中国",
+    "zucheCityId": "2443",
+    "ehiCityId": null,
+    "code": "210882",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 40.644482,
+      "lon": 122.509006
+    }
+  },
+  {
+    "id": "pingzhuang",
+    "name": "平庄",
+    "enName": "pingzhuang",
+    "province": "内蒙古",
+    "country": "中国",
+    "zucheCityId": "2450",
+    "ehiCityId": null,
+    "code": "24076",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 42.037337,
+      "lon": 119.274168
+    }
+  },
+  {
+    "id": "longshanxian",
+    "name": "龙山",
+    "enName": "longshanxian",
+    "province": "湖南",
+    "country": "中国",
+    "zucheCityId": "2457",
+    "ehiCityId": null,
+    "code": "433130",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 29.457623,
+      "lon": 109.443974
+    }
+  },
+  {
+    "id": "dalateqi",
+    "name": "达拉特旗",
+    "enName": "dalateqi",
+    "province": "内蒙古",
+    "country": "中国",
+    "zucheCityId": "2464",
+    "ehiCityId": null,
+    "code": "150621",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 40.412766,
+      "lon": 110.034133
+    }
+  },
+  {
+    "id": "huichang",
+    "name": "会昌",
+    "enName": "huichang",
+    "province": "江西",
+    "country": "中国",
+    "zucheCityId": "2471",
+    "ehiCityId": null,
+    "code": "360733",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 25.58734,
+      "lon": 115.809271
+    }
+  },
+  {
+    "id": "wulanmulun",
+    "name": "乌兰木伦",
+    "enName": "wulanmulun",
+    "province": "内蒙古",
+    "country": "中国",
+    "zucheCityId": "2478",
+    "ehiCityId": null,
+    "code": "17209",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 39.266686,
+      "lon": 109.91035
+    }
+  },
+  {
+    "id": "jinggangshan",
+    "name": "井冈山",
+    "enName": "jinggangshan",
+    "province": "江西",
+    "country": "中国",
+    "zucheCityId": "2485",
+    "ehiCityId": null,
+    "code": "360881",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 26.748132,
+      "lon": 114.289563
+    }
+  },
+  {
+    "id": "bole",
+    "name": "博乐",
+    "enName": "bole",
+    "province": "新疆",
+    "country": "中国",
+    "zucheCityId": "2492",
+    "ehiCityId": null,
+    "code": "652701",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 44.853882,
+      "lon": 82.051433
+    }
+  },
+  {
+    "id": "dushanzi",
+    "name": "独山子",
+    "enName": "dushanzi",
+    "province": "新疆",
+    "country": "中国",
+    "zucheCityId": "2499",
+    "ehiCityId": null,
+    "code": "650202",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 44.328096,
+      "lon": 84.886973
+    }
+  },
+  {
+    "id": "wusu",
+    "name": "乌苏",
+    "enName": "wusu",
+    "province": "新疆",
+    "country": "中国",
+    "zucheCityId": "2506",
+    "ehiCityId": null,
+    "code": "654202",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 44.418693,
+      "lon": 84.713762
+    }
+  },
+  {
+    "id": "kuitun",
+    "name": "奎屯",
+    "enName": "kuitun",
+    "province": "新疆",
+    "country": "中国",
+    "zucheCityId": "2513",
+    "ehiCityId": null,
+    "code": "654003",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 44.426452,
+      "lon": 84.903216
+    }
+  },
+  {
+    "id": "fukang",
+    "name": "阜康",
+    "enName": "fukang",
+    "province": "新疆",
+    "country": "中国",
+    "zucheCityId": "2520",
+    "ehiCityId": null,
+    "code": "652302",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 44.164525,
+      "lon": 87.953826
+    }
+  },
+  {
+    "id": "renqiu",
+    "name": "任丘",
+    "enName": "renqiu",
+    "province": "河北",
+    "country": "中国",
+    "zucheCityId": "2521",
+    "ehiCityId": null,
+    "code": "130982",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 38.685325,
+      "lon": 116.084412
+    }
+  },
+  {
+    "id": "zhenxiong",
+    "name": "镇雄",
+    "enName": "zhenxiong",
+    "province": "云南",
+    "country": "中国",
+    "zucheCityId": "2522",
+    "ehiCityId": null,
+    "code": "530627",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 27.441527,
+      "lon": 104.873486
+    }
+  },
+  {
+    "id": "lufeng",
+    "name": "禄丰",
+    "enName": "lufeng",
+    "province": "新疆",
+    "country": "中国",
+    "zucheCityId": "2523",
+    "ehiCityId": null,
+    "code": "651208",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 25.151061,
+      "lon": 102.079082
+    }
+  },
+  {
+    "id": "cengong",
+    "name": "岑巩",
+    "enName": "cengong",
+    "province": "贵州",
+    "country": "中国",
+    "zucheCityId": "2524",
+    "ehiCityId": null,
+    "code": "522626",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 27.174124,
+      "lon": 108.815855
+    }
+  },
+  {
+    "id": "binchuan",
+    "name": "宾川",
+    "enName": "binchuan",
+    "province": "云南",
+    "country": "中国",
+    "zucheCityId": "2525",
+    "ehiCityId": null,
+    "code": "532924",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 25.830491,
+      "lon": 100.590274
+    }
+  },
+  {
+    "id": "nanhua",
+    "name": "南华",
+    "enName": "nanhua",
+    "province": "云南",
+    "country": "中国",
+    "zucheCityId": "2526",
+    "ehiCityId": null,
+    "code": "532324",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 25.200163,
+      "lon": 101.283236
+    }
+  },
+  {
+    "id": "chengjiang",
+    "name": "澄江",
+    "enName": "chengjiang",
+    "province": "云南",
+    "country": "中国",
+    "zucheCityId": "2527",
+    "ehiCityId": null,
+    "code": "530481",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 24.675536,
+      "lon": 102.904181
+    }
+  },
+  {
+    "id": "huize",
+    "name": "会泽",
+    "enName": "huize",
+    "province": "云南",
+    "country": "中国",
+    "zucheCityId": "2528",
+    "ehiCityId": null,
+    "code": "530326",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 26.417116,
+      "lon": 103.297155
+    }
+  },
+  {
+    "id": "jixi-2529",
+    "name": "绩溪",
+    "enName": "jixi",
+    "province": "安徽",
+    "country": "中国",
+    "zucheCityId": "2529",
+    "ehiCityId": null,
+    "code": "341824",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 30.067533,
+      "lon": 118.578519
+    }
+  },
+  {
+    "id": "fuyuan",
+    "name": "抚远",
+    "enName": "fuyuan",
+    "province": "黑龙江",
+    "country": "中国",
+    "zucheCityId": "2530",
+    "ehiCityId": null,
+    "code": "230883",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 48.365027,
+      "lon": 134.30786
+    }
+  },
+  {
+    "id": "lingyuan",
+    "name": "凌源",
+    "enName": "lingyuan",
+    "province": "辽宁",
+    "country": "中国",
+    "zucheCityId": "2531",
+    "ehiCityId": null,
+    "code": "211382",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 41.245445,
+      "lon": 119.401574
+    }
+  },
+  {
+    "id": "huichun",
+    "name": "珲春",
+    "enName": "huichun",
+    "province": "吉林",
+    "country": "中国",
+    "zucheCityId": "2532",
+    "ehiCityId": null,
+    "code": "222404",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 42.862551,
+      "lon": 130.365829
+    }
+  },
+  {
+    "id": "tumen",
+    "name": "图们",
+    "enName": "tumen",
+    "province": "吉林",
+    "country": "中国",
+    "zucheCityId": "2533",
+    "ehiCityId": null,
+    "code": "222402",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 42.968039,
+      "lon": 129.843807
+    }
+  },
+  {
+    "id": "longjing",
+    "name": "龙井",
+    "enName": "longjing",
+    "province": "吉林",
+    "country": "中国",
+    "zucheCityId": "2534",
+    "ehiCityId": null,
+    "code": "222405",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 42.767172,
+      "lon": 129.426529
+    }
+  },
+  {
+    "id": "helong",
+    "name": "和龙",
+    "enName": "helong",
+    "province": "吉林",
+    "country": "中国",
+    "zucheCityId": "2535",
+    "ehiCityId": null,
+    "code": "222406",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 42.546434,
+      "lon": 129.010932
+    }
+  },
+  {
+    "id": "jian-2536",
+    "name": "集安",
+    "enName": "jian",
+    "province": "吉林",
+    "country": "中国",
+    "zucheCityId": "2536",
+    "ehiCityId": null,
+    "code": "220582",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 41.125805,
+      "lon": 126.193172
+    }
+  },
+  {
+    "id": "changbaixian",
+    "name": "长白朝鲜族自治县",
+    "enName": "changbaixian",
+    "province": "吉林",
+    "country": "中国",
+    "zucheCityId": "2537",
+    "ehiCityId": null,
+    "code": "220624",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 41.420253,
+      "lon": 128.20066
+    }
+  },
+  {
+    "id": "bomi",
+    "name": "波密",
+    "enName": "bomi",
+    "province": "西藏",
+    "country": "中国",
+    "zucheCityId": "2538",
+    "ehiCityId": null,
+    "code": "540424",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 29.859751,
+      "lon": 95.768439
+    }
+  },
+  {
+    "id": "huanxian",
+    "name": "环县",
+    "enName": "huanxian",
+    "province": "甘肃",
+    "country": "中国",
+    "zucheCityId": "2539",
+    "ehiCityId": null,
+    "code": "621022",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 36.568566,
+      "lon": 107.308788
+    }
+  },
+  {
+    "id": "hezuo",
+    "name": "合作",
+    "enName": "hezuo",
+    "province": "甘肃",
+    "country": "中国",
+    "zucheCityId": "2540",
+    "ehiCityId": null,
+    "code": "623001",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 35.000228,
+      "lon": 102.910305
+    }
+  },
+  {
+    "id": "liuzhitequ",
+    "name": "六枝特区",
+    "enName": "liuzhitequ",
+    "province": "贵州",
+    "country": "中国",
+    "zucheCityId": "2541",
+    "ehiCityId": null,
+    "code": "520203",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 26.214356,
+      "lon": 105.477199
+    }
+  },
+  {
+    "id": "guazhou",
+    "name": "瓜州",
+    "enName": "guazhou",
+    "province": "甘肃",
+    "country": "中国",
+    "zucheCityId": "2542",
+    "ehiCityId": null,
+    "code": "620922",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 40.520457,
+      "lon": 95.782255
+    }
+  },
+  {
+    "id": "puzhehei",
+    "name": "普者黑",
+    "enName": "puzhehei",
+    "province": "云南",
+    "country": "中国",
+    "zucheCityId": "2543",
+    "ehiCityId": null,
+    "code": "532625",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 0,
+      "lon": 0
+    }
+  },
+  {
+    "id": "shahe",
+    "name": "沙河",
+    "enName": "shahe",
+    "province": "河北",
+    "country": "中国",
+    "zucheCityId": "2544",
+    "ehiCityId": null,
+    "code": "130582",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 36.855548,
+      "lon": 114.503023
+    }
+  },
+  {
+    "id": "rongjiang",
+    "name": "榕江",
+    "enName": "rongjiang",
+    "province": "贵州",
+    "country": "中国",
+    "zucheCityId": "2545",
+    "ehiCityId": null,
+    "code": "522632",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 25.931893,
+      "lon": 108.52188
+    }
+  },
+  {
+    "id": "weining",
+    "name": "威宁",
+    "enName": "weining",
+    "province": "贵州",
+    "country": "中国",
+    "zucheCityId": "2546",
+    "ehiCityId": null,
+    "code": "520526",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 26.873872,
+      "lon": 104.252787
+    }
+  },
+  {
+    "id": "mangya",
+    "name": "茫崖",
+    "enName": "mangya",
+    "province": "青海",
+    "country": "中国",
+    "zucheCityId": "2547",
+    "ehiCityId": null,
+    "code": "632803",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 38.247537,
+      "lon": 90.856372
+    }
+  },
+  {
+    "id": "jianou",
+    "name": "建瓯",
+    "enName": "jianou",
+    "province": "福建",
+    "country": "中国",
+    "zucheCityId": "2548",
+    "ehiCityId": null,
+    "code": "350783",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 27.023233,
+      "lon": 118.304712
+    }
+  },
+  {
+    "id": "guangde",
+    "name": "广德",
+    "enName": "guangde",
+    "province": "安徽",
+    "country": "中国",
+    "zucheCityId": "2549",
+    "ehiCityId": null,
+    "code": "341882",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 30.877608,
+      "lon": 119.420799
+    }
+  },
+  {
+    "id": "langxi",
+    "name": "郎溪",
+    "enName": "langxi",
+    "province": "安徽",
+    "country": "中国",
+    "zucheCityId": "2550",
+    "ehiCityId": null,
+    "code": "341821",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 31.142995,
+      "lon": 119.184326
+    }
+  },
+  {
+    "id": "zongyang",
+    "name": "枞阳",
+    "enName": "zongyang",
+    "province": "安徽",
+    "country": "中国",
+    "zucheCityId": "2551",
+    "ehiCityId": null,
+    "code": "340722",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 30.705466,
+      "lon": 117.250191
+    }
+  },
+  {
+    "id": "nanling",
+    "name": "南陵",
+    "enName": "nanling",
+    "province": "安徽",
+    "country": "中国",
+    "zucheCityId": "2552",
+    "ehiCityId": null,
+    "code": "340223",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 30.914621,
+      "lon": 118.334083
+    }
+  },
+  {
+    "id": "hexian",
+    "name": "和县",
+    "enName": "hexian",
+    "province": "安徽",
+    "country": "中国",
+    "zucheCityId": "2553",
+    "ehiCityId": null,
+    "code": "340523",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 0,
+      "lon": 0
+    }
+  },
+  {
+    "id": "xiuning",
+    "name": "休宁",
+    "enName": "xiuning",
+    "province": "安徽",
+    "country": "中国",
+    "zucheCityId": "2554",
+    "ehiCityId": null,
+    "code": "341022",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 29.784532,
+      "lon": 118.193533
+    }
+  },
+  {
+    "id": "shexian",
+    "name": "歙县",
+    "enName": "shexian",
+    "province": "安徽",
+    "country": "中国",
+    "zucheCityId": "2555",
+    "ehiCityId": null,
+    "code": "341021",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 0,
+      "lon": 0
+    }
+  },
+  {
+    "id": "yixian",
+    "name": "黟县",
+    "enName": "yixian",
+    "province": "安徽",
+    "country": "中国",
+    "zucheCityId": "2556",
+    "ehiCityId": null,
+    "code": "341023",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 0,
+      "lon": 0
+    }
+  },
+  {
+    "id": "qimen",
+    "name": "祁门",
+    "enName": "qimen",
+    "province": "安徽",
+    "country": "中国",
+    "zucheCityId": "2557",
+    "ehiCityId": null,
+    "code": "341024",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 29.854179,
+      "lon": 117.717452
+    }
+  },
+  {
+    "id": "qingyang-2558",
+    "name": "青阳",
+    "enName": "qingyang",
+    "province": "安徽",
+    "country": "中国",
+    "zucheCityId": "2558",
+    "ehiCityId": null,
+    "code": "341723",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 30.639006,
+      "lon": 117.847366
+    }
+  },
+  {
+    "id": "dongzhi",
+    "name": "东至",
+    "enName": "dongzhi",
+    "province": "安徽",
+    "country": "中国",
+    "zucheCityId": "2559",
+    "ehiCityId": null,
+    "code": "341721",
+    "tier": 3,
+    "hot": false,
+    "center": {
+      "lat": 30.111182,
+      "lon": 117.027533
+    }
+  }
+]

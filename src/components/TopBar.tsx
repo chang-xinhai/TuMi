@@ -9,8 +9,9 @@ interface TopBarProps {
   onToggleTheme: () => void;
   platforms: Record<PlatformId, PlatformStatus>;
   scanProgress: ScanProgress;
-  selectedCityCount: number;
+  regionSummaryLabel: string;
   uniqueModelCount: number;
+  silentSyncing?: boolean;
   onOpenAccountModal: (tab: PlatformId) => void;
   onRefresh: () => void;
 }
@@ -60,8 +61,9 @@ export function TopBar({
   onToggleTheme,
   platforms,
   scanProgress,
-  selectedCityCount,
+  regionSummaryLabel,
   uniqueModelCount,
+  silentSyncing = false,
   onOpenAccountModal,
   onRefresh,
 }: TopBarProps) {
@@ -114,11 +116,19 @@ export function TopBar({
             }`}
           />
           <span
-            className={`hidden text-[11px] tracking-[0.06em] tabular-nums md:inline ${
+            className={`hidden items-center gap-1.5 text-[11px] tracking-[0.06em] tabular-nums md:inline-flex ${
               isLightBar ? 'text-[#121417]/55' : 'text-white/64'
             }`}
           >
-            {selectedCityCount} 城 · {uniqueModelCount} 车型
+            {silentSyncing && (
+              <span
+                className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#C8AD82]"
+                title="后台静默更新实时报价"
+              />
+            )}
+            <span>
+              {regionSummaryLabel} · {uniqueModelCount} 车型
+            </span>
           </span>
         </div>
 
