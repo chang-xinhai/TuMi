@@ -31,7 +31,7 @@ import {
 } from './zuche-auth.mjs';
 import { checkEhiSession, closeEhiBrowser, openEhiLoginWindow, probeEhiNearby, scanEhiCity } from './ehi.mjs';
 import { locateByIp, searchPlaces } from './geo.mjs';
-import { resolveCarSpecs } from './specs.mjs';
+import { resolveBatchCarSpecs, resolveCarSpecs } from './specs.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 3890);
@@ -406,8 +406,8 @@ app.get('/api/radar', async (req, res) => {
         zuche: {
           status: zucheAnyReady ? 'ready' : 'idle',
           message: zucheSession.loggedIn
-            ? `已登录会员 · ${zuchePricedCount}/${zucheStoreCount}店`
-            : `公开报价 · ${zuchePricedCount}/${zucheStoreCount}店`,
+            ? `会员 · ${zuchePricedCount}/${zucheStoreCount}店`
+            : `访客 · ${zuchePricedCount}/${zucheStoreCount}店`,
           updatedAt: latestUpdated,
           storeCount: zucheStoreCount,
           pricedStoreCount: zuchePricedCount,
@@ -417,8 +417,8 @@ app.get('/api/radar', async (req, res) => {
         ehi: {
           status: ehiAnyReady ? 'ready' : ehiSession.profileExists ? 'partial' : 'needs-login',
           message: ehiAnyReady
-            ? `已连接 · ${ehiPricedCount}/${ehiStoreCount}店`
-            : '需登录本地 Chrome 同步',
+            ? `会员 · ${ehiPricedCount}/${ehiStoreCount}店`
+            : '访客 · 需登录本地 Chrome 同步',
           updatedAt: latestUpdated,
           storeCount: ehiStoreCount,
           pricedStoreCount: ehiPricedCount,
@@ -602,13 +602,20 @@ app.get('/api/geo/search', async (req, res) => {
   res.json({ items });
 });
 
-// Dongchedi Car Specs & 3D 360° URL
+// Dongchedi Car Specs & 3D 360° URL (instant offline lookup from server/specs-db.json)
 app.get('/api/specs', async (req, res) => {
   const key = String(req.query.key || '').trim();
-  const name = String(req.query.name || key).trim();
+  const name = String(req.query.name || req.query.model || key).trim();
   if (!name) return res.status(400).json({ error: '缺少车型名称' });
   const info = await resolveCarSpecs(key || name, name);
   res.json(info);
+});
+
+app.get('/api/specs/batch', (req, res) => {
+  const raw = String(req.query.keys || '').trim();
+  const keys = raw ? raw.split(',').map((s) => s.trim()).filter(Boolean) : [];
+  if (!keys.length) return res.json({ specs: {} });
+  res.json({ specs: resolveBatchCarSpecs(keys) });
 });
 
 // Shenzhou local Chrome account routes
@@ -649,15 +656,16 @@ app.post('/api/zuche/disconnect', async (req, res) => {
 });
 
 app.post('/api/zuche/confirm-quote', async (req, res) => {
-  const { offer, pickupTime, returnTime } = req.body || {};
+  const body = req.body || {};
+  const offer = body.offer || (body.modelId && body.storeId ? body : null);
   if (!offer?.modelId || !offer?.storeId) {
     return res.status(400).json({ error: '缺少车型或网点参数' });
   }
   const cookieHeader = await readZucheCookieHeader();
   const result = await confirmZucheOfferQuote(
     offer,
-    pickupTime || activeWindow.pickupTime,
-    returnTime || activeWindow.returnTime,
+    body.pickupTime || activeWindow.pickupTime,
+    body.returnTime || activeWindow.returnTime,
     cookieHeader
   );
   res.json(result);

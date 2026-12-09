@@ -132,6 +132,7 @@ export interface VehicleModel {
   imageUrl: string | null;
   sampleDesc: string;
   guidePrice?: string | null;
+  dcarScore?: number | null;
   specHighlight?: string | null;
   category: string;
   bodyStyle: string;
@@ -219,21 +220,57 @@ export interface AnchorPoint {
   lon: number;
 }
 
+export interface CarSpecTrim {
+  carId?: string;
+  name: string;
+  price: string;
+  dealerPrice?: string;
+  tags?: string[];
+}
+
+export interface CarSpecSection {
+  title: string;
+  items: [string, string][];
+}
+
 export interface CarSpecsResponse {
   key: string;
   displayName: string;
   seriesId: string | null;
+  seriesName?: string;
+  brandName?: string;
+  subBrandName?: string;
+  trimName?: string;
+  dcarScore?: number | null;
+  officialPrice?: string;
+  dealerPrice?: string;
+  level?: string;
+  energy?: string;
+  bodyStruct?: string;
+  doors?: number | null;
+  seats?: number | null;
+  bodyStructureType?: string;
   dongchediUrl: string;
   dongchedi3DUrl: string;
+  dongchediParamUrl?: string;
   dongchediSearchUrl: string;
   specs: {
     guidePrice?: string;
+    dealerPrice?: string;
     dimensions?: string;
     wheelbase?: string;
     drive?: string;
     accel?: string;
+    power?: string;
+    torque?: string;
     range?: string;
+    gearbox?: string;
+    suspension?: string;
+    dcarScore?: number | null;
   } | null;
+  trims?: CarSpecTrim[];
+  sections?: CarSpecSection[];
+  source?: string;
 }
 
 export interface RadarResponse {

@@ -17,7 +17,7 @@ import type {
   StoreSummary,
 } from '../types';
 import { estimateRoundTripTaxi, formatDistance, haversineKm } from '../utils/coords';
-import { BeijingMap, type MapMarkerItem } from './BeijingMap';
+import { BeijingMap, type MapFocusTarget, type MapMarkerItem } from './BeijingMap';
 
 interface MapExploreViewProps {
   stores: StoreSummary[];
@@ -92,6 +92,7 @@ export function MapExploreView({
   const [radiusKm, setRadiusKm] = useState<number>(99999);
   const [selectedStoreKey, setSelectedStoreKey] = useState<string | null>(null);
   const [hoveredStoreKey, setHoveredStoreKey] = useState<string | null>(null);
+  const [focusTarget, setFocusTarget] = useState<MapFocusTarget | null>(null);
   const [showUnprobed, setShowUnprobed] = useState<boolean>(false);
   const [storeOffers, setStoreOffers] = useState<Offer[]>([]);
   const [loadingStoreOffers, setLoadingStoreOffers] = useState(false);
@@ -204,10 +205,12 @@ export function MapExploreView({
         hoveredMarkerId={hoveredStoreKey}
         fitToMarkersKey={selectedCitiesKey}
         panToOriginKey={panToOriginKey}
+        focusTarget={focusTarget}
         onLocateMe={onLocateMe}
         locating={locating}
         onSelectMarker={(m) => {
           setSelectedStoreKey(m.id);
+          setFocusTarget({ lat: m.lat, lon: m.lon, key: `pin-${m.id}-${Date.now()}`, zoom: 12 });
           if (!m.probed) onProbeCoordinate(m.lat, m.lon, m.label);
         }}
         onHoverMarker={setHoveredStoreKey}
@@ -474,7 +477,10 @@ export function MapExploreView({
                     key={s.key}
                     onMouseEnter={() => setHoveredStoreKey(s.key)}
                     onMouseLeave={() => setHoveredStoreKey(null)}
-                    onClick={() => setSelectedStoreKey(s.key)}
+                    onClick={() => {
+                      setSelectedStoreKey(s.key);
+                      setFocusTarget({ lat: s.lat, lon: s.lon, key: `card-${s.key}-${Date.now()}`, zoom: 13 });
+                    }}
                     className={`cursor-pointer rounded-[14px] border p-3.5 transition ${
                       hoveredStoreKey === s.key
                         ? 'border-[var(--champagne)]/45 bg-[var(--surface-subtle-hover)]'

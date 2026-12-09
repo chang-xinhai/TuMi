@@ -17,6 +17,13 @@ export interface MapMarkerItem {
   probed: boolean;
 }
 
+export interface MapFocusTarget {
+  lat: number; // GCJ-02
+  lon: number; // GCJ-02
+  key: string;
+  zoom?: number;
+}
+
 interface BeijingMapProps {
   markers: MapMarkerItem[];
   origin: { lat: number; lon: number; name?: string; id?: string };
@@ -25,6 +32,7 @@ interface BeijingMapProps {
   hoveredMarkerId?: string | null;
   fitToMarkersKey?: string;
   panToOriginKey?: string;
+  focusTarget?: MapFocusTarget | null;
   onSelectMarker?: (marker: MapMarkerItem) => void;
   onHoverMarker?: (markerId: string | null) => void;
   onMapClick?: (gcjLat: number, gcjLon: number) => void;
@@ -49,6 +57,7 @@ export function BeijingMap({
   hoveredMarkerId = null,
   fitToMarkersKey,
   panToOriginKey,
+  focusTarget = null,
   onSelectMarker,
   onHoverMarker,
   onMapClick,
@@ -194,7 +203,8 @@ export function BeijingMap({
         const text = item.priceLabel || `¥${item.price}`;
         html = `<div class="${pillClasses}" title="${item.label}"><span class="dot"></span><span>${text}</span></div>`;
         if (item.isCheapest) zIndex = 500;
-        if (isHighlighted) zIndex = 1000;
+        if (item.id === hoveredMarkerId) zIndex = 1000;
+        if (item.id === activeMarkerId) zIndex = 1250;
       } else {
         html = `<div class="radar-price-pill is-unprobed" title="${item.label}">•</div>`;
         if (isHighlighted) zIndex = 800;
@@ -238,8 +248,26 @@ export function BeijingMap({
     const map = mapRef.current;
     if (!map || !panToOriginKey) return;
     const [lat, lon] = toMapCoord(origin.lat, origin.lon, basemap);
-    map.setView([lat, lon], Math.max(map.getZoom(), 11), { animate: true });
+    map.flyTo([lat, lon], Math.max(map.getZoom(), 11), { duration: 0.55, easeLinearity: 0.25 });
   }, [panToOriginKey]);
+
+  // Silky bidirectional card <-> pin fly-to animation
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !focusTarget) return;
+    const [lat, lon] = toMapCoord(focusTarget.lat, focusTarget.lon, basemap);
+    const targetZoom = Math.max(map.getZoom(), focusTarget.zoom ?? 11);
+
+    if (fullBleed) {
+      // Account for the 400px left frosted sidebar so the pin lands squarely in the visible map canvas
+      const projected = map.project([lat, lon], targetZoom);
+      const offsetPoint = L.point(projected.x - 190, projected.y);
+      const adjusted = map.unproject(offsetPoint, targetZoom);
+      map.flyTo(adjusted, targetZoom, { duration: 0.55, easeLinearity: 0.25 });
+    } else {
+      map.flyTo([lat, lon], targetZoom, { duration: 0.55, easeLinearity: 0.25 });
+    }
+  }, [focusTarget?.key]);
 
   const handleRecenter = () => {
     const map = mapRef.current;

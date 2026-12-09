@@ -187,11 +187,11 @@ export function AccountConnectModal({
               <span>
                 {isZuche
                   ? status.loggedIn
-                    ? '神州会员会话已就绪'
-                    : '当前使用神州公开报价（登录可看会员价与实付总价）'
-                  : status.status === 'ready'
-                    ? '一嗨账号已连接'
-                    : '一嗨需本地登录后查看库存与报价'}
+                    ? '神州会员已登录'
+                    : '当前为神州访客模式（登录后可看会员价与实付总价）'
+                  : status.status === 'ready' || status.loggedIn
+                    ? '一嗨会员已登录'
+                    : '当前为一嗨访客模式（需本地登录后查看库存与会员价）'}
               </span>
             </div>
             <p className="mt-1 text-[12px] text-[var(--ink-secondary)]">{status.message}</p>

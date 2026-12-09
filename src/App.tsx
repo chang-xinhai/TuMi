@@ -17,6 +17,8 @@ import { enrichModelWithOrigin, ModelGrid, type EnrichedModel } from './componen
 import { ModelDetailDrawer } from './components/ModelDetailDrawer';
 import { MapExploreView } from './components/MapExploreView';
 import { AccountConnectModal } from './components/AccountConnectModal';
+import { CompareTray } from './components/CompareTray';
+import { CompareModal } from './components/CompareModal';
 
 const DEFAULT_ORIGIN: AnchorPoint = {
   id: 'bj-haidian',
@@ -116,6 +118,8 @@ export default function App() {
   const [panToOriginKey, setPanToOriginKey] = useState('');
   const [locating, setLocating] = useState(false);
   const [selectedModelKey, setSelectedModelKey] = useState<string | null>(null);
+  const [compareKeys, setCompareKeys] = useState<string[]>([]);
+  const [compareModalOpen, setCompareModalOpen] = useState(false);
   const [accountModal, setAccountModal] = useState<{ open: boolean; tab: PlatformId }>({
     open: false,
     tab: 'ehi',
@@ -439,6 +443,22 @@ export default function App() {
     return `${selectedCityIds.length} 城`;
   }, [data?.cities?.length, data?.presets, selectedCityIds]);
 
+  const handleToggleCompare = useCallback(
+    (key: string) => {
+      setCompareKeys((prev) => {
+        if (prev.includes(key)) {
+          return prev.filter((k) => k !== key);
+        }
+        if (prev.length >= 4) {
+          showToast('最多同时对比 4 款车型，请先移出 1 款再添加');
+          return prev;
+        }
+        return [...prev, key];
+      });
+    },
+    [showToast]
+  );
+
   const selectedModel = useMemo(() => {
     if (!selectedModelKey) return null;
     return (
@@ -447,6 +467,20 @@ export default function App() {
       null
     );
   }, [selectedModelKey, filteredModels, baseModels]);
+
+  const comparedModels = useMemo<EnrichedModel[]>(() => {
+    const out: EnrichedModel[] = [];
+    for (const k of compareKeys) {
+      const m =
+        filteredModels.find((x) => x.key === k) ||
+        (() => {
+          const base = baseModels.find((x) => x.key === k);
+          return base ? enrichModelWithOrigin(base, origin, rentalDays) : null;
+        })();
+      if (m) out.push(m);
+    }
+    return out;
+  }, [compareKeys, filteredModels, baseModels, origin, rentalDays]);
 
   const defaultPlatforms = {
     zuche: {
@@ -551,6 +585,8 @@ export default function App() {
             origin={origin}
             rentalDays={rentalDays}
             loading={loading || Boolean(data?.meta.scanProgress.running)}
+            compareKeys={compareKeys}
+            onToggleCompare={handleToggleCompare}
             onSelectModel={(m) => setSelectedModelKey(m.key)}
           />
         </>
@@ -584,8 +620,35 @@ export default function App() {
         pickupTime={data?.meta.pickupTime || `${pickupDate} 10:00`}
         returnTime={data?.meta.returnTime || `${returnDate} 10:00`}
         zucheLoggedIn={Boolean(data?.meta.platforms.zuche.loggedIn)}
+        isCompared={Boolean(selectedModel && compareKeys.includes(selectedModel.key))}
+        onToggleCompare={handleToggleCompare}
         onOpenZucheLogin={() => setAccountModal({ open: true, tab: 'zuche' })}
         onClose={() => setSelectedModelKey(null)}
+      />
+
+      <CompareTray
+        models={comparedModels}
+        onRemove={(k) => setCompareKeys((prev) => prev.filter((x) => x !== k))}
+        onClear={() => {
+          setCompareKeys([]);
+          setCompareModalOpen(false);
+        }}
+        onOpenCompare={() => setCompareModalOpen(true)}
+      />
+
+      <CompareModal
+        open={compareModalOpen && comparedModels.length > 0}
+        models={comparedModels}
+        rentalDays={rentalDays}
+        onRemoveModel={(k) => {
+          setCompareKeys((prev) => {
+            const next = prev.filter((x) => x !== k);
+            if (next.length === 0) setCompareModalOpen(false);
+            return next;
+          });
+        }}
+        onSelectModelDetail={(k) => setSelectedModelKey(k)}
+        onClose={() => setCompareModalOpen(false)}
       />
 
       <AccountConnectModal
@@ -613,9 +676,9 @@ export default function App() {
         onRefreshData={() => fetchRadar()}
       />
 
-      {/* Apple Liquid Glass Floating Toast */}
+      {/* Dual-Theme Architectural Floating Toast */}
       {toast && (
-        <div className="liquid-glass-popover fixed bottom-6 left-1/2 z-[1300] -translate-x-1/2 rounded-full px-5 py-2.5 text-[13px] font-medium text-[#1D1D1F]">
+        <div className="gt-theme-glass fixed bottom-20 left-1/2 z-[1300] -translate-x-1/2 rounded-full px-5 py-2.5 text-[13px] font-medium text-[var(--ink)]">
           {toast}
         </div>
       )}

@@ -17,40 +17,34 @@ interface TopBarProps {
 }
 
 /**
- * Signature TuMi Compass Emblem — preserved in two crisp solid color forms:
- * - 'obsidian': Solid dark obsidian badge (for light surfaces / classic emblem)
- * - 'ivory': Solid brushed warm-ivory badge (for dark obsidian surfaces)
+ * Bespoke Frameless TuMi Architectural Crest (Nano Banana crafted, true alpha cutout):
+ * - 'gold': Brushed champagne-gold winged T/M crest floating directly on obsidian & hero sky
+ * - 'obsidian': Matte architectural obsidian-graphite crest engraved on warm limestone light surfaces
  */
 export function TuMiLogo({
-  size = 28,
-  variant = 'obsidian',
+  size = 32,
+  variant = 'gold',
 }: {
   size?: number;
-  variant?: 'obsidian' | 'ivory';
+  variant?: 'gold' | 'obsidian';
 }) {
-  const isIvory = variant === 'ivory';
   return (
-    <svg width={size} height={size} viewBox="0 0 64 64" fill="none" aria-hidden="true">
-      <rect
-        width="64"
-        height="64"
-        rx="16"
-        fill={isIvory ? '#F3EFE8' : '#121417'}
-      />
-      <circle
-        cx="32"
-        cy="32"
-        r="19"
-        stroke={isIvory ? '#121417' : '#FFFFFF'}
-        strokeOpacity={isIvory ? '0.18' : '0.24'}
-        strokeWidth="2.2"
-      />
-      <path
-        d="M22 40.5L32 18L42 40.5L32 35.2L22 40.5Z"
-        fill={isIvory ? '#121417' : '#FFFFFF'}
-      />
-      <circle cx="32" cy="30.5" r="2.7" fill={isIvory ? '#8A6D43' : '#C8AD82'} />
-    </svg>
+    <img
+      src={variant === 'obsidian' ? '/tumi-mark-dark.png' : '/tumi-mark-gold.png'}
+      alt="TuMi Emblem"
+      width={size}
+      height={size}
+      draggable={false}
+      className="block shrink-0 object-contain select-none transition-opacity duration-200"
+      style={{
+        width: size,
+        height: size,
+        filter:
+          variant === 'gold'
+            ? 'drop-shadow(0 2px 10px rgba(0, 0, 0, 0.35))'
+            : 'none',
+      }}
+    />
   );
 }
 
@@ -97,9 +91,9 @@ export function TopBar({
       }`}
     >
       <div className="mx-auto flex h-16 max-w-[1420px] items-center justify-between gap-4 px-5 sm:px-8">
-        {/* Left: Original Solid TuMi Emblem in Dual-Theme Form */}
-        <div className="flex items-center gap-3">
-          <TuMiLogo size={28} variant={isLightBar ? 'obsidian' : 'ivory'} />
+        {/* Left: Frameless Integrated TuMi Architectural Crest */}
+        <div className="flex items-center gap-2.5">
+          <TuMiLogo size={34} variant={isLightBar ? 'obsidian' : 'gold'} />
           <div className="flex items-baseline gap-2">
             <span className="font-display text-[16px] font-semibold tracking-[0.04em]">途觅</span>
             <span
@@ -190,16 +184,12 @@ export function TopBar({
           >
             <span
               className={`h-1.5 w-1.5 rounded-full ${
-                zuche.loggedIn
-                  ? 'bg-[#4ADE80]'
-                  : zuche.status === 'ready'
-                    ? 'bg-[#C8AD82]'
-                    : 'bg-white/40'
+                zuche.loggedIn ? 'bg-[#4ADE80]' : 'bg-[#C8AD82]/70'
               }`}
             />
             <span>神州</span>
-            <span className="hidden opacity-58 sm:inline">
-              {zuche.loggedIn ? '会员' : '公开价'}
+            <span className="hidden opacity-60 sm:inline">
+              {zuche.loggedIn ? '会员' : '访客'}
             </span>
           </button>
 
@@ -215,12 +205,12 @@ export function TopBar({
           >
             <span
               className={`h-1.5 w-1.5 rounded-full ${
-                ehi.status === 'ready' ? 'bg-[#C8AD82]' : 'bg-white/40'
+                ehi.status === 'ready' || ehi.loggedIn ? 'bg-[#4ADE80]' : 'bg-[#C8AD82]/70'
               }`}
             />
             <span>一嗨</span>
-            <span className="hidden opacity-58 sm:inline">
-              {ehi.status === 'ready' ? '已连接' : '登录'}
+            <span className="hidden opacity-60 sm:inline">
+              {ehi.status === 'ready' || ehi.loggedIn ? '会员' : '访客'}
             </span>
           </button>
 

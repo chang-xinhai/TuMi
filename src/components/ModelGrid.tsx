@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight, Car } from 'lucide-react';
+import { ArrowUpRight, Car, Check, Scale } from 'lucide-react';
 import type { AnchorPoint, VehicleModel } from '../types';
 import { estimateRoundTripTaxi, formatDistance, haversineKm } from '../utils/coords';
 
@@ -31,10 +31,19 @@ interface ModelGridProps {
   origin: AnchorPoint;
   rentalDays: number;
   loading: boolean;
+  compareKeys: string[];
+  onToggleCompare: (key: string) => void;
   onSelectModel: (model: EnrichedModel) => void;
 }
 
-export function ModelGrid({ models, rentalDays, loading, onSelectModel }: ModelGridProps) {
+export function ModelGrid({
+  models,
+  rentalDays,
+  loading,
+  compareKeys,
+  onToggleCompare,
+  onSelectModel,
+}: ModelGridProps) {
   if (loading && models.length === 0) {
     return (
       <section className="mx-auto max-w-[1420px] px-5 py-8 sm:px-8">
@@ -85,6 +94,7 @@ export function ModelGrid({ models, rentalDays, loading, onSelectModel }: ModelG
       {/* Optimal 4-Column Dual-Theme Architectural Showroom Grid */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {models.map((model) => {
+          const isCompared = compareKeys.includes(model.key);
           const cityText =
             model.cities.length <= 2 ? model.cities.join('·') : `${model.cities.length}城`;
 
@@ -113,7 +123,9 @@ export function ModelGrid({ models, rentalDays, loading, onSelectModel }: ModelG
             <article
               key={model.key}
               onClick={() => onSelectModel(model)}
-              className="gallery-plinth group flex cursor-pointer flex-col justify-between p-3.5"
+              className={`gallery-plinth group flex cursor-pointer flex-col justify-between p-3.5 ${
+                isCompared ? '!border-[var(--champagne)] ring-1 ring-[var(--champagne)]/45' : ''
+              }`}
             >
               {/* Sculpted Studio Plinth (adapts to Obsidian Dark or Mineral Light) */}
               <div className="studio-floor relative flex h-44 flex-col justify-between p-3.5">
@@ -182,9 +194,27 @@ export function ModelGrid({ models, rentalDays, loading, onSelectModel }: ModelG
                     </div>
                   </div>
 
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--hairline-strong)] text-[var(--ink-secondary)] transition group-hover:border-[var(--ivory)] group-hover:bg-[var(--ivory)] group-hover:text-[var(--canvas)]">
-                    <ArrowUpRight className="h-4 w-4" />
-                  </span>
+                  <div className="flex shrink-0 items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onToggleCompare(model.key);
+                      }}
+                      title={isCompared ? '移出车型对比' : '加入车型对比（最多4款）'}
+                      className={`apple-press inline-flex h-8 items-center gap-1 rounded-full border px-2.5 text-[11px] font-medium transition ${
+                        isCompared
+                          ? 'border-[var(--champagne)] bg-[var(--champagne)]/16 text-[var(--champagne-ink)]'
+                          : 'border-[var(--hairline-strong)] text-[var(--ink-secondary)] opacity-80 hover:border-[var(--ink)] hover:text-[var(--ink)] hover:opacity-100'
+                      }`}
+                    >
+                      {isCompared ? <Check className="h-3 w-3" /> : <Scale className="h-3 w-3" />}
+                      <span>{isCompared ? '已选' : '对比'}</span>
+                    </button>
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--hairline-strong)] text-[var(--ink-secondary)] transition group-hover:border-[var(--ivory)] group-hover:bg-[var(--ivory)] group-hover:text-[var(--canvas)]">
+                      <ArrowUpRight className="h-4 w-4" />
+                    </span>
+                  </div>
                 </div>
               </div>
             </article>

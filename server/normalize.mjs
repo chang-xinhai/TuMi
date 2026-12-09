@@ -1,25 +1,36 @@
-// Unified vehicle normalization, 8-category taxonomy, and cross-platform aggregation
-import { lookupBuiltinSpec } from './specs.mjs';
+// Unified vehicle normalization, strict 8-category taxonomy, and cross-platform aggregation
+import { lookupBuiltinSpec, lookupFullSpec } from './specs.mjs';
 
-const SPORTS_PATTERNS = [
-  '跑车', '敞篷', 'coupe', 'gt', 'su7ultra', 'su7 ultra', '小米su7', 'z9gt',
-  '奥迪a5', '奥迪a7', '奥迪tt', '野马', 'mustang', '保时捷911', '保时捷718',
-  '宝马z4', '宝马m2', '宝马m3', '宝马m4', '奔驰sl', 'amg', 'brz', '86', 'mx-5',
-  'cyberster', '哪吒gt', '领克03+', '影豹r', '型格hatchback',
+// Strictly 2-door sports cars, roadsters, and convertibles (excludes 4-door sedans like SU7, A7L, Z9GT!)
+const SPORTS_STRICT_PATTERNS = [
+  '敞篷', '两门', '双门', '软顶', '硬顶跑车', 'cabriolet', 'roadster',
+  'cyberster', '野马', 'mustang', '保时捷911', '保时捷718', '718',
+  '宝马z4', '宝马m2', '宝马m4', '宝马4系双门', '奥迪tt', '奥迪r8',
+  '奔驰sl', '奔驰slc', '奔驰cle', 'amg gt', 'brz', '丰田86', 'gr86',
+  'mx-5', '哪吒gt', '科迈罗', 'camaro', 'f-type', '路特斯', 'emira',
+  '法拉利', '兰博基尼', '迈凯伦', '阿斯顿马丁', '玛莎拉蒂mc20', '玛莎拉蒂gt',
+];
+
+// Models that must NEVER be misclassified as 跑车 (4/5-door sedans, shooting brakes, SUVs)
+const NOT_SPORTS_PATTERNS = [
+  '小米su7', 'su7ultra', 'su7 ultra', '腾势z9gt', 'z9gt', '奥迪a7', '极氪001',
+  '领克03', '影豹', '大众cc', '帕萨特', '迈腾', '仰望u7', '阿维塔',
 ];
 
 const OFFROAD_PATTERNS = [
   '坦克300', '坦克400', '坦克500', '坦克700', '牧马人', 'jeep', '普拉多', '兰德酷路泽',
-  '陆地巡洋舰', '帕杰罗', 'bj40', 'bj60', 'bj80', '方程豹', '豹5', '豹8', '钛7', '钛3',
-  '卫士', '路虎发现', '大g', 'g350', 'g500', '烈马', 'bronco', '游骑侠',
+  '陆地巡洋舰', '帕杰罗', 'bj40', 'bj60', 'bj80', '212', '猛士', '方程豹', '豹5', '豹8', '钛7', '钛3',
+  '仰望u8', '卫士', '路虎发现', '大g', 'g350', 'g500', '烈马', 'bronco', '游骑侠',
   '猛禽', '撼路者', '途达', '硬派', '越野', '吉姆尼', 'fj酷路泽', '哈弗h9', '哈弗大狗', '猛龙',
+  '捷途旅行者', '深蓝g318', 'icarv27', 'icar v27',
 ];
 
 const SPECIALTY_PATTERNS = [
   '敞篷', '皮卡', '房车', '旅居', '轻客', '面包', '金杯', '全顺', '依维柯',
   'mini', 'smart', '甲壳虫', '吉姆尼', '宏光mini', '欧拉好猫', '高尔夫',
-  '牧马人', 'su7ultra', 'su7 ultra', 'z9gt', '猎装', '旅行车', '瓦罐', 'cc猎装',
-  '方盒子', '方程豹', '坦克', 'bj40', 'bj60', '大狗', '猛龙', '澎程', '尚界', '阿维塔',
+  'su7ultra', 'su7 ultra', 'z9gt', '极氪001', 'e5sportback', 'e5 sportback',
+  '猎装', '旅行车', '瓦罐', '大众cc', '凡尔赛c5x', '仰望u7', '仰望u8',
+  '牧马人', '212', '猛士', '方盒子', '方程豹', '坦克300', 'bj40', 'icarv27', 'cyberster',
 ];
 
 const LUXURY_PATTERNS = [
@@ -96,10 +107,11 @@ export function classifyVehicle({
   powerType = null,
 }) {
   const combined = `${modelName} ${modelDesc} ${fullName} ${groupNames.join(' ')}`.toLowerCase();
+  const normalizedKey = normalizeModelKey(modelName);
+  const fullSpec = lookupFullSpec(normalizedKey, modelName);
 
   // 1. Energy type (新能源/混动)
   let energyType = '燃油';
-  // eHi powerType: 1/2 = EV, 3 = Hybrid/PHEV/EREV, 4 = Fuel (verify text first, powerType as assist)
   const hasExplicitEv =
     combined.includes('纯电') ||
     combined.includes('电动') ||
@@ -120,39 +132,75 @@ export function classifyVehicle({
   } else if (hasExplicitEv) {
     energyType = '纯电';
   } else if (HYBRID_PATTERNS.some((p) => combined.includes(p))) {
-    // Distinguish pure EV brands that may not write "纯电"
     energyType = EV_PURE_PATTERNS.some((p) => combined.includes(p)) ? '纯电' : '混动/增程';
   } else if (EV_PURE_PATTERNS.some((p) => combined.includes(p))) {
     energyType = '纯电';
   }
 
-  // Seats
+  // Seats (rental description first, Dongchedi spec fallback)
   const seatMatch = combined.match(/(\d+)\s*座/);
-  const seats = seatMatch ? Number(seatMatch[1]) : null;
+  const seats = seatMatch ? Number(seatMatch[1]) : (fullSpec?.seats ?? null);
 
-  // 2. Body structure
-  const isConvertible = combined.includes('敞篷');
-  const isPickup = combined.includes('皮卡');
+  // 2. Strict Body Structure & Enthusiast Taxonomy
+  const specBodyStruct = String(fullSpec?.bodyStruct || '');
+  const specLevel = String(fullSpec?.level || '');
+  const specDoors = fullSpec?.doors ?? null;
+  const isBodyOnFrame = fullSpec?.bodyStructureType === '非承载式';
+
+  const isConvertible =
+    combined.includes('敞篷') ||
+    specBodyStruct.includes('敞篷');
+  const isTwoDoor =
+    specDoors === 2 ||
+    combined.includes('两门') ||
+    combined.includes('双门') ||
+    specBodyStruct.includes('2门');
+  const isExcludedFromSports = NOT_SPORTS_PATTERNS.some((p) => combined.includes(p));
+
+  const isPickup = combined.includes('皮卡') || specBodyStruct.includes('皮卡');
   const isRv = combined.includes('房车') || combined.includes('旅居');
-  const isVan = combined.includes('轻客') || combined.includes('面包') || combined.includes('全顺') || combined.includes('金杯');
+  const isVan =
+    combined.includes('轻客') ||
+    combined.includes('面包') ||
+    combined.includes('全顺') ||
+    combined.includes('金杯');
   const isMpv =
     combined.includes('mpv') ||
+    specLevel.includes('MPV') ||
+    specBodyStruct.includes('MPV') ||
     MPV_PATTERNS.some((p) => combined.includes(p)) ||
-    (!combined.includes('suv') && seats !== null && seats >= 7 && !SUV_EXTRA_PATTERNS.some((p) => combined.includes(p)));
-  const isOffroad = OFFROAD_PATTERNS.some((p) => combined.includes(p));
+    (!combined.includes('suv') &&
+      !specLevel.includes('SUV') &&
+      seats !== null &&
+      seats >= 7 &&
+      !SUV_EXTRA_PATTERNS.some((p) => combined.includes(p)));
+  const isOffroad =
+    isBodyOnFrame ||
+    OFFROAD_PATTERNS.some((p) => combined.includes(p));
   const isSuv =
     !isMpv &&
     (combined.includes('suv') ||
+      specLevel.includes('SUV') ||
+      specBodyStruct.includes('SUV') ||
       isOffroad ||
       groupNames.some((g) => /suv/i.test(g)) ||
       SUV_EXTRA_PATTERNS.some((p) => combined.includes(p)));
+
+  // STRICT 跑车: 2-door coupes, roadsters, or convertibles ONLY!
+  // Never classifies 4-door sedans/GTs (e.g. 小米SU7, SU7 Ultra, 奥迪A7L, 腾势Z9GT) as 跑车.
   const isSports =
-    SPORTS_PATTERNS.some((p) => combined.includes(p)) ||
-    isConvertible ||
-    groupNames.some((g) => g.includes('跑车'));
+    !isExcludedFromSports &&
+    !isSuv &&
+    !isMpv &&
+    (isConvertible ||
+      isTwoDoor ||
+      specLevel === '跑车' ||
+      SPORTS_STRICT_PATTERNS.some((p) => combined.includes(p)));
+
   const isLuxury =
     LUXURY_PATTERNS.some((p) => combined.includes(p)) ||
     groupNames.some((g) => g.includes('豪华') || g.includes('高端') || g.includes('尊享'));
+
   const isSedan =
     !isSuv &&
     !isMpv &&
@@ -160,7 +208,14 @@ export function classifyVehicle({
     !isRv &&
     !isVan &&
     !isConvertible &&
-    (combined.includes('三厢') || combined.includes('两厢') || (!isOffroad && !isSports));
+    !isSports &&
+    (combined.includes('三厢') ||
+      combined.includes('两厢') ||
+      specBodyStruct.includes('三厢') ||
+      specBodyStruct.includes('两厢') ||
+      specBodyStruct.includes('掀背') ||
+      specBodyStruct.includes('旅行') ||
+      !isOffroad);
 
   const isSpecialty =
     SPECIALTY_PATTERNS.some((p) => combined.includes(p)) ||
@@ -387,6 +442,7 @@ export function buildAggregatedView(snapshot, historyMap = {}) {
       imageUrl: bucket.imageUrl,
       sampleDesc: cheapestOffer.modelDesc || '',
       guidePrice: builtinSpec?.guidePrice || null,
+      dcarScore: builtinSpec?.dcarScore ?? null,
       specHighlight,
       category: bucket.category,
       bodyStyle: bucket.bodyStyle,
@@ -785,6 +841,7 @@ export function buildNationwideRadarView(
       imageUrl: b.imageUrl,
       sampleDesc: b.sampleDesc,
       guidePrice: builtinSpec?.guidePrice || null,
+      dcarScore: builtinSpec?.dcarScore ?? null,
       specHighlight,
       category: b.category,
       bodyStyle: b.bodyStyle,
