@@ -178,8 +178,8 @@ export function ModelGrid({
                   {hookText}
                 </p>
 
-                <div className="mt-3 flex items-end justify-between border-t border-[var(--hairline)] pt-3">
-                  <div>
+                <div className="mt-3 flex items-end justify-between gap-2 border-t border-[var(--hairline)] pt-3">
+                  <div className="min-w-0 flex-1">
                     <div className="flex items-baseline gap-0.5 whitespace-nowrap">
                       <span className="font-display text-[22px] font-semibold leading-none tracking-[-0.03em] text-[var(--ink)] tabular-nums">
                         ¥{model.minDailyPrice}
@@ -201,15 +201,15 @@ export function ModelGrid({
                         e.stopPropagation();
                         onToggleCompare(model.key);
                       }}
+                      aria-label={isCompared ? `移出对比 ${model.displayName}` : `加入对比 ${model.displayName}`}
                       title={isCompared ? '移出车型对比' : '加入车型对比（最多4款）'}
-                      className={`apple-press inline-flex h-8 items-center gap-1 rounded-full border px-2.5 text-[11px] font-medium transition ${
+                      className={`apple-press flex h-8 w-8 items-center justify-center rounded-full border transition ${
                         isCompared
                           ? 'border-[var(--champagne)] bg-[var(--champagne)]/16 text-[var(--champagne-ink)]'
-                          : 'border-[var(--hairline-strong)] text-[var(--ink-secondary)] opacity-80 hover:border-[var(--ink)] hover:text-[var(--ink)] hover:opacity-100'
+                          : 'border-[var(--hairline-strong)] text-[var(--ink-secondary)] opacity-75 hover:border-[var(--ink)] hover:text-[var(--ink)] hover:opacity-100'
                       }`}
                     >
-                      {isCompared ? <Check className="h-3 w-3" /> : <Scale className="h-3 w-3" />}
-                      <span>{isCompared ? '已选' : '对比'}</span>
+                      {isCompared ? <Check className="h-3.5 w-3.5" /> : <Scale className="h-3.5 w-3.5" />}
                     </button>
                     <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--hairline-strong)] text-[var(--ink-secondary)] transition group-hover:border-[var(--ivory)] group-hover:bg-[var(--ivory)] group-hover:text-[var(--canvas)]">
                       <ArrowUpRight className="h-4 w-4" />
