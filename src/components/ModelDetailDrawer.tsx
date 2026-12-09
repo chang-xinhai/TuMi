@@ -198,7 +198,7 @@ export function ModelDetailDrawer({
     });
   }, []);
 
-  // Map pin clicked -> highlight card, smoothly scroll list to card, and gently pan without jarring zoom jump
+  // Map pin clicked -> highlight card immediately, smoothly scroll list to card, only pan map if near outer edge
   const handleSelectMapMarker = useCallback(
     (m: MapMarkerItem) => {
       setSelectedId(m.id);
@@ -207,6 +207,7 @@ export function ModelDetailDrawer({
         lon: m.lon,
         key: `pin-${m.id}-${Date.now()}`,
         preserveZoom: true,
+        onlyIfNearEdge: true,
       });
       scrollListToOffer(m.id);
     },

@@ -210,7 +210,7 @@ export function MapExploreView({
         locating={locating}
         onSelectMarker={(m) => {
           setSelectedStoreKey(m.id);
-          setFocusTarget({ lat: m.lat, lon: m.lon, key: `pin-${m.id}-${Date.now()}`, preserveZoom: true });
+          setFocusTarget({ lat: m.lat, lon: m.lon, key: `pin-${m.id}-${Date.now()}`, preserveZoom: true, onlyIfNearEdge: true });
           if (!m.probed) onProbeCoordinate(m.lat, m.lon, m.label);
         }}
         onHoverMarker={setHoveredStoreKey}

@@ -361,7 +361,7 @@
 
 .radar-price-pill:hover,
 .radar-price-pill.is-hovered {
-  transform: translate(-50%, -56%) scale(1.08);
+  transform: translate(-50%, -50%) scale(1.07);
   z-index: 600;
   background: #FFFFFF;
   border-color: #121417;
@@ -378,8 +378,8 @@
 .radar-price-pill.is-active {
   background: #121417;
   color: #F4F1EA;
-  border-color: rgba(200, 173, 130, 0.65);
-  transform: translate(-50%, -58%) scale(1.1);
+  border-color: rgba(200, 173, 130, 0.72);
+  transform: translate(-50%, -50%) scale(1.1);
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.36);
 }
 
