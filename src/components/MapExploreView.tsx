@@ -17,6 +17,7 @@ import type {
   StoreSummary,
 } from '../types';
 import { estimateRoundTripTaxi, formatDistance, haversineKm } from '../utils/coords';
+import { fetchStoreOffers, IS_STATIC_MODE } from '../utils/api';
 import { BeijingMap, type MapFocusTarget, type MapMarkerItem } from './BeijingMap';
 
 interface MapExploreViewProps {
@@ -163,14 +164,9 @@ export function MapExploreView({
     if (!selectedStore) return;
     let alive = true;
     setLoadingStoreOffers(true);
-    fetch(
-      `/api/store?platform=${encodeURIComponent(selectedStore.platform)}&storeId=${encodeURIComponent(selectedStore.storeId)}&cityId=${encodeURIComponent(selectedStore.cityId)}`
-    )
-      .then((r) => r.json())
-      .then((json) => {
-        if (alive && Array.isArray(json?.offers)) {
-          setStoreOffers(json.offers);
-        }
+    fetchStoreOffers(selectedStore.platform, selectedStore.storeId, selectedStore.cityId)
+      .then((offers) => {
+        if (alive) setStoreOffers(offers);
       })
       .catch(() => {})
       .finally(() => {
@@ -256,19 +252,21 @@ export function MapExploreView({
           </button>
         </div>
 
-        <button
-          type="button"
-          disabled={probing}
-          onClick={() => onProbeCoordinate(origin.lat, origin.lon, origin.name)}
-          className="gt-btn-primary pointer-events-auto inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[12px] font-semibold disabled:opacity-55"
-        >
-          {probing ? (
-            <Loader2 className="h-3.5 w-3.5 animate-spin" />
-          ) : (
-            <Radar className="h-3.5 w-3.5" />
-          )}
-          <span>{probing ? '探测中...' : '探测起点周边'}</span>
-        </button>
+        {!IS_STATIC_MODE && (
+          <button
+            type="button"
+            disabled={probing}
+            onClick={() => onProbeCoordinate(origin.lat, origin.lon, origin.name)}
+            className="gt-btn-primary pointer-events-auto inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[12px] font-semibold disabled:opacity-55"
+          >
+            {probing ? (
+              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+            ) : (
+              <Radar className="h-3.5 w-3.5" />
+            )}
+            <span>{probing ? '探测中...' : '探测起点周边'}</span>
+          </button>
+        )}
       </div>
 
       {/* Left Floating Dual-Theme Frosted Sidebar */}

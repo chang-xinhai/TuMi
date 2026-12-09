@@ -16,11 +16,13 @@ import {
 } from 'lucide-react';
 import type { AnchorPoint, CarSpecsResponse, Offer, VehicleModel } from '../types';
 import { estimateRoundTripTaxi, formatDistance, haversineKm } from '../utils/coords';
+import { fetchCarSpecs, fetchModelOffers, IS_STATIC_MODE } from '../utils/api';
 import { BeijingMap, type MapFocusTarget, type MapMarkerItem } from './BeijingMap';
 
 interface ModelDetailDrawerProps {
   model: VehicleModel | null;
   citiesQueryParam: string;
+  selectedCityIds: string[];
   origin: AnchorPoint;
   rentalDays: number;
   pickupTime: string;
@@ -45,6 +47,7 @@ interface ConfirmedQuote {
 export function ModelDetailDrawer({
   model,
   citiesQueryParam,
+  selectedCityIds,
   origin,
   rentalDays,
   pickupTime,
@@ -81,25 +84,19 @@ export function ModelDetailDrawer({
     let alive = true;
 
     // 1. Instant pre-crawled Dongchedi full specs + exact 3D link
-    fetch(
-      `/api/specs?key=${encodeURIComponent(model.key)}&name=${encodeURIComponent(model.displayName)}`
-    )
-      .then((r) => r.json())
-      .then((json: CarSpecsResponse) => {
-        if (alive) setSpecs(json);
+    fetchCarSpecs(model.key, model.displayName)
+      .then((json) => {
+        if (alive && json) setSpecs(json);
       })
       .catch(() => {});
 
     // 2. Hydrate full cross-city live offers on-demand (< 15ms even across all 471 cities!)
     if (!model.offers || model.offers.length === 0) {
       setLoadingOffers(true);
-      fetch(
-        `/api/model?key=${encodeURIComponent(model.key)}&cities=${encodeURIComponent(citiesQueryParam)}`
-      )
-        .then((r) => r.json())
-        .then((json) => {
-          if (alive && json?.model?.offers) {
-            setHydratedOffers(json.model.offers);
+      fetchModelOffers(model, citiesQueryParam, selectedCityIds)
+        .then((offers) => {
+          if (alive && offers.length > 0) {
+            setHydratedOffers(offers);
           }
         })
         .catch(() => {})
@@ -111,7 +108,7 @@ export function ModelDetailDrawer({
     return () => {
       alive = false;
     };
-  }, [model?.key, citiesQueryParam]);
+  }, [model?.key, citiesQueryParam, selectedCityIds]);
 
   const effectiveOffers = useMemo<Offer[]>(() => {
     if (!model) return [];
@@ -781,7 +778,11 @@ export function ModelDetailDrawer({
 
                       {/* Action Row */}
                       <div className="mt-3 flex items-center justify-between border-t border-[var(--hairline)] pt-2.5 text-[12px]">
-                        {offer.platform === 'zuche' ? (
+                        {IS_STATIC_MODE ? (
+                          <span className="text-[11px] text-[var(--ink-tertiary)]">
+                            公开实时快照 · 点击右侧直达官网预订
+                          </span>
+                        ) : offer.platform === 'zuche' ? (
                           <button
                             type="button"
                             onClick={(e) => {

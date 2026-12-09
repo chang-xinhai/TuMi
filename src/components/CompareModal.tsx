@@ -11,6 +11,7 @@ import {
 import type { CarSpecsResponse } from '../types';
 import type { EnrichedModel } from './ModelGrid';
 import { formatDistance } from '../utils/coords';
+import { fetchBatchCarSpecs } from '../utils/api';
 
 interface CompareModalProps {
   open: boolean;
@@ -49,10 +50,9 @@ export function CompareModal({
     if (!open || models.length === 0) return;
     let alive = true;
     setLoading(true);
-    fetch(`/api/specs/batch?keys=${encodeURIComponent(keysParam)}`)
-      .then((r) => r.json())
-      .then((json) => {
-        if (alive && json?.specs) setSpecsMap(json.specs);
+    fetchBatchCarSpecs(keysParam ? keysParam.split(',') : [])
+      .then((specs) => {
+        if (alive && specs) setSpecsMap(specs);
       })
       .catch(() => {})
       .finally(() => {

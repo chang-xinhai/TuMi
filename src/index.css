@@ -5,7 +5,7 @@
 
 @font-face {
   font-family: "TuMiSignature";
-  src: url("/fonts/MrDafoe.woff2") format("woff2");
+  src: url("./assets/fonts/MrDafoe.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -13,7 +13,7 @@
 
 @font-face {
   font-family: "TuMiZhScript";
-  src: url("/fonts/TuMiZhScript.woff2") format("woff2");
+  src: url("./assets/fonts/TuMiZhScript.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;

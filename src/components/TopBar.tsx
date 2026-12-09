@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
-import { Moon, RefreshCw, Sun } from 'lucide-react';
+import { Globe, Moon, RefreshCw, Sun } from 'lucide-react';
 import type { PlatformId, PlatformStatus, ScanProgress, ThemeMode, ViewMode } from '../types';
+import { assetUrl, IS_STATIC_MODE } from '../utils/api';
 
 interface TopBarProps {
   viewMode: ViewMode;
@@ -30,7 +31,7 @@ export function TuMiLogo({
 }) {
   return (
     <img
-      src={variant === 'obsidian' ? '/tumi-mark-dark.png' : '/tumi-mark-gold.png'}
+      src={assetUrl(variant === 'obsidian' ? 'tumi-mark-dark.png' : 'tumi-mark-gold.png')}
       alt="TuMi Emblem"
       width={size}
       height={size}
@@ -170,49 +171,68 @@ export function TopBar({
           })}
         </nav>
 
-        {/* Right: Accounts + Sun/Moon Theme Toggle + Sync */}
+        {/* Right: Accounts (or Public Snapshot Badge on GitHub Pages) + Sun/Moon Theme Toggle + Sync */}
         <div className="flex items-center gap-2 text-[12px]">
-          <button
-            type="button"
-            onClick={() => onOpenAccountModal('zuche')}
-            title={zuche.message}
-            className={`apple-press inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-medium transition ${
-              isLightBar
-                ? 'border border-black/[0.09] bg-white/80 text-[#121417] hover:bg-white'
-                : 'border border-white/18 bg-white/[0.06] text-white/90 hover:bg-white/[0.14]'
-            }`}
-          >
-            <span
-              className={`h-1.5 w-1.5 rounded-full ${
-                zuche.loggedIn ? 'bg-[#4ADE80]' : 'bg-[#C8AD82]/70'
+          {IS_STATIC_MODE ? (
+            <button
+              type="button"
+              onClick={() => onOpenAccountModal('zuche')}
+              title="当前为 GitHub Pages 定时同步公开快照（本地运行可解锁神州/一嗨会员实付价）"
+              className={`apple-press inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-medium transition ${
+                isLightBar
+                  ? 'border border-black/[0.09] bg-white/80 text-[#121417] hover:bg-white'
+                  : 'border border-white/18 bg-white/[0.06] text-white/90 hover:bg-white/[0.14]'
               }`}
-            />
-            <span>神州</span>
-            <span className="hidden opacity-60 sm:inline">
-              {zuche.loggedIn ? '会员' : '访客'}
-            </span>
-          </button>
+            >
+              <Globe className="h-3.5 w-3.5 text-[#C8AD82]" />
+              <span>公开快照</span>
+              <span className="hidden opacity-55 sm:inline">定时同步</span>
+            </button>
+          ) : (
+            <>
+              <button
+                type="button"
+                onClick={() => onOpenAccountModal('zuche')}
+                title={zuche.message}
+                className={`apple-press inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-medium transition ${
+                  isLightBar
+                    ? 'border border-black/[0.09] bg-white/80 text-[#121417] hover:bg-white'
+                    : 'border border-white/18 bg-white/[0.06] text-white/90 hover:bg-white/[0.14]'
+                }`}
+              >
+                <span
+                  className={`h-1.5 w-1.5 rounded-full ${
+                    zuche.loggedIn ? 'bg-[#4ADE80]' : 'bg-[#C8AD82]/70'
+                  }`}
+                />
+                <span>神州</span>
+                <span className="hidden opacity-60 sm:inline">
+                  {zuche.loggedIn ? '会员' : '访客'}
+                </span>
+              </button>
 
-          <button
-            type="button"
-            onClick={() => onOpenAccountModal('ehi')}
-            title={ehi.message}
-            className={`apple-press inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-medium transition ${
-              isLightBar
-                ? 'border border-black/[0.09] bg-white/80 text-[#121417] hover:bg-white'
-                : 'border border-white/18 bg-white/[0.06] text-white/90 hover:bg-white/[0.14]'
-            }`}
-          >
-            <span
-              className={`h-1.5 w-1.5 rounded-full ${
-                ehi.status === 'ready' || ehi.loggedIn ? 'bg-[#4ADE80]' : 'bg-[#C8AD82]/70'
-              }`}
-            />
-            <span>一嗨</span>
-            <span className="hidden opacity-60 sm:inline">
-              {ehi.status === 'ready' || ehi.loggedIn ? '会员' : '访客'}
-            </span>
-          </button>
+              <button
+                type="button"
+                onClick={() => onOpenAccountModal('ehi')}
+                title={ehi.message}
+                className={`apple-press inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-medium transition ${
+                  isLightBar
+                    ? 'border border-black/[0.09] bg-white/80 text-[#121417] hover:bg-white'
+                    : 'border border-white/18 bg-white/[0.06] text-white/90 hover:bg-white/[0.14]'
+                }`}
+              >
+                <span
+                  className={`h-1.5 w-1.5 rounded-full ${
+                    ehi.status === 'ready' || ehi.loggedIn ? 'bg-[#4ADE80]' : 'bg-[#C8AD82]/70'
+                  }`}
+                />
+                <span>一嗨</span>
+                <span className="hidden opacity-60 sm:inline">
+                  {ehi.status === 'ready' || ehi.loggedIn ? '会员' : '访客'}
+                </span>
+              </button>
+            </>
+          )}
 
           {/* Sun / Moon Theme Switcher */}
           <button
@@ -229,19 +249,21 @@ export function TopBar({
             {theme === 'dark' ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
           </button>
 
-          <button
-            type="button"
-            disabled={scanProgress.running}
-            onClick={onRefresh}
-            title="刷新当前所选城市实时车源"
-            className={`apple-press flex h-8 w-8 items-center justify-center rounded-full transition disabled:opacity-45 ${
-              isLightBar
-                ? 'border border-black/[0.09] bg-white/80 text-[#121417] hover:bg-white'
-                : 'border border-white/18 bg-white/[0.06] text-white/88 hover:bg-white/[0.14]'
-            }`}
-          >
-            <RefreshCw className={`h-3.5 w-3.5 ${scanProgress.running ? 'animate-spin' : ''}`} />
-          </button>
+          {!IS_STATIC_MODE && (
+            <button
+              type="button"
+              disabled={scanProgress.running}
+              onClick={onRefresh}
+              title="刷新当前所选城市实时车源"
+              className={`apple-press flex h-8 w-8 items-center justify-center rounded-full transition disabled:opacity-45 ${
+                isLightBar
+                  ? 'border border-black/[0.09] bg-white/80 text-[#121417] hover:bg-white'
+                  : 'border border-white/18 bg-white/[0.06] text-white/88 hover:bg-white/[0.14]'
+              }`}
+            >
+              <RefreshCw className={`h-3.5 w-3.5 ${scanProgress.running ? 'animate-spin' : ''}`} />
+            </button>
+          )}
         </div>
       </div>
 

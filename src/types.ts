@@ -151,6 +151,8 @@ export interface VehicleModel {
   hasSelfService: boolean;
   platforms: PlatformId[];
   cities: string[];
+  cityIds?: string[];
+  staticFile?: string;
   districts: string[];
   storeCount: number;
   offerCount: number;

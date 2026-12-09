@@ -9,6 +9,7 @@ import type {
   ViewMode,
 } from './types';
 import { wgs84ToGcj02 } from './utils/coords';
+import { fetchGeoIp, fetchRadarData, IS_STATIC_MODE } from './utils/api';
 import { TopBar } from './components/TopBar';
 import { CommandDock } from './components/CommandDock';
 import { DealsRibbon } from './components/DealsRibbon';
@@ -169,18 +170,18 @@ export default function App() {
 
   const fetchRadar = useCallback(
     async (cityIdsOverride?: string[]) => {
+      const effectiveIds = cityIdsOverride || selectedCityIds;
       const param = cityIdsOverride
         ? encodeCitiesParam(cityIdsOverride, data?.cities?.length || 0, data?.presets || [])
         : citiesQueryParam;
       try {
-        const qs = new URLSearchParams({
-          cities: param,
-          originLat: origin.lat.toFixed(5),
-          originLon: origin.lon.toFixed(5),
+        const json = await fetchRadarData({
+          citiesParam: param,
+          selectedCityIds: effectiveIds,
+          originLat: origin.lat,
+          originLon: origin.lon,
         });
-        const res = await fetch(`/api/radar?${qs.toString()}`);
-        if (!res.ok) return;
-        const json: RadarResponse = await res.json();
+        if (!json) return;
         setData(json);
         if (selectedCityIds.includes('__all__') && json.cities.length > 0) {
           setSelectedCityIds(json.cities.map((c) => c.id));
@@ -228,14 +229,13 @@ export default function App() {
 
     const fallbackToIp = async (reason?: string) => {
       try {
-        const res = await fetch('/api/geo/ip');
-        const json = await res.json();
+        const json = await fetchGeoIp();
         if (json.ok && Number.isFinite(json.lat) && Number.isFinite(json.lon)) {
           const ipOrigin: AnchorPoint = {
             id: 'my-location-ip',
             name: json.label || '我的当前城区',
-            lat: json.lat,
-            lon: json.lon,
+            lat: json.lat!,
+            lon: json.lon!,
           };
           setOrigin(ipOrigin);
           setPanToOriginKey(`ip-${Date.now()}`);
@@ -291,6 +291,11 @@ export default function App() {
 
   const triggerScan = useCallback(
     async (cityIds = selectedCityIds, pDate = pickupDate, rDate = returnDate) => {
+      if (IS_STATIC_MODE) {
+        showToast('当前为 GitHub Pages 定时快照，按所选城市即时筛选展示；本地运行可自定义任意租期现查');
+        await fetchRadar(cityIds);
+        return;
+      }
       const activePlatforms: PlatformId[] = ['zuche'];
       if (data?.meta.platforms.ehi.status === 'ready' || data?.meta.ehiSession.profileExists) {
         activePlatforms.push('ehi');
@@ -314,6 +319,7 @@ export default function App() {
       data?.meta.platforms.ehi.status,
       data?.meta.ehiSession.profileExists,
       fetchRadar,
+      showToast,
     ]
   );
 
@@ -326,6 +332,10 @@ export default function App() {
   };
 
   const handleProbeCoordinate = async (lat: number, lon: number, label?: string) => {
+    if (IS_STATIC_MODE) {
+      showToast('在线静态快照暂不支持现查未收录网点，本地运行 npm run dev 可实时探测任意坐标');
+      return;
+    }
     setProbing(true);
     try {
       const res = await fetch('/api/probe', {
@@ -615,6 +625,7 @@ export default function App() {
       <ModelDetailDrawer
         model={selectedModel}
         citiesQueryParam={citiesQueryParam}
+        selectedCityIds={selectedCityIds}
         origin={origin}
         rentalDays={rentalDays}
         pickupTime={data?.meta.pickupTime || `${pickupDate} 10:00`}

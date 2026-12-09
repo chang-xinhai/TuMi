@@ -8,6 +8,8 @@
     "dev:api": "node server/index.mjs",
     "dev:web": "vite --port 5178 --strictPort",
     "build": "tsc -b && vite build",
+    "build:pages": "VITE_STATIC_MODE=true VITE_BASE_PATH=/TuMi/ tsc -b && VITE_STATIC_MODE=true VITE_BASE_PATH=/TuMi/ vite build",
+    "export:static": "node scripts/export-static-site.mjs",
     "start": "NODE_ENV=production node server/index.mjs"
   },
   "dependencies": {

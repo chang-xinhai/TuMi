@@ -11,6 +11,7 @@
 **Drive Beyond.** — *Real-Time Nationwide Car Rental Gallery & Cross-City Arbitrage Radar*
 
 <p>
+  <a href="https://chang-xinhai.github.io/TuMi/"><img src="https://img.shields.io/badge/Live_Demo-chang--xinhai.github.io%2FTuMi-0E1016?style=flat-square&labelColor=181C24&color=C8AD82" alt="Live Demo" /></a>
   <img src="https://img.shields.io/badge/Coverage-31_Provinces_·_471_Cities-0E1016?style=flat-square&labelColor=181C24&color=8A6D43" alt="471 Cities" />
   <img src="https://img.shields.io/badge/Specs-179_Dongchedi_Models-0E1016?style=flat-square&labelColor=181C24&color=4E84A8" alt="179 Specs" />
   <img src="https://img.shields.io/badge/Stack-React_19_·_Vite_·_Node_22-0E1016?style=flat-square&labelColor=181C24&color=2A303C" alt="Tech Stack" />
@@ -19,9 +20,11 @@
 
 <br />
 
-<img src="./docs/banner.jpg" alt="TuMi — Drive Beyond. 471 Cities Live Fleet Radar" width="100%" />
+<a href="https://chang-xinhai.github.io/TuMi/"><img src="./docs/banner.jpg" alt="TuMi — Drive Beyond. 471 Cities Live Fleet Radar" width="100%" /></a>
 
 <br />
+
+**[🌐 Open Live Showroom → chang-xinhai.github.io/TuMi](https://chang-xinhai.github.io/TuMi/)** · *Auto-synced every 4h via GitHub Actions*
 
 *Pick the car you actually want — then discover every live store, cross-city price spread, and total trip cost across China in under 25ms.*
 
@@ -93,7 +96,7 @@
 Requires **Node.js 22+** (and local Google Chrome only if you want optional member-rate binding).
 
 ```bash
-git clone git@github.com:chang-xinhai/TuMi.git
+git clone https://github.com/chang-xinhai/TuMi.git
 cd TuMi
 npm install
 npm run dev

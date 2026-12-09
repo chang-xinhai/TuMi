@@ -1,0 +1,67 @@
+name: Deploy TuMi to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Refresh nationwide public rental quotes every 4 hours automatically
+    - cron: '0 */4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Restore cached city snapshots (resilience fallback)
+        uses: actions/cache@v4
+        with:
+          path: data/cities
+          key: tumi-cities-v1-${{ github.run_id }}
+          restore-keys: |
+            tumi-cities-v1-
+
+      - name: Build static GitHub Pages frontend
+        run: npm run build:pages
+
+      - name: Sync live public Shenzhou quotes & export static-data bundle
+        run: |
+          node scripts/export-static-site.mjs --live --persist-cache --max-cities 63 --concurrency 4 --out-dir dist/static-data
+
+      - name: Add .nojekyll marker
+        run: touch dist/.nojekyll
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

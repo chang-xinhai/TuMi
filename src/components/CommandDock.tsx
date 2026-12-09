@@ -17,6 +17,7 @@ import type {
   MacroRegion,
   RegionPreset,
 } from '../types';
+import { assetUrl, fetchGeoSearch } from '../utils/api';
 
 interface CommandDockProps {
   compact?: boolean;
@@ -105,9 +106,8 @@ export function CommandDock({
     const timer = setTimeout(async () => {
       setPlaceLoading(true);
       try {
-        const res = await fetch(`/api/geo/search?q=${encodeURIComponent(q)}`);
-        const json = await res.json();
-        setPlaceResults(json.places || []);
+        const items = await fetchGeoSearch(q, cities, anchors);
+        setPlaceResults(items);
       } catch {
         setPlaceResults([]);
       } finally {
@@ -115,7 +115,7 @@ export function CommandDock({
       }
     }, 320);
     return () => clearTimeout(timer);
-  }, [placeInput, openPop]);
+  }, [placeInput, openPop, cities, anchors]);
 
   const selectedSet = useMemo(() => new Set(selectedCityIds), [selectedCityIds]);
 
@@ -747,7 +747,7 @@ export function CommandDock({
       {/* Vivid Full-Bleed Architectural Coastal Pavilion Stage */}
       <div className="relative h-[545px] w-full overflow-hidden sm:h-[600px]">
         <img
-          src="/hero-stage.jpg"
+          src={assetUrl('hero-stage.jpg')}
           alt="TuMi Grand Touring"
           className="h-full w-full object-cover object-[center_72%] select-none"
         />

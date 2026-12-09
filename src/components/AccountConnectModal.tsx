@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
-import { X, Chrome, RefreshCw, ShieldCheck, CheckCircle2, Trash2 } from 'lucide-react';
+import { X, Chrome, RefreshCw, ShieldCheck, CheckCircle2, Trash2, Globe, ExternalLink, Terminal } from 'lucide-react';
 import type { BrowserSessionInfo, PlatformId, PlatformStatus } from '../types';
+import { IS_STATIC_MODE } from '../utils/api';
 
 interface AccountConnectModalProps {
   open: boolean;
@@ -46,6 +47,91 @@ export function AccountConnectModal({
   }, [open, onClose]);
 
   if (!open) return null;
+
+  if (IS_STATIC_MODE) {
+    const updatedLabel = platforms.zuche?.updatedAt
+      ? new Date(platforms.zuche.updatedAt).toLocaleString('zh-CN', {
+          month: '2-digit',
+          day: '2-digit',
+          hour: '2-digit',
+          minute: '2-digit',
+        })
+      : '定时自动同步';
+    return (
+      <div
+        className="fixed inset-0 z-[1200] flex items-center justify-center bg-[#0B0E15]/48 p-4 backdrop-blur-lg"
+        onClick={onClose}
+      >
+        <div
+          className="gt-popover w-full max-w-[520px] overflow-hidden rounded-[22px]"
+          onClick={(e) => e.stopPropagation()}
+        >
+          <div className="flex items-center justify-between border-b border-[var(--hairline)] px-6 py-5">
+            <div className="flex items-center gap-3">
+              <div className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--champagne)]/35 bg-[var(--champagne)]/12 text-[var(--champagne-ink)]">
+                <Globe className="h-4 w-4" />
+              </div>
+              <div>
+                <h3 className="font-display text-[18px] font-semibold tracking-[-0.02em] text-[var(--ink)]">
+                  GitHub Pages 公开实时快照
+                </h3>
+                <p className="mt-0.5 text-[12px] text-[var(--ink-secondary)]">
+                  最近同步：{updatedLabel} · 覆盖全国公开报价与 179 款懂车帝参数
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={onClose}
+              className="apple-press flex h-8 w-8 items-center justify-center rounded-full bg-[var(--surface-subtle)] text-[var(--ink)] hover:bg-[var(--surface-subtle-hover)]"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+
+          <div className="space-y-4 p-6 text-[13px] leading-relaxed text-[var(--ink-secondary)]">
+            <div className="rounded-[16px] border border-[var(--hairline)] bg-[var(--surface-subtle)] p-4">
+              <div className="font-semibold text-[var(--ink)]">当前在线版已完整开放</div>
+              <ul className="mt-2 space-y-1 text-[12px]">
+                <li>• 全国多城神州公开日租比价、跨城价差与双向地图联动</li>
+                <li>• 179 款车型站内懂车帝完整参数配置 + 4 车同屏对比</li>
+                <li>• 点击任一网点卡片可直达官方页面使用个人账号领券预订</li>
+              </ul>
+            </div>
+
+            <div className="rounded-[16px] border border-[var(--champagne)]/30 bg-[var(--champagne)]/[0.06] p-4">
+              <div className="flex items-center gap-1.5 font-semibold text-[var(--ink)]">
+                <Terminal className="h-3.5 w-3.5 text-[var(--champagne-ink)]" />
+                想解锁神州个人会员实付价、一嗨全城车源与任意日期现查？
+              </div>
+              <p className="mt-1.5 text-[12px]">
+                受浏览器同源安全限制，在线网页不会读取您的个人 Cookie。克隆开源仓库到本地运行即可通过独立本机 Chrome 登录自己账号：
+              </p>
+              <pre className="mt-2.5 overflow-x-auto rounded-[10px] bg-black/35 px-3.5 py-2.5 font-mono text-[11px] text-[#F2EEE6]">
+                {`git clone https://github.com/chang-xinhai/TuMi.git\ncd TuMi && npm install && npm run dev`}
+              </pre>
+            </div>
+
+            <div className="flex items-center justify-between pt-1">
+              <span className="inline-flex items-center gap-1.5 text-[11px] text-[var(--ink-tertiary)]">
+                <ShieldCheck className="h-3.5 w-3.5 text-[var(--champagne-ink)]" />
+                零账号收集 · 零云端存储
+              </span>
+              <a
+                href="https://github.com/chang-xinhai/TuMi"
+                target="_blank"
+                rel="noreferrer"
+                className="gt-btn-ivory inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[12px] font-semibold"
+              >
+                前往 GitHub 仓库
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   const isZuche = tab === 'zuche';
   const status = platforms[tab];
