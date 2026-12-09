@@ -198,7 +198,7 @@ export function ModelDetailDrawer({
     });
   }, []);
 
-  // Map pin clicked -> highlight card, smoothly scroll list to card, and center map gently
+  // Map pin clicked -> highlight card, smoothly scroll list to card, and gently pan without jarring zoom jump
   const handleSelectMapMarker = useCallback(
     (m: MapMarkerItem) => {
       setSelectedId(m.id);
@@ -206,21 +206,21 @@ export function ModelDetailDrawer({
         lat: m.lat,
         lon: m.lon,
         key: `pin-${m.id}-${Date.now()}`,
-        zoom: 10,
+        preserveZoom: true,
       });
       scrollListToOffer(m.id);
     },
     [scrollListToOffer]
   );
 
-  // Right card clicked -> highlight pin AND smoothly fly the map straight to that store's pin!
+  // Right card clicked -> highlight pin AND smoothly fly to comfortable city/metro overview scale (zoom 9)
   const handleSelectOfferCard = useCallback((offer: Offer) => {
     setSelectedId(offer.id);
     setFocusTarget({
       lat: offer.lat,
       lon: offer.lon,
       key: `card-${offer.id}-${Date.now()}`,
-      zoom: 12,
+      zoom: 9,
     });
   }, []);
 

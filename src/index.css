@@ -344,12 +344,19 @@
   letter-spacing: -0.015em;
   white-space: nowrap;
   cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: auto;
   transform: translate(-50%, -50%);
   background: rgba(252, 251, 249, 0.94);
   color: #121417;
   border: 1px solid rgba(18, 20, 23, 0.12);
   box-shadow: 0 6px 16px rgba(14, 17, 23, 0.14);
   transition: transform 180ms var(--ease-gt), background 180ms var(--ease-gt), box-shadow 180ms var(--ease-gt);
+}
+
+.radar-price-pill > * {
+  pointer-events: none;
 }
 
 .radar-price-pill:hover,

@@ -210,7 +210,7 @@ export function MapExploreView({
         locating={locating}
         onSelectMarker={(m) => {
           setSelectedStoreKey(m.id);
-          setFocusTarget({ lat: m.lat, lon: m.lon, key: `pin-${m.id}-${Date.now()}`, zoom: 12 });
+          setFocusTarget({ lat: m.lat, lon: m.lon, key: `pin-${m.id}-${Date.now()}`, preserveZoom: true });
           if (!m.probed) onProbeCoordinate(m.lat, m.lon, m.label);
         }}
         onHoverMarker={setHoveredStoreKey}
@@ -479,7 +479,7 @@ export function MapExploreView({
                     onMouseLeave={() => setHoveredStoreKey(null)}
                     onClick={() => {
                       setSelectedStoreKey(s.key);
-                      setFocusTarget({ lat: s.lat, lon: s.lon, key: `card-${s.key}-${Date.now()}`, zoom: 13 });
+                      setFocusTarget({ lat: s.lat, lon: s.lon, key: `card-${s.key}-${Date.now()}`, zoom: 10 });
                     }}
                     className={`cursor-pointer rounded-[14px] border p-3.5 transition ${
                       hoveredStoreKey === s.key

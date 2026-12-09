@@ -22,6 +22,7 @@ export interface MapFocusTarget {
   lon: number; // GCJ-02
   key: string;
   zoom?: number;
+  preserveZoom?: boolean;
 }
 
 interface BeijingMapProps {
@@ -72,7 +73,9 @@ export function BeijingMap({
   const mapRef = useRef<L.Map | null>(null);
   const tileLayerRef = useRef<L.TileLayer | null>(null);
   const markerLayerRef = useRef<L.LayerGroup | null>(null);
+  const markerEntriesRef = useRef<Map<string, { marker: L.Marker; item: MapMarkerItem }>>(new Map());
   const originLayerRef = useRef<L.LayerGroup | null>(null);
+  const lastSelectTsRef = useRef<{ id: string; ts: number }>({ id: '', ts: 0 });
   const [basemap, setBasemap] = useState<MapBasemap>('amap');
 
   const onSelectRef = useRef(onSelectMarker);
@@ -179,14 +182,30 @@ export function BeijingMap({
     L.marker([lat, lon], { icon: originIcon, zIndexOffset: 900, interactive: false }).addTo(group);
   }, [origin.lat, origin.lon, origin.name, radiusKm, basemap]);
 
+  const activeMarkerIdRef = useRef(activeMarkerId);
+  const hoveredMarkerIdRef = useRef(hoveredMarkerId);
+  activeMarkerIdRef.current = activeMarkerId;
+  hoveredMarkerIdRef.current = hoveredMarkerId;
+
+  // Effect A: Create/sync markers ONLY when markers list or basemap changes.
+  // NEVER destroy markers on hover/active changes (destroying DOM nodes mid-click drops clicks in Safari!).
   useEffect(() => {
     const group = markerLayerRef.current;
     if (!group) return;
     group.clearLayers();
+    markerEntriesRef.current.clear();
+
+    const fireSelect = (item: MapMarkerItem) => {
+      const now = Date.now();
+      if (lastSelectTsRef.current.id === item.id && now - lastSelectTsRef.current.ts < 80) return;
+      lastSelectTsRef.current = { id: item.id, ts: now };
+      onSelectRef.current?.(item);
+    };
 
     for (const item of markers) {
       const [lat, lon] = toMapCoord(item.lat, item.lon, basemap);
-      const isHighlighted = item.id === activeMarkerId || item.id === hoveredMarkerId;
+      const isActive = item.id === activeMarkerIdRef.current;
+      const isHovered = item.id === hoveredMarkerIdRef.current;
 
       let html: string;
       let zIndex = item.probed ? 200 : 50;
@@ -196,18 +215,28 @@ export function BeijingMap({
           'radar-price-pill',
           item.platform === 'ehi' ? 'platform-ehi' : 'platform-zuche',
           item.isCheapest ? 'is-cheapest' : '',
-          isHighlighted ? 'is-active' : '',
+          isHovered ? 'is-hovered' : '',
+          isActive ? 'is-active' : '',
         ]
           .filter(Boolean)
           .join(' ');
         const text = item.priceLabel || `¥${item.price}`;
         html = `<div class="${pillClasses}" title="${item.label}"><span class="dot"></span><span>${text}</span></div>`;
         if (item.isCheapest) zIndex = 500;
-        if (item.id === hoveredMarkerId) zIndex = 1000;
-        if (item.id === activeMarkerId) zIndex = 1250;
+        if (isHovered) zIndex = 1000;
+        if (isActive) zIndex = 1250;
       } else {
-        html = `<div class="radar-price-pill is-unprobed" title="${item.label}">•</div>`;
-        if (isHighlighted) zIndex = 800;
+        const unprobedClasses = [
+          'radar-price-pill',
+          'is-unprobed',
+          isHovered ? 'is-hovered' : '',
+          isActive ? 'is-active' : '',
+        ]
+          .filter(Boolean)
+          .join(' ');
+        html = `<div class="${unprobedClasses}" title="${item.label}">•</div>`;
+        if (isHovered) zIndex = 800;
+        if (isActive) zIndex = 1100;
       }
 
       const icon = L.divIcon({
@@ -219,13 +248,44 @@ export function BeijingMap({
       const marker = L.marker([lat, lon], { icon, zIndexOffset: zIndex });
       marker.on('click', (e) => {
         L.DomEvent.stopPropagation(e);
-        onSelectRef.current?.(item);
+        fireSelect(item);
       });
       marker.on('mouseover', () => onHoverRef.current?.(item.id));
       marker.on('mouseout', () => onHoverRef.current?.(null));
       marker.addTo(group);
+
+      // Attach direct click handler on the pill element itself as Safari/WebKit failsafe
+      // (since Leaflet divIcon uses 0x0 wrapper with translated pill child).
+      const el = marker.getElement();
+      const pill = el?.querySelector('.radar-price-pill');
+      if (pill) {
+        pill.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          fireSelect(item);
+        });
+      }
+
+      markerEntriesRef.current.set(item.id, { marker, item });
     }
-  }, [markers, activeMarkerId, hoveredMarkerId, basemap]);
+  }, [markers, basemap]);
+
+  // Effect B: Fast in-place highlight & z-index update without recreating marker DOM nodes!
+  useEffect(() => {
+    for (const [id, { marker, item }] of markerEntriesRef.current.entries()) {
+      const isActive = id === activeMarkerId;
+      const isHovered = id === hoveredMarkerId;
+      const pill = marker.getElement()?.querySelector('.radar-price-pill');
+      if (pill) {
+        pill.classList.toggle('is-active', isActive);
+        pill.classList.toggle('is-hovered', isHovered && !isActive);
+      }
+      let zIndex = item.probed ? 200 : 50;
+      if (item.probed && item.isCheapest) zIndex = 500;
+      if (isHovered) zIndex = item.probed ? 1000 : 800;
+      if (isActive) zIndex = item.probed ? 1250 : 1100;
+      marker.setZIndexOffset(zIndex);
+    }
+  }, [activeMarkerId, hoveredMarkerId]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -251,19 +311,28 @@ export function BeijingMap({
     map.flyTo([lat, lon], Math.max(map.getZoom(), 11), { duration: 0.55, easeLinearity: 0.25 });
   }, [panToOriginKey]);
 
-  // Silky bidirectional card <-> pin fly-to animation
+  // Silky bidirectional card <-> pin focus animation
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !focusTarget) return;
     const [lat, lon] = toMapCoord(focusTarget.lat, focusTarget.lon, basemap);
-    const targetZoom = Math.max(map.getZoom(), focusTarget.zoom ?? 11);
+    const currentZoom = map.getZoom();
+    const targetZoom = focusTarget.preserveZoom
+      ? currentZoom
+      : (focusTarget.zoom ?? 9);
 
     if (fullBleed) {
       // Account for the 400px left frosted sidebar so the pin lands squarely in the visible map canvas
       const projected = map.project([lat, lon], targetZoom);
       const offsetPoint = L.point(projected.x - 190, projected.y);
       const adjusted = map.unproject(offsetPoint, targetZoom);
-      map.flyTo(adjusted, targetZoom, { duration: 0.55, easeLinearity: 0.25 });
+      if (focusTarget.preserveZoom) {
+        map.panTo(adjusted, { animate: true, duration: 0.45 });
+      } else {
+        map.flyTo(adjusted, targetZoom, { duration: 0.55, easeLinearity: 0.25 });
+      }
+    } else if (focusTarget.preserveZoom) {
+      map.panTo([lat, lon], { animate: true, duration: 0.45 });
     } else {
       map.flyTo([lat, lon], targetZoom, { duration: 0.55, easeLinearity: 0.25 });
     }
