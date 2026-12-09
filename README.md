@@ -1,31 +1,136 @@
-# 途觅 · TuMi — Real-Time Multi-Region Car Rental Gallery
+<div align="center">
 
-> **Drive Beyond.** · 实时车库 · 即刻启程
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./public/tumi-mark-gold.png" />
+  <source media="(prefers-color-scheme: light)" srcset="./public/tumi-mark-dark.png" />
+  <img src="./public/tumi-mark-gold.png" alt="TuMi Emblem" width="68" />
+</picture>
 
-A personal, local-only real-time car rental showroom, cross-city price radar, and Apple Maps–style spatial explorer aggregating **神州租车 (CAR Inc.)** and **一嗨租车 (eHi)**.
+# 途觅 · TuMi
 
-## Highlights
+**Drive Beyond.** — *Real-Time Nationwide Car Rental Gallery & Cross-City Arbitrage Radar*
 
-- **Grand Touring Architectural UI** — Frameless editorial top bar, sweeping calligraphic hero signature (`Drive Beyond.`), smoked obsidian architectural glass search bar with warm ivory controls, 4-column dark-obsidian curated spotlight, 4-column warm mineral-limestone showroom grid, and full-bleed map mode with floating frosted inspector sidebar.
-- **Model-First Reverse Search ("以车找店")** — Pick the exact car you want (`小米YU7`, `宝马3系`, `坦克300`, `极氪009`, etc.) and compare every live store price, distance, round-trip taxi cost, and cross-store arbitrage spread across multiple cities at once.
-- **Nationwide 31-Province / 471-City Registry** — Full official city coverage across China (`server/china-cities.json`, `server/regions.mjs`, 471 Shenzhou cities + 121 mapped eHi cities) with independent per-city snapshots (`data/cities/<cityId>.json`), quick regional presets (`全国`, `热门 24 城`, `京津冀`, `长三角`, `大湾区`, `川渝`, `自驾圣地`), and instant Chinese/Pinyin search.
-- **Invisible Tiered Background Scheduler** — `server/scheduler.mjs` silently pre-warms China's 63 core Tier-1/Tier-2 hubs and self-drive cities in the background, immediately preempts at Priority 0 whenever the user selects any unsynced city, uses farthest-point auto-hub selection directly from real store directories, and serves lean `< 25ms` nationwide radar responses with on-demand `/api/model` and `/api/store` hydration.
-- **Local Isolated Account Bridge** — Optional sign-in via isolated local Chrome profiles (`data/zuche-chrome-profile`, `data/ehi-chrome-profile`, gitignored) to pull real member prices and Shenzhou official confirmed payable totals (`/action/carrctapi/order/confirmOrderInfo/v4`). Zero credentials or cookies leave your machine.
-- **3-Tier Smart Geolocation** — Fast browser geolocation with automatic China-direct IP location fallback (`whois.pconline.com.cn`) + live Chinese/global address search with WGS-84 ↔ GCJ-02 conversion.
-- **Specs & Dongchedi 3D Viewer** — Built-in Keynote spec strip (MSRP, dimensions, wheelbase, drivetrain, 0–100 km/h, powertrain/range) + direct links to Dongchedi 3D/360° viewer and full specifications.
+<p>
+  <img src="https://img.shields.io/badge/Coverage-31_Provinces_·_471_Cities-0E1016?style=flat-square&labelColor=181C24&color=8A6D43" alt="471 Cities" />
+  <img src="https://img.shields.io/badge/Specs-179_Dongchedi_Models-0E1016?style=flat-square&labelColor=181C24&color=4E84A8" alt="179 Specs" />
+  <img src="https://img.shields.io/badge/Stack-React_19_·_Vite_·_Node_22-0E1016?style=flat-square&labelColor=181C24&color=2A303C" alt="Tech Stack" />
+  <img src="https://img.shields.io/badge/Privacy-Local--First_·_Zero_Cloud-0E1016?style=flat-square&labelColor=181C24&color=2E6F40" alt="Local-First" />
+</p>
 
-## Quick Start
+<br />
 
-Requires **Node.js 22+** and local Google Chrome (optional, for account login bridges).
+<img src="./docs/banner.jpg" alt="TuMi — Drive Beyond. 471 Cities Live Fleet Radar" width="100%" />
+
+<br />
+
+*Pick the car you actually want — then discover every live store, cross-city price spread, and total trip cost across China in under 25ms.*
+
+</div>
+
+---
+
+<h2 align="center">Why TuMi</h2>
+
+- **Model-first reverse discovery (以车找店).** Rental apps force you to pick one store before showing cars. TuMi flips the flow: choose `小米 SU7`, `方程豹钛 7`, `宝马 3 系`, or `MG Cyberster`, and rank every available store nationwide by **daily rate, distance, or total cost including round-trip taxi**.
+- **True nationwide scale, invisible latency.** Covers all **31 provinces and 471 cities** across Shenzhou (`神州租车`) and eHi (`一嗨租车`). A Priority 0–2 background engine silently warms China's 63 core hubs, pre-normalizes per-city snapshots, and serves nationwide radar queries in **< 25ms**.
+- **In-app Dongchedi specs & 4-car compare.** Pre-crawled official parameters for **179 models** (`server/specs-db.json`) open directly inside the showroom with zero redirect — plus a 4-way side-by-side matrix comparing **live rental rates × official specs** with one-click diff filtering (`仅看差异项`).
+- **Strict taxonomy & local-first sessions.** Two-door roadsters/convertibles stay strictly in `跑车`; body-on-frame & hardcore rigs sit cleanly in `越野车`. Optional local Chrome profiles pull your real member rates and Shenzhou confirmed payable totals — zero credentials ever leave your disk.
+
+---
+
+<h2 align="center">Gallery</h2>
+
+<div align="center">
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="./docs/preview-hero.jpg" alt="Dark Obsidian Coastal Hero & Curated Deals" width="100%" />
+      <sub><strong>Grand Touring Hero &amp; Curated Arbitrage</strong> · Dark Obsidian / Light Limestone</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="./docs/preview-showroom.jpg" alt="4-Column Architectural Showroom Grid" width="100%" />
+      <sub><strong>4-Column Showroom Grid</strong> · Strict 8-Category Taxonomy &amp; Quick Compare</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="./docs/preview-map-sync.jpg" alt="Instant Bidirectional Map and Store Sync" width="100%" />
+      <sub><strong>Bidirectional Map ↔ Card Sync</strong> · Zero-Drop Single Click &amp; City-Scale Fly-To</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="./docs/preview-compare.jpg" alt="Side-by-Side Live Rates and Dongchedi Spec Matrix" width="100%" />
+      <sub><strong>4-Car Side-by-Side Matrix</strong> · Live Rental Rates × Official Dongchedi Specs</sub>
+    </td>
+  </tr>
+</table>
+</div>
+
+---
+
+<h2 align="center">System Architecture</h2>
+
+<div align="center">
+  <img src="./docs/architecture.jpg" alt="TuMi System Architecture" width="100%" />
+</div>
+
+<br />
+
+<div align="center">
+
+| Layer | Module | Role |
+|---|---|---|
+| **Ingestion** | `server/zuche.mjs` · `server/ehi.mjs` · `server/specs-db.json` | Shenzhou 471-city API, isolated Chrome eHi bridge, 179-model offline Dongchedi spec DB |
+| **Scheduling** | `server/scheduler.mjs` · `server/regions.mjs` | Priority 0–2 invisible warmup, farthest-point auto-hubs, per-city persistent snapshots |
+| **Aggregation** | `server/normalize.mjs` · `server/index.mjs` | Cross-platform model merge, strict 8-category taxonomy, `< 25ms` lean `/api/radar` & on-demand `/api/model` |
+| **Interface** | `src/components/*` | Dual-theme showroom, GCJ-02 Leaflet map with instant `pointerdown` sync, in-app specs & 4-car compare |
+
+</div>
+
+---
+
+<h2 align="center">Quick Start</h2>
+
+Requires **Node.js 22+** (and local Google Chrome only if you want optional member-rate binding).
 
 ```bash
+git clone git@github.com:chang-xinhai/TuMi.git
+cd TuMi
 npm install
 npm run dev
 ```
 
-- Frontend: `http://localhost:5178/`
-- Local API: `http://127.0.0.1:3890`
+<div align="center">
 
-## Privacy & Security
+| Service | Address |
+|---|---|
+| **Showroom UI** | `http://localhost:5178/` |
+| **Local Radar API** | `http://127.0.0.1:3890` |
 
-`data/` is strictly excluded via `.gitignore`. All browser login profiles, cookies, cached city snapshots, and price history stay strictly on your local disk.
+</div>
+
+<details>
+<summary><strong>Optional commands</strong> — production build &amp; refreshing the offline Dongchedi spec DB</summary>
+
+```bash
+# Type-check & production bundle
+npm run build
+
+# Re-crawl official Dongchedi specs for any newly appearing fleet models (while API is running)
+node scripts/crawl-dongchedi-specs.mjs
+```
+
+</details>
+
+---
+
+<h2 align="center">Privacy &amp; Security</h2>
+
+<div align="center">
+
+`data/` is strictly excluded via `.gitignore`. All browser login profiles (`data/zuche-chrome-profile`, `data/ehi-chrome-profile`), cookies, per-city snapshots, and price history stay exclusively on your local machine — **no telemetry, no cloud sync, no third-party servers**.
+
+<br />
+
+<sub>Built for personal fleet discovery &amp; cross-city self-drive planning · <strong>Drive Beyond.</strong></sub>
+
+</div>
